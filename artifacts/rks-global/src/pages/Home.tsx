@@ -1,6 +1,7 @@
 import React from "react";
 import { Navbar } from "@/components/sections/Navbar";
 import { Hero } from "@/components/sections/Hero";
+import { Stats } from "@/components/sections/Stats";
 import { VisionMission } from "@/components/sections/VisionMission";
 import { Services } from "@/components/sections/Services";
 import { Transformation } from "@/components/sections/Transformation";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <Stats />
         <VisionMission />
         <Services />
         <Transformation />

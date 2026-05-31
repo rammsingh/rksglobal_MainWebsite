@@ -1,90 +1,140 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Code2, BrainCircuit, Database, LineChart } from "lucide-react";
+import { Code2, BrainCircuit, Database, LineChart, ArrowRight } from "lucide-react";
 
 const SERVICES = [
   {
-    icon: <Code2 className="w-8 h-8" />,
+    icon: Code2,
+    tag: "SVC_01",
     title: "Software Development & Services",
-    description: "Enterprise-grade apps, SaaS platforms, automation tools, cloud-native solutions.",
-    color: "from-blue-500 to-indigo-500",
-    bg: "bg-blue-500/10",
-    text: "text-blue-400"
+    description: "Enterprise-grade apps, SaaS platforms, automation tools, and cloud-native solutions engineered for scale and reliability.",
+    highlights: ["Custom Web & Mobile Apps", "SaaS Platforms", "Cloud-Native Architecture", "API & Integration Services"],
+    accentColor: "text-primary",
+    borderColor: "hover:border-primary/50",
+    glowColor: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.08)]",
   },
   {
-    icon: <BrainCircuit className="w-8 h-8" />,
+    icon: BrainCircuit,
+    tag: "SVC_02",
     title: "Data Science, AI & ML Solutions",
-    description: "Data engineering, analytics, ML model deployment, intelligent process automation.",
-    color: "from-cyan-500 to-blue-500",
-    bg: "bg-cyan-500/10",
-    text: "text-cyan-400"
+    description: "From data engineering to intelligent process automation — we build AI systems that learn, adapt, and deliver real business outcomes.",
+    highlights: ["ML Model Development", "Predictive Analytics", "NLP & Computer Vision", "Intelligent Automation"],
+    accentColor: "text-accent",
+    borderColor: "hover:border-accent/50",
+    glowColor: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.08)]",
   },
   {
-    icon: <Database className="w-8 h-8" />,
+    icon: Database,
+    tag: "SVC_03",
     title: "Data Engineering & Cloud Migration",
-    description: "Data architecture, cloud transformation, ETL pipelines, BI infrastructure.",
-    color: "from-indigo-500 to-purple-500",
-    bg: "bg-indigo-500/10",
-    text: "text-indigo-400"
+    description: "End-to-end data architecture, ETL pipelines, and cloud migration strategies that modernise your data infrastructure.",
+    highlights: ["ETL Pipeline Design", "Cloud Migration (AWS/Azure/GCP)", "Data Warehousing", "Real-Time Streaming"],
+    accentColor: "text-primary",
+    borderColor: "hover:border-primary/50",
+    glowColor: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.08)]",
   },
   {
-    icon: <LineChart className="w-8 h-8" />,
+    icon: LineChart,
+    tag: "SVC_04",
     title: "Business Intelligence & Analytics",
-    description: "Reporting, dashboards, insights platforms, data-driven decision systems.",
-    color: "from-teal-500 to-cyan-500",
-    bg: "bg-teal-500/10",
-    text: "text-teal-400"
-  }
+    description: "Interactive dashboards, insight platforms, and BI infrastructure that convert raw data into competitive advantage.",
+    highlights: ["Executive Dashboards", "KPI Reporting Systems", "Data Visualisation", "Self-Service Analytics"],
+    accentColor: "text-accent",
+    borderColor: "hover:border-accent/50",
+    glowColor: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.08)]",
+  },
 ];
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
+  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
 };
 
 export function Services() {
   return (
-    <section id="services" className="py-32 bg-secondary relative" data-testid="section-services">
-      <div className="container mx-auto px-4 md:px-8">
-        <div className="max-w-3xl mb-16">
-          <h2 className="text-sm font-bold tracking-wider text-primary uppercase mb-4">Core Capabilities</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">Expertise built for the enterprise.</h3>
-          <p className="text-lg text-white/60">
-            We deliver end-to-end technology solutions that drive efficiency, scalability, and intelligence across your organization.
-          </p>
-        </div>
+    <section id="services" className="py-32 bg-background relative overflow-hidden" data-testid="section-services">
+      {/* Grid background */}
+      <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
 
-        <motion.div 
+      {/* Corner glows */}
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
+        {/* Section header */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-3xl mb-16"
+        >
+          <div className="flex items-center gap-3 mb-5">
+            <span className="w-2 h-2 rounded-full bg-primary agent-active" />
+            <span className="mono-label text-xs text-primary uppercase tracking-widest">
+              capabilities.active
+            </span>
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+            Expertise built for the{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+              enterprise.
+            </span>
+          </h2>
+          <p className="text-lg text-white/55 leading-relaxed">
+            End-to-end technology solutions that drive efficiency, scalability, and intelligence across your organisation.
+          </p>
+        </motion.div>
+
+        {/* Service cards */}
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid md:grid-cols-2 gap-6"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid md:grid-cols-2 gap-5"
         >
           {SERVICES.map((service, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               variants={itemVariants}
-              className="bg-card border border-white/5 rounded-3xl p-8 hover:border-primary/30 transition-colors group relative overflow-hidden"
+              data-testid={`service-card-${index}`}
+              className={`bg-card border border-border ${service.borderColor} ${service.glowColor} rounded-2xl p-8 transition-all duration-300 group relative overflow-hidden`}
             >
-              {/* Subtle hover gradient */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-              
-              <div className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-6 ${service.bg} ${service.text}`}>
-                {service.icon}
+              {/* Inner grid */}
+              <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+
+              {/* Top tag bar */}
+              <div className="flex items-center justify-between mb-6 relative z-10">
+                <span className={`mono-label text-xs ${service.accentColor} opacity-60 uppercase tracking-widest`}>
+                  {service.tag}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className={`w-1.5 h-1.5 rounded-full ${service.accentColor.replace('text-', 'bg-')} agent-active`} />
+                  <span className="mono-label text-[10px] text-white/30">ACTIVE</span>
+                </div>
               </div>
-              <h4 className="text-2xl font-bold text-white mb-3">{service.title}</h4>
-              <p className="text-white/60 text-lg leading-relaxed">{service.description}</p>
+
+              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 bg-white/5 border border-border group-hover:border-primary/30 transition-colors relative z-10`}>
+                <service.icon className={`w-7 h-7 ${service.accentColor}`} />
+              </div>
+
+              <h4 className="text-xl font-bold text-white mb-3 relative z-10">{service.title}</h4>
+              <p className="text-white/55 leading-relaxed mb-6 relative z-10">{service.description}</p>
+
+              <ul className="space-y-2 relative z-10">
+                {service.highlights.map((h) => (
+                  <li key={h} className="flex items-center gap-2 text-sm text-white/50">
+                    <ArrowRight className={`w-3.5 h-3.5 ${service.accentColor} shrink-0`} />
+                    {h}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           ))}
         </motion.div>

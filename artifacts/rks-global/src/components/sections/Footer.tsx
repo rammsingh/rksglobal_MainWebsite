@@ -1,53 +1,141 @@
 import React from "react";
-import { Cpu } from "lucide-react";
+import { Phone, Mail, MapPin, Globe } from "lucide-react";
+import { RKSBrandLogo } from "@/components/sections/Navbar";
+
+const COMPANY_LINKS = [
+  { label: "About Us", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Leadership", href: "#team" },
+  { label: "Contact", href: "#contact" },
+];
+
+const SERVICE_LINKS = [
+  "Software Development",
+  "Data Science & AI",
+  "Data Engineering",
+  "Business Intelligence",
+];
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background pt-20 pb-10 border-t border-white/10" data-testid="footer">
-      <div className="container mx-auto px-4 md:px-8">
+    <footer className="relative bg-background border-t border-border pt-20 pb-10 overflow-hidden" data-testid="footer">
+      {/* Grid bg */}
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      {/* Top glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
         <div className="grid md:grid-cols-4 gap-12 mb-16">
+
+          {/* Brand column */}
           <div className="md:col-span-2">
-            <a href="#hero" className="flex items-center gap-2 mb-6">
-              <Cpu className="w-8 h-8 text-primary" />
-              <span className="font-bold text-2xl tracking-tight text-white">RKS Global</span>
+            <a href="#hero" className="inline-block mb-6">
+              <RKSBrandLogo />
             </a>
-            <p className="text-white/60 max-w-sm mb-6 leading-relaxed">
-              Empowering businesses with intelligence and innovation through enterprise-grade software, data, and AI solutions.
+            <p className="text-white/50 max-w-sm mb-6 leading-relaxed text-sm">
+              Empowering Indian businesses with enterprise-grade software, intelligent data engineering, and AI-driven solutions that convert data into competitive advantage.
             </p>
-            <div className="text-white/40 text-sm font-mono bg-card px-3 py-1.5 rounded-md inline-block border border-white/5">
+
+            {/* Contact details */}
+            <div className="space-y-3 mb-6">
+              <a
+                href="tel:9990868394"
+                className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
+                data-testid="footer-phone"
+              >
+                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                  <Phone className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <span className="mono-label">+91 9990868394</span>
+              </a>
+
+              <a
+                href="mailto:contact@rksglobal.co.in"
+                className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
+                data-testid="footer-email"
+              >
+                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                  <Mail className="w-3.5 h-3.5 text-primary" />
+                </div>
+                contact@rksglobal.co.in
+              </a>
+
+              <a
+                href="https://rksglobal.co.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
+                data-testid="footer-website"
+              >
+                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                  <Globe className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <span className="mono-label">www.rksglobal.co.in</span>
+              </a>
+
+              <div className="flex items-start gap-3 text-sm text-white/50">
+                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                </div>
+                <span>
+                  GWSS, Plot No. C-01, Sec 16B,<br />
+                  Shop No. AFIF124, Chhaprola,<br />
+                  Ghaziabad – 201009, UP, India
+                </span>
+              </div>
+            </div>
+
+            {/* CIN badge */}
+            <div className="mono-label text-[11px] text-white/30 bg-secondary px-3 py-2 rounded-lg border border-border inline-block">
               CIN: U62013UP2025PTC233974
             </div>
           </div>
-          
+
+          {/* Company links */}
           <div>
-            <h4 className="text-white font-bold mb-6">Company</h4>
-            <ul className="space-y-4">
-              <li><a href="#about" className="text-white/60 hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#services" className="text-white/60 hover:text-primary transition-colors">Services</a></li>
-              <li><a href="#team" className="text-white/60 hover:text-primary transition-colors">Leadership</a></li>
-              <li><a href="#contact" className="text-white/60 hover:text-primary transition-colors">Contact</a></li>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Company</h4>
+            <ul className="space-y-3">
+              {COMPANY_LINKS.map(({ label, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    className="text-white/50 hover:text-primary transition-colors text-sm flex items-center gap-2 group"
+                  >
+                    <span className="w-1 h-1 rounded-full bg-border group-hover:bg-primary transition-colors" />
+                    {label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
-          
+
+          {/* Services links */}
           <div>
-            <h4 className="text-white font-bold mb-6">Services</h4>
-            <ul className="space-y-4">
-              <li className="text-white/60">Software Development</li>
-              <li className="text-white/60">Data Science & AI</li>
-              <li className="text-white/60">Data Engineering</li>
-              <li className="text-white/60">Business Intelligence</li>
+            <h4 className="text-white font-bold mb-6 text-sm uppercase tracking-wider">Services</h4>
+            <ul className="space-y-3">
+              {SERVICE_LINKS.map((s) => (
+                <li key={s} className="text-white/50 text-sm flex items-center gap-2">
+                  <span className="w-1 h-1 rounded-full bg-border" />
+                  {s}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
-        
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-white/40 text-sm">
+
+        {/* Bottom bar */}
+        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+          <div className="text-white/35 text-sm">
             &copy; {currentYear} RKS Global AI Consulting Pvt. Ltd. All rights reserved.
           </div>
-          <div className="text-white/40 text-sm">
-            Incorporated Sept 2025 | Ghaziabad, UP, India
+          <div className="flex items-center gap-4 text-white/35 text-sm">
+            <span className="mono-label text-primary/50">rksglobal.co.in</span>
+            <span>·</span>
+            <span>Incorporated Sept 2025</span>
+            <span>·</span>
+            <span>Ghaziabad, UP, India</span>
           </div>
         </div>
       </div>
