@@ -9,7 +9,7 @@ import { Team } from "@/components/sections/Team";
 import { Button } from "@/components/ui/button";
 
 // @ts-ignore
-import officeExterior from "@assets/office_building_best.png";
+import officeExterior from "@assets/office_building_magicbricks.webp";
 // @ts-ignore
 import officeInterior from "@assets/Ramakant_Desk2_1780197614458.jpeg";
 
