@@ -24,7 +24,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden" style={{ background: "hsl(215 50% 10%)" }} data-testid="footer">
+    <footer className="relative overflow-hidden" style={{ background: "hsl(215 50% 8%)" }} data-testid="footer">
       {/* Top accent line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 

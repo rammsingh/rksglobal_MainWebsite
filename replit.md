@@ -38,12 +38,12 @@ Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an I
 
 About → Services → Industries → Work → Contact
 
-## Theme — Light Professional Blue
+## Theme — Medium-Dark Professional Navy
 
-- Background: `hsl(0 0% 100%)` white
-- Foreground: `hsl(222 47% 11%)` deep navy
-- Primary: `hsl(211 90% 40%)` professional blue
-- Accent: `hsl(211 90% 50%)` bright blue
+- Background: `hsl(215 35% 16%)` medium-dark navy (not pure black)
+- Foreground: `hsl(210 20% 92%)` near-white
+- Primary: `hsl(211 90% 50%)` professional blue
+- Accent: `hsl(211 85% 58%)` bright blue
 - Font: JetBrains Mono (mono labels), system sans-serif (body)
 - CSS utilities: `.grid-bg`, `.mono-label`, `.cyan-glow`, `.cyan-glow-text`, `.agent-active`
 - Footer uses explicit dark navy background: `hsl(215 50% 10%)`
