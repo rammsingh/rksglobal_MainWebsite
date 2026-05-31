@@ -67,51 +67,51 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-/* MEDIUM-DARK PROFESSIONAL BLUE THEME — RKS Global */
+/* LIGHT ELECTRIC BLUE THEME — inspired by RKS Global brand banner */
 :root {
-  --button-outline: rgba(14, 100, 200, 0.25);
-  --badge-outline: rgba(14, 100, 200, 0.15);
+  --button-outline: rgba(14, 100, 200, 0.18);
+  --badge-outline: rgba(14, 100, 200, 0.10);
   --opaque-button-border-intensity: 8;
-  --elevate-1: rgba(255, 255, 255, 0.04);
-  --elevate-2: rgba(255, 255, 255, 0.08);
+  --elevate-1: rgba(14, 100, 200, 0.06);
+  --elevate-2: rgba(14, 100, 200, 0.12);
 
-  /* Medium-dark navy background */
-  --background: 215 35% 16%;
-  /* Near-white text */
-  --foreground: 210 20% 92%;
-  /* Royal Blue — brand primary */
-  --primary: 211 90% 50%;
+  /* Light electric blue background — same hue as banner, lightened */
+  --background: 211 60% 87%;
+  /* Deep navy text */
+  --foreground: 215 55% 12%;
+  /* Vivid electric blue — brand primary */
+  --primary: 211 90% 38%;
   --primary-foreground: 0 0% 100%;
-  /* Slightly lighter surface */
-  --secondary: 215 25% 22%;
-  --secondary-foreground: 210 15% 85%;
-  /* Muted */
-  --muted: 215 20% 24%;
-  --muted-foreground: 215 15% 62%;
+  /* Slightly lighter blue surface */
+  --secondary: 211 45% 92%;
+  --secondary-foreground: 215 45% 18%;
+  /* Muted blue-grey */
+  --muted: 211 35% 90%;
+  --muted-foreground: 215 22% 42%;
   /* Bright blue accent */
-  --accent: 211 85% 58%;
+  --accent: 211 90% 42%;
   --accent-foreground: 0 0% 100%;
-  /* Cards slightly lighter than page */
-  --card: 215 30% 20%;
-  --card-foreground: 210 20% 92%;
-  --card-border: 215 20% 28%;
+  /* White cards for strong contrast */
+  --card: 0 0% 100%;
+  --card-foreground: 215 55% 12%;
+  --card-border: 211 35% 82%;
   /* Borders */
-  --border: 215 20% 28%;
-  --input: 215 25% 22%;
-  --ring: 211 90% 50%;
+  --border: 211 35% 80%;
+  --input: 211 40% 92%;
+  --ring: 211 90% 38%;
   /* Popover */
-  --popover: 215 35% 16%;
-  --popover-foreground: 210 20% 92%;
-  --popover-border: 215 20% 28%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 55% 12%;
+  --popover-border: 211 35% 82%;
   /* Sidebar */
-  --sidebar: 215 35% 13%;
-  --sidebar-foreground: 210 20% 92%;
-  --sidebar-border: 215 20% 28%;
-  --sidebar-primary: 211 90% 50%;
+  --sidebar: 211 50% 90%;
+  --sidebar-foreground: 215 55% 12%;
+  --sidebar-border: 211 35% 82%;
+  --sidebar-primary: 211 90% 38%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 215 25% 22%;
-  --sidebar-accent-foreground: 210 15% 85%;
-  --sidebar-ring: 211 90% 50%;
+  --sidebar-accent: 211 45% 92%;
+  --sidebar-accent-foreground: 215 40% 18%;
+  --sidebar-ring: 211 90% 38%;
   /* Destructive */
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
@@ -154,43 +154,43 @@
 }
 
 .dark {
-  --button-outline: rgba(14, 100, 200, 0.25);
-  --badge-outline: rgba(14, 100, 200, 0.15);
+  --button-outline: rgba(14, 100, 200, 0.18);
+  --badge-outline: rgba(14, 100, 200, 0.10);
   --opaque-button-border-intensity: 8;
-  --elevate-1: rgba(255, 255, 255, 0.04);
-  --elevate-2: rgba(255, 255, 255, 0.08);
+  --elevate-1: rgba(14, 100, 200, 0.06);
+  --elevate-2: rgba(14, 100, 200, 0.12);
 
-  --background: 215 35% 16%;
-  --foreground: 210 20% 92%;
-  --primary: 211 90% 50%;
+  --background: 211 60% 87%;
+  --foreground: 215 55% 12%;
+  --primary: 211 90% 38%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 215 25% 22%;
-  --secondary-foreground: 210 15% 85%;
-  --muted: 215 20% 24%;
-  --muted-foreground: 215 15% 62%;
-  --accent: 211 85% 58%;
+  --secondary: 211 45% 92%;
+  --secondary-foreground: 215 45% 18%;
+  --muted: 211 35% 90%;
+  --muted-foreground: 215 22% 42%;
+  --accent: 211 90% 42%;
   --accent-foreground: 0 0% 100%;
-  --card: 215 30% 20%;
-  --card-foreground: 210 20% 92%;
-  --card-border: 215 20% 28%;
-  --border: 215 20% 28%;
-  --input: 215 25% 22%;
-  --ring: 211 90% 50%;
-  --popover: 215 35% 16%;
-  --popover-foreground: 210 20% 92%;
-  --popover-border: 215 20% 28%;
-  --sidebar: 215 35% 13%;
-  --sidebar-foreground: 210 20% 92%;
-  --sidebar-border: 215 20% 28%;
-  --sidebar-primary: 211 90% 50%;
+  --card: 0 0% 100%;
+  --card-foreground: 215 55% 12%;
+  --card-border: 211 35% 82%;
+  --border: 211 35% 80%;
+  --input: 211 40% 92%;
+  --ring: 211 90% 38%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 215 55% 12%;
+  --popover-border: 211 35% 82%;
+  --sidebar: 211 50% 90%;
+  --sidebar-foreground: 215 55% 12%;
+  --sidebar-border: 211 35% 82%;
+  --sidebar-primary: 211 90% 38%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 215 25% 22%;
-  --sidebar-accent-foreground: 210 15% 85%;
-  --sidebar-ring: 211 90% 50%;
+  --sidebar-accent: 211 45% 92%;
+  --sidebar-accent-foreground: 215 40% 18%;
+  --sidebar-ring: 211 90% 38%;
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
-  --chart-1: 211 90% 50%;
-  --chart-2: 211 85% 58%;
+  --chart-1: 211 90% 38%;
+  --chart-2: 211 85% 55%;
   --chart-3: 199 80% 50%;
   --chart-4: 280 60% 55%;
   --chart-5: 38 92% 50%;
@@ -213,8 +213,8 @@
 /* Grid-line section background */
 .grid-bg {
   background-image:
-    linear-gradient(hsl(215 20% 30% / 0.7) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(215 20% 30% / 0.7) 1px, transparent 1px);
+    linear-gradient(hsl(211 40% 75% / 0.8) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(211 40% 75% / 0.8) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
