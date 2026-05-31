@@ -113,9 +113,15 @@ export function Footer() {
 
       {/* Bottom bar */}
       <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 md:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/30">
+        <div className="container mx-auto px-4 md:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/30">
           <span>&copy; {currentYear} RKS Global AI Consulting Pvt. Ltd. All rights reserved.</span>
-          <span className="mono-label">CIN: U62013UP2025PTC233974</span>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-white/60 transition-colors">Privacy Policy</Link>
+            <span className="text-white/10">|</span>
+            <Link href="/terms" className="hover:text-white/60 transition-colors">Terms &amp; Conditions</Link>
+            <span className="text-white/10 hidden sm:inline">|</span>
+            <span className="mono-label hidden sm:inline">CIN: U62013UP2025PTC233974</span>
+          </div>
         </div>
       </div>
     </footer>
