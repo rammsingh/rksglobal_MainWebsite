@@ -252,8 +252,8 @@ export default function CaseStudiesPage() {
                   </div>
                   <div>
                     <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness SaaS</div>
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Gym Tracker</h3>
-                    <div className="text-foreground/45 text-sm mt-1">Internal Product — RKS Global AI Consulting</div>
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">FitBharat</h3>
+                    <div className="text-foreground/45 text-sm mt-1">One pass. Every fitness venue in your city.</div>
                   </div>
                 </div>
                 <span className="mono-label text-xs text-accent bg-accent/10 border border-accent/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
@@ -266,22 +266,22 @@ export default function CaseStudiesPage() {
                 <div>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
                   <p className="text-foreground/60 text-sm leading-relaxed mb-6">
-                    A full-featured gym and fitness tracking web application that enables users to log workouts, monitor progress over time, manage exercise routines, and visualise their fitness journey through data-driven insights.
+                    FitBharat is a fitness venue discovery and access platform built for India. With a single pass, users can access gyms, yoga studios, football grounds, swimming pools, and more — all across their city. Sign-up is frictionless via mobile OTP.
                   </p>
-                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built With</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built By</div>
                   <p className="text-foreground/60 text-sm leading-relaxed">
-                    Designed and developed end-to-end by the RKS Global engineering team — from UI/UX through backend APIs, database design, and cloud deployment.
+                    Designed and developed end-to-end by the RKS Global engineering team — product strategy, UI/UX, backend APIs, authentication, and cloud deployment.
                   </p>
                 </div>
                 <div>
-                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Key Features</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Supported Activities</div>
                   <ul className="space-y-2.5 mb-6">
                     {[
-                      "Workout logging and session history",
-                      "Exercise library with custom routine builder",
-                      "Progress tracking with visual charts",
-                      "Goal setting and milestone tracking",
-                      "Responsive web app — works on any device",
+                      "Gym & strength training",
+                      "Yoga & wellness studios",
+                      "Football & cricket grounds",
+                      "Boxing & CrossFit centres",
+                      "Swimming pools & badminton courts",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/65">
                         <CheckCircle2 className="w-4 h-4 text-accent/70 shrink-0 mt-0.5" />
@@ -290,7 +290,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2">
-                    {["Health Tech", "SaaS", "Web App", "India"].map((t) => (
+                    {["Health Tech", "SaaS", "Multi-Sport", "India"].map((t) => (
                       <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
                         {t}
                       </span>
