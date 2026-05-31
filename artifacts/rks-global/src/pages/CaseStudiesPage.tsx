@@ -1,0 +1,250 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "wouter";
+import {
+  Bot, Database, BarChart3, BrainCircuit, ArrowRight, Tag
+} from "lucide-react";
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+
+const CASE_STUDIES = [
+  {
+    id: "CS_001",
+    category: "Agentic AI",
+    icon: Bot,
+    title: "Autonomous Customer Support Agent for US SaaS Platform",
+    client: "Mid-size SaaS company, United States",
+    result: "74% reduction in support ticket resolution time",
+    challenge:
+      "A US-based SaaS platform was overwhelmed by customer support tickets, requiring expensive human agents for every query, leading to slow resolution and high operational cost.",
+    solution:
+      "We designed and deployed a multi-agent AI system using LLMs with tool-use capabilities — capable of reading account data, retrieving docs, drafting responses, and escalating edge cases. Integrated with their existing Zendesk workflow.",
+    outcomes: [
+      "74% of tickets resolved autonomously without human involvement",
+      "Response time reduced from 8 hours to under 2 minutes",
+      "Annual support cost reduced by ~40%",
+      "CSAT score improved from 3.2 to 4.7 / 5",
+    ],
+    tags: ["Agentic AI", "LLM", "SaaS", "USA"],
+    accent: "accent",
+    gradient: "from-accent/8",
+  },
+  {
+    id: "CS_002",
+    category: "Data Engineering",
+    icon: Database,
+    title: "Cloud Data Platform Migration for UAE Government Agency",
+    client: "Government agency, United Arab Emirates",
+    result: "Zero data loss across 200M+ records migrated",
+    challenge:
+      "A UAE government agency needed to migrate 15+ years of citizen service records from on-premise Oracle databases to a modern cloud data warehouse — with strict compliance, zero downtime, and complete data integrity.",
+    solution:
+      "Designed a phased migration architecture using incremental CDC (Change Data Capture), automated reconciliation scripts, and a parallel-run validation framework. Delivered a Snowflake-based data warehouse with real-time ingestion.",
+    outcomes: [
+      "200M+ records migrated with zero data loss",
+      "99.97% uptime during migration — no service disruption",
+      "Query performance improved 12x post-migration",
+      "Full audit trail and compliance documentation delivered",
+    ],
+    tags: ["Data Migration", "Cloud", "Government", "UAE"],
+    accent: "primary",
+    gradient: "from-primary/8",
+  },
+  {
+    id: "CS_003",
+    category: "Data Analytics & BI",
+    icon: BarChart3,
+    title: "Unified Analytics Platform for UK Retail Chain",
+    client: "Multi-channel retail brand, United Kingdom",
+    result: "3x faster decision-making with real-time KPI visibility",
+    challenge:
+      "A UK retailer had sales data siloed across their e-commerce platform, POS systems, warehouse management system, and marketing tools — making unified reporting impossible and executive decisions reactive rather than proactive.",
+    solution:
+      "Built a unified data warehouse integrating all sources via automated ELT pipelines. Delivered a Power BI executive dashboard suite with real-time stock, revenue, margin, and customer analytics — including custom drill-down reports per category manager.",
+    outcomes: [
+      "Single source of truth across 8 data sources",
+      "Executive dashboard refreshed every 15 minutes",
+      "Inventory write-off reduced by 22% in Q1 post-launch",
+      "Self-service analytics adoption by 40+ non-technical staff",
+    ],
+    tags: ["Analytics", "Power BI", "Retail", "UK"],
+    accent: "accent",
+    gradient: "from-accent/8",
+  },
+  {
+    id: "CS_004",
+    category: "Artificial Intelligence",
+    icon: BrainCircuit,
+    title: "AI Credit Scoring Model for Indian NBFC",
+    client: "Non-Banking Financial Company, India",
+    result: "28% reduction in default rates, 3x faster loan approvals",
+    challenge:
+      "A growing Indian NBFC was relying on traditional credit scoring that excluded a large thin-file customer segment. They needed an alternative credit scoring model that could approve more applicants while managing default risk.",
+    solution:
+      "Developed a machine learning-based credit scoring model using alternative data signals — mobile usage patterns, utility bill history, and bureau enriched data. Integrated with their loan origination system via a real-time scoring API.",
+    outcomes: [
+      "28% reduction in default rates vs bureau-only scoring",
+      "Loan approval rate increased by 35% for thin-file customers",
+      "Scoring decision delivered in under 800ms via API",
+      "Model retrained monthly on new portfolio data",
+    ],
+    tags: ["AI", "Machine Learning", "BFSI", "India"],
+    accent: "primary",
+    gradient: "from-primary/8",
+  },
+];
+
+const ALL_TAGS = ["All", "AI", "Agentic AI", "Data Migration", "Analytics", "India", "USA", "UK", "UAE"];
+
+export default function CaseStudiesPage() {
+  const [activeTag, setActiveTag] = useState("All");
+
+  const filtered = activeTag === "All"
+    ? CASE_STUDIES
+    : CASE_STUDIES.filter((cs) => cs.tags.includes(activeTag));
+
+  return (
+    <Layout>
+      {/* Page Hero */}
+      <section className="pt-40 pb-20 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-4xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-2 h-2 rounded-full bg-primary agent-active" />
+              <span className="mono-label text-xs text-primary uppercase tracking-widest">case.studies — client outcomes</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+              Real results for{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+                real clients.
+              </span>
+            </h1>
+            <p className="text-xl text-white/55 leading-relaxed max-w-2xl">
+              Measurable outcomes delivered across AI, data engineering, analytics, and software — for clients in India, USA, UK, and UAE.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Filter Tags */}
+      <section className="py-8 bg-secondary border-y border-border sticky top-[57px] z-30">
+        <div className="container mx-auto px-4 md:px-8">
+          <div className="flex flex-wrap gap-2">
+            {ALL_TAGS.map((tag) => (
+              <button
+                key={tag}
+                onClick={() => setActiveTag(tag)}
+                className={`mono-label text-xs px-4 py-2 rounded-lg border transition-all duration-200 ${
+                  activeTag === tag
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "border-border text-white/50 hover:border-primary/50 hover:text-primary bg-card"
+                }`}
+              >
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <section className="py-16 pb-32 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <div className="space-y-8">
+            {filtered.map((cs, i) => (
+              <motion.div
+                key={cs.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: i * 0.08 }}
+                className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden group transition-all duration-300"
+                data-testid={`case-study-${i}`}
+              >
+                <div className={`h-1 w-full bg-gradient-to-r ${cs.gradient} to-transparent`} />
+                <div className="p-8 md:p-10">
+                  {/* Header */}
+                  <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                    <div className="flex items-start gap-4">
+                      <div className={`w-12 h-12 rounded-xl bg-${cs.accent}/10 border border-${cs.accent}/25 flex items-center justify-center shrink-0`}>
+                        <cs.icon className={`w-6 h-6 text-${cs.accent}`} />
+                      </div>
+                      <div>
+                        <div className={`mono-label text-[10px] text-${cs.accent}/60 uppercase tracking-widest mb-1`}>{cs.id} · {cs.category}</div>
+                        <h3 className="text-xl md:text-2xl font-bold text-white leading-snug">{cs.title}</h3>
+                        <div className="text-white/45 text-sm mt-1">{cs.client}</div>
+                      </div>
+                    </div>
+                    <div className={`mono-label text-xs text-${cs.accent} bg-${cs.accent}/10 border border-${cs.accent}/25 px-4 py-2 rounded-xl shrink-0`}>
+                      {cs.result}
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-8">
+                    <div>
+                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-2">The Challenge</div>
+                      <p className="text-white/60 text-sm leading-relaxed mb-6">{cs.challenge}</p>
+                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-2">Our Solution</div>
+                      <p className="text-white/60 text-sm leading-relaxed">{cs.solution}</p>
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3">Outcomes Delivered</div>
+                      <ul className="space-y-2.5 mb-6">
+                        {cs.outcomes.map((o) => (
+                          <li key={o} className={`flex items-start gap-2.5 text-sm text-white/65`}>
+                            <div className={`w-4 h-4 rounded-full bg-${cs.accent}/15 border border-${cs.accent}/30 flex items-center justify-center shrink-0 mt-0.5`}>
+                              <div className={`w-1.5 h-1.5 rounded-full bg-${cs.accent}`} />
+                            </div>
+                            {o}
+                          </li>
+                        ))}
+                      </ul>
+                      <div className="flex flex-wrap gap-2">
+                        {cs.tags.map((t) => (
+                          <span key={t} className="mono-label text-[10px] text-white/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 bg-secondary relative overflow-hidden border-t border-border">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/6 via-transparent to-accent/5 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10 text-center max-w-2xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+              Ready to become our next success story?
+            </h2>
+            <p className="text-white/55 mb-8">
+              Let's scope your project and design a solution that delivers measurable, lasting impact for your business.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link href="/contact">
+                <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-8 py-5 rounded-xl cyan-glow gap-2 text-base">
+                  Start a Project <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Link href="/services">
+                <Button variant="outline" className="border-border text-white hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
+                  Our Services
+                </Button>
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+}

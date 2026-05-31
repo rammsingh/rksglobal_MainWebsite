@@ -1,0 +1,322 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
+import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
+
+const GLOBAL_OFFICES = [
+  {
+    flag: "IN",
+    country: "India (HQ)",
+    address: "Shop No. 124, 5th Floor, Plot No. C1-A, Sector 16B, Greater Noida West (Noida Extension), UP – 201009",
+    tz: "IST (UTC +5:30)",
+    hours: "Mon–Sat, 9:00 AM – 7:00 PM IST",
+    primary: true,
+  },
+  {
+    flag: "US",
+    country: "United States",
+    address: "Remote delivery. Serving clients across all US time zones.",
+    tz: "EST / PST (UTC -5 / -8)",
+    hours: "Available for calls during US business hours",
+    primary: false,
+  },
+  {
+    flag: "GB",
+    country: "United Kingdom",
+    address: "Remote delivery. Serving UK & European clients.",
+    tz: "GMT (UTC +0)",
+    hours: "Available for calls during UK business hours",
+    primary: false,
+  },
+  {
+    flag: "AE",
+    country: "UAE & GCC",
+    address: "Remote delivery. Serving UAE, Saudi Arabia & GCC clients.",
+    tz: "GST (UTC +4)",
+    hours: "Available for calls during Gulf business hours",
+    primary: false,
+  },
+];
+
+const FAQ = [
+  {
+    q: "How quickly can you start a new project?",
+    a: "Most projects can begin within 1–2 weeks of signing. For urgent needs, we can fast-track onboarding to start in days.",
+  },
+  {
+    q: "Do you work with international clients remotely?",
+    a: "Yes. We serve clients in USA, UK, UAE, and across the globe fully remotely. Our IST timezone allows overlap with all major markets.",
+  },
+  {
+    q: "What is your typical engagement model?",
+    a: "We offer Time & Material (T&M), fixed-price project, and dedicated team (monthly retainer) models depending on your needs.",
+  },
+  {
+    q: "Do you offer a free initial consultation?",
+    a: "Absolutely. The first consultation is always free — we'll discuss your requirements, suggest an approach, and provide a scoping estimate.",
+  },
+];
+
+export default function ContactPage() {
+  return (
+    <Layout>
+      {/* Page Hero */}
+      <section className="pt-40 pb-16 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-3xl text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <div className="flex items-center justify-center gap-3 mb-5">
+              <span className="w-2 h-2 rounded-full bg-primary agent-active" />
+              <span className="mono-label text-xs text-primary uppercase tracking-widest">contact.us — response within 24hrs</span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+              Let's build the{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
+                future together.
+              </span>
+            </h1>
+            <p className="text-xl text-white/55 leading-relaxed">
+              Whether you're in India, USA, UK, or UAE — reach out and our team will respond within one business day with a tailored consultation.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Main Contact Area */}
+      <section className="py-16 pb-24 bg-background relative overflow-hidden">
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <div className="grid lg:grid-cols-5 gap-8 max-w-6xl mx-auto">
+
+            {/* Left — Info */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-2 space-y-5"
+            >
+              {/* Contact details */}
+              <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
+                <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+                <h3 className="text-lg font-bold text-white mb-6 relative z-10">Direct Contact</h3>
+                <div className="space-y-5 relative z-10">
+                  <a href="tel:9990868394" className="flex items-start gap-3 group" data-testid="contact-phone">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <Phone className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Phone</div>
+                      <div className="text-white font-semibold">+91 9990868394</div>
+                    </div>
+                  </a>
+
+                  <a href="mailto:contact@rksglobal.co.in" className="flex items-start gap-3 group" data-testid="contact-email">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <Mail className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Email</div>
+                      <div className="text-white font-semibold">contact@rksglobal.co.in</div>
+                    </div>
+                  </a>
+
+                  <div className="flex items-start gap-3" data-testid="contact-address">
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
+                      <MapPin className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Registered Office</div>
+                      <div className="text-white/65 text-sm leading-relaxed">
+                        Shop No. 124, 5th Floor, Plot No. C1-A,<br />
+                        Sector 16B, Greater Noida West<br />
+                        (Noida Extension), UP – 201009, India
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-border relative z-10">
+                  <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-1">CIN</div>
+                  <div className="mono-label text-xs text-white/40">U62013UP2025PTC233974</div>
+                </div>
+              </div>
+
+              {/* Global offices */}
+              <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
+                <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+                <h3 className="text-lg font-bold text-white mb-5 relative z-10">Global Presence</h3>
+                <div className="space-y-4 relative z-10">
+                  {GLOBAL_OFFICES.map(({ flag, country, tz, hours, primary }) => (
+                    <div key={country} className={`flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0 ${primary ? "opacity-100" : "opacity-70"}`}>
+                      <div className={`w-9 h-9 rounded-lg ${primary ? "bg-primary/15 border-primary/30" : "bg-white/5 border-border"} border flex items-center justify-center shrink-0 mono-label text-sm`}>
+                        {flag}
+                      </div>
+                      <div>
+                        <div className="text-white text-sm font-semibold">{country}</div>
+                        <div className="mono-label text-[10px] text-primary/60 mb-0.5">{tz}</div>
+                        <div className="text-white/40 text-xs">{hours}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Right — Form */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-3"
+            >
+              <div className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden">
+                <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
+                <div className="relative z-10">
+                  <div className="flex items-center gap-3 mb-7">
+                    <span className="w-2 h-2 rounded-full bg-primary agent-active" />
+                    <span className="mono-label text-xs text-primary uppercase tracking-widest">inquiry.form</span>
+                  </div>
+                  <h3 className="text-2xl font-bold text-white mb-7">Send us a message</h3>
+
+                  <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
+                        <input
+                          type="text"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          placeholder="Your name"
+                          data-testid="input-name"
+                        />
+                      </div>
+                      <div>
+                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Company Name</label>
+                        <input
+                          type="text"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          placeholder="Your company"
+                          data-testid="input-company"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Email Address *</label>
+                        <input
+                          type="email"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          placeholder="you@company.com"
+                          data-testid="input-email"
+                        />
+                      </div>
+                      <div>
+                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
+                        <select
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                          data-testid="select-country"
+                        >
+                          <option value="" className="bg-background">Select country…</option>
+                          <option className="bg-background">India</option>
+                          <option className="bg-background">United States</option>
+                          <option className="bg-background">United Kingdom</option>
+                          <option className="bg-background">UAE</option>
+                          <option className="bg-background">Saudi Arabia</option>
+                          <option className="bg-background">Other</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
+                      <select
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                        data-testid="select-service"
+                      >
+                        <option value="" className="bg-background">Select a service…</option>
+                        <option className="bg-background">Artificial Intelligence</option>
+                        <option className="bg-background">Agentic AI</option>
+                        <option className="bg-background">Data Migration</option>
+                        <option className="bg-background">Data Engineering</option>
+                        <option className="bg-background">Data Analytics</option>
+                        <option className="bg-background">Reporting & BI</option>
+                        <option className="bg-background">Software Services & Products</option>
+                        <option className="bg-background">Training & Development</option>
+                        <option className="bg-background">IT Consulting & Advisory</option>
+                        <option className="bg-background">Not sure — need guidance</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
+                      <select
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                        data-testid="select-budget"
+                      >
+                        <option value="" className="bg-background">Select a range…</option>
+                        <option className="bg-background">Under $5,000 / ₹4L</option>
+                        <option className="bg-background">$5,000–$25,000 / ₹4L–₹20L</option>
+                        <option className="bg-background">$25,000–$100,000 / ₹20L–₹80L</option>
+                        <option className="bg-background">$100,000+ / ₹80L+</option>
+                        <option className="bg-background">Ongoing retainer</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Message *</label>
+                      <textarea
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
+                        placeholder="Tell us about your project, challenge, or requirement…"
+                        data-testid="input-message"
+                      />
+                    </div>
+
+                    <Button
+                      className="w-full py-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-base font-bold cyan-glow flex items-center justify-center gap-2"
+                      data-testid="button-submit"
+                    >
+                      <Send className="w-4 h-4" />
+                      Send Message — We'll Respond in 24 Hours
+                    </Button>
+                  </form>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-24 bg-secondary relative overflow-hidden border-t border-border">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-3xl">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+            <div className="flex items-center gap-3 mb-10">
+              <span className="w-2 h-2 rounded-full bg-accent agent-active" />
+              <span className="mono-label text-xs text-accent uppercase tracking-widest">faq.common_questions</span>
+            </div>
+            <h2 className="text-3xl font-bold text-white mb-10">Frequently Asked Questions</h2>
+            <div className="space-y-5">
+              {FAQ.map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="bg-card border border-border rounded-xl p-6 hover:border-accent/35 transition-colors duration-300"
+                >
+                  <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-2">Q_{String(i + 1).padStart(2, "0")}</div>
+                  <h4 className="font-bold text-white mb-2">{item.q}</h4>
+                  <p className="text-white/55 text-sm leading-relaxed">{item.a}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </Layout>
+  );
+}

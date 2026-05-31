@@ -1,32 +1,29 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
-  { name: "Services", href: "#services" },
-  { name: "About", href: "#about" },
-  { name: "Leadership", href: "#team" },
-  { name: "Contact", href: "#contact" },
+  { name: "Services", href: "/services" },
+  { name: "Industries", href: "/industries" },
+  { name: "About", href: "/about" },
+  { name: "Work", href: "/case-studies" },
+  { name: "Contact", href: "/contact" },
 ];
 
 function RKSLogo({ size = 44 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RKS Global AI Consulting logo icon">
-      {/* Outer circle */}
       <circle cx="22" cy="22" r="21" stroke="hsl(183 100% 50%)" strokeWidth="1.5" fill="hsl(183 100% 50% / 0.08)" />
-      {/* Globe latitude lines */}
       <ellipse cx="22" cy="22" rx="14" ry="14" stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" fill="none" />
       <ellipse cx="22" cy="22" rx="14" ry="6" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" fill="none" />
       <line x1="8" y1="22" x2="36" y2="22" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" />
       <line x1="22" y1="8" x2="22" y2="36" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" />
-      {/* Neural nodes */}
       <circle cx="22" cy="14" r="2" fill="hsl(183 100% 50%)" />
       <circle cx="14" cy="22" r="2" fill="hsl(183 100% 50%)" />
       <circle cx="30" cy="22" r="2" fill="hsl(183 100% 50%)" />
       <circle cx="22" cy="30" r="2" fill="hsl(183 100% 50%)" />
-      {/* Center node */}
       <circle cx="22" cy="22" r="2.5" fill="hsl(166 100% 50%)" />
-      {/* Neural connectors */}
       <line x1="22" y1="14" x2="14" y2="22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
       <line x1="22" y1="14" x2="30" y2="22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
       <line x1="14" y1="22" x2="22" y2="30" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
@@ -52,6 +49,7 @@ export function RKSBrandLogo({ collapsed = false }: { collapsed?: boolean }) {
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [location] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 24);
@@ -59,17 +57,20 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
+  useEffect(() => {
     setMobileMenuOpen(false);
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
+  }, [location]);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [mobileMenuOpen]);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/88 backdrop-blur-xl border-b border-border py-2"
+          ? "bg-background/90 backdrop-blur-xl border-b border-border py-2"
           : "bg-transparent py-4"
       }`}
       data-testid="navbar"
@@ -79,30 +80,27 @@ export function Navbar() {
       )}
 
       <div className="container mx-auto px-4 md:px-8 flex items-center justify-between">
-        {/* Logo */}
-        <a
-          href="#hero"
-          onClick={(e) => scrollTo(e, "#hero")}
-          className="z-50 group"
-          data-testid="nav-logo"
-        >
+        <Link href="/" className="z-50 group" data-testid="nav-logo">
           <RKSBrandLogo collapsed={isScrolled} />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-7">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
-              onClick={(e) => scrollTo(e, link.href)}
-              className="text-sm font-medium text-white/60 hover:text-primary transition-colors duration-200"
+              className={`text-sm font-medium transition-colors duration-200 ${
+                location === link.href
+                  ? "text-primary"
+                  : "text-white/60 hover:text-white"
+              }`}
               data-testid={`nav-link-${link.name.toLowerCase()}`}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
-          <div className="flex items-center gap-3 ml-2">
+          <div className="flex items-center gap-3 ml-1">
             <a
               href="tel:9990868394"
               className="mono-label text-xs text-primary/70 hover:text-primary transition-colors hidden lg:block"
@@ -110,13 +108,14 @@ export function Navbar() {
             >
               +91 9990868394
             </a>
-            <Button
-              onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
-              className="rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 cyan-glow"
-              data-testid="nav-cta"
-            >
-              Get Started
-            </Button>
+            <Link href="/contact">
+              <Button
+                className="rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 cyan-glow"
+                data-testid="nav-cta"
+              >
+                Get Started
+              </Button>
+            </Link>
           </div>
         </nav>
 
@@ -133,20 +132,21 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-8">
+        <div className="fixed inset-0 bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-7">
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
           <div className="relative z-10 mb-4">
             <RKSBrandLogo />
           </div>
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.name}
               href={link.href}
-              onClick={(e) => scrollTo(e, link.href)}
-              className="text-2xl font-bold text-white hover:text-primary transition-colors relative z-10"
+              className={`text-2xl font-bold transition-colors relative z-10 ${
+                location === link.href ? "text-primary" : "text-white hover:text-primary"
+              }`}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
           <a
             href="tel:9990868394"
@@ -154,16 +154,14 @@ export function Navbar() {
           >
             +91 9990868394
           </a>
-          <Button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" });
-            }}
-            size="lg"
-            className="rounded-lg bg-primary text-primary-foreground font-bold mt-2 cyan-glow relative z-10"
-          >
-            Get Started
-          </Button>
+          <Link href="/contact" className="relative z-10">
+            <Button
+              size="lg"
+              className="rounded-lg bg-primary text-primary-foreground font-bold mt-2 cyan-glow"
+            >
+              Get Started
+            </Button>
+          </Link>
           <span className="mono-label text-xs text-primary/40 absolute bottom-8 z-10">
             rksglobal.co.in
           </span>
