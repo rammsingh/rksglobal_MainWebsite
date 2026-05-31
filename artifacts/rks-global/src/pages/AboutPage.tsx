@@ -197,8 +197,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <Values />
       <Team />
+      <Values />
 
       {/* CTA */}
       <section className="py-24 bg-background relative overflow-hidden border-t border-border">
