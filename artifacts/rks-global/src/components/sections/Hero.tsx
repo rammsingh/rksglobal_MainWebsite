@@ -60,7 +60,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold tracking-tight text-white leading-[1.08] mb-7 max-w-5xl mx-auto"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-extrabold tracking-tight text-foreground leading-[1.08] mb-7 max-w-5xl mx-auto"
         >
           Trusted AI &amp; Software
           <br />
@@ -76,7 +76,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
-          className="text-lg md:text-xl text-white/55 max-w-2xl mx-auto mb-11 leading-relaxed"
+          className="text-lg md:text-xl text-foreground/55 max-w-2xl mx-auto mb-11 leading-relaxed"
         >
           RKS Global AI Consulting delivers scalable software, intelligent data engineering, and AI-driven solutions — built for Indian startups and enterprises that want to lead with data.
         </motion.p>
@@ -100,7 +100,7 @@ export function Hero() {
           <Button
             variant="outline"
             size="lg"
-            className="rounded-lg border-border hover:border-primary/40 hover:bg-primary/5 text-white h-14 px-9 text-base font-semibold"
+            className="rounded-lg border-border hover:border-primary/40 hover:bg-primary/5 text-foreground h-14 px-9 text-base font-semibold"
             onClick={() => document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" })}
             data-testid="button-hero-services"
           >
@@ -118,7 +118,7 @@ export function Hero() {
           {TRUST_BADGES.map(({ icon: Icon, label }) => (
             <div
               key={label}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/80 border border-border hover:border-primary/30 text-white/60 text-sm font-medium backdrop-blur-sm transition-colors"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/80 border border-border hover:border-primary/30 text-foreground/60 text-sm font-medium backdrop-blur-sm transition-colors"
             >
               <Icon className="w-4 h-4 text-primary shrink-0" />
               {label}

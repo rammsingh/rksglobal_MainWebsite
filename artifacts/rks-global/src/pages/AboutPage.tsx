@@ -9,7 +9,7 @@ import { Team } from "@/components/sections/Team";
 import { Button } from "@/components/ui/button";
 
 // @ts-ignore
-import officeExterior from "@assets/Kanchan_3_1780197614458.jpeg";
+import officeExterior from "@assets/image_1780199893128.png";
 // @ts-ignore
 import officeInterior from "@assets/Ramakant_Desk2_1780197614458.jpeg";
 
@@ -56,13 +56,13 @@ export default function AboutPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">about.rks_global</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Built in India.{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 Delivered Globally.
               </span>
             </h1>
-            <p className="text-xl text-white/55 leading-relaxed max-w-2xl">
+            <p className="text-xl text-foreground/55 leading-relaxed max-w-2xl">
               RKS Global AI Consulting Pvt. Ltd. is a premier technology partner specialising in AI, Agentic AI, Data Engineering, Analytics, and Software Solutions — serving clients across India, USA, UK, and UAE.
             </p>
           </motion.div>
@@ -84,16 +84,16 @@ export default function AboutPage() {
                 <span className="w-2 h-2 rounded-full bg-accent agent-active" />
                 <span className="mono-label text-xs text-accent uppercase tracking-widest">company.story</span>
               </div>
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
                 Democratising enterprise-grade{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">
                   AI for every business.
                 </span>
               </h2>
-              <p className="text-white/60 text-lg leading-relaxed mb-6">
+              <p className="text-foreground/60 text-lg leading-relaxed mb-6">
                 RKS Global was founded in September 2025 with a singular vision: to make enterprise-level AI and data capabilities accessible to businesses of all sizes — from Indian startups to global enterprises in the USA, UK, and UAE.
               </p>
-              <p className="text-white/60 leading-relaxed mb-8">
+              <p className="text-foreground/60 leading-relaxed mb-8">
                 Operating from our headquarters in Greater Noida West, Uttar Pradesh, our team of engineers, architects, and strategists are committed to delivering excellence, security, and scalability on every engagement. We bridge the gap between complex data systems and actionable business outcomes.
               </p>
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
                     </div>
                     <div className="pb-5">
                       <div className="mono-label text-xs text-primary uppercase tracking-widest mb-1">{m.year}</div>
-                      <p className="text-white/65 text-sm leading-relaxed">{m.event}</p>
+                      <p className="text-foreground/65 text-sm leading-relaxed">{m.event}</p>
                     </div>
                   </div>
                 ))}
@@ -146,8 +146,8 @@ export default function AboutPage() {
                   { v: "2025", l: "Incorporated" },
                 ].map(({ v, l }) => (
                   <div key={l} className="bg-card border border-border rounded-xl p-4 text-center">
-                    <div className="text-2xl font-extrabold text-white cyan-glow-text mb-1">{v}</div>
-                    <div className="mono-label text-[10px] text-white/40 uppercase tracking-widest">{l}</div>
+                    <div className="text-2xl font-extrabold text-foreground cyan-glow-text mb-1">{v}</div>
+                    <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest">{l}</div>
                   </div>
                 ))}
               </div>
@@ -172,7 +172,7 @@ export default function AboutPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">our.differentiators</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
               What sets us apart from the crowd
             </h2>
           </motion.div>
@@ -189,8 +189,8 @@ export default function AboutPage() {
                 <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center mb-5 group-hover:bg-primary/15 transition-colors">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
-                <h4 className="font-bold text-white mb-2">{item.title}</h4>
-                <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                <h4 className="font-bold text-foreground mb-2">{item.title}</h4>
+                <p className="text-sm text-foreground/50 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -205,10 +205,10 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/6 via-transparent to-accent/5 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10 text-center max-w-2xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
               Ready to work with us?
             </h2>
-            <p className="text-white/55 mb-8">
+            <p className="text-foreground/55 mb-8">
               Get in touch and let's scope your project together.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -218,7 +218,7 @@ export default function AboutPage() {
                 </Button>
               </Link>
               <Link href="/services">
-                <Button variant="outline" className="border-border text-white hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
+                <Button variant="outline" className="border-border text-foreground hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
                   View Services
                 </Button>
               </Link>

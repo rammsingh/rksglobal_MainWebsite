@@ -72,13 +72,13 @@ export default function ContactPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">contact.us — response within 24hrs</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Let's build the{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 future together.
               </span>
             </h1>
-            <p className="text-xl text-white/55 leading-relaxed">
+            <p className="text-xl text-foreground/55 leading-relaxed">
               Whether you're in India, USA, UK, or UAE — reach out and our team will respond within one business day with a tailored consultation.
             </p>
           </motion.div>
@@ -100,7 +100,7 @@ export default function ContactPage() {
               {/* Contact details */}
               <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-                <h3 className="text-lg font-bold text-white mb-6 relative z-10">Direct Contact</h3>
+                <h3 className="text-lg font-bold text-foreground mb-6 relative z-10">Direct Contact</h3>
                 <div className="space-y-5 relative z-10">
                   <a href="tel:9990868394" className="flex items-start gap-3 group" data-testid="contact-phone">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
@@ -108,7 +108,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Phone</div>
-                      <div className="text-white font-semibold">+91 9990868394</div>
+                      <div className="text-foreground font-semibold">+91 9990868394</div>
                     </div>
                   </a>
 
@@ -118,7 +118,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Email</div>
-                      <div className="text-white font-semibold">contact@rksglobal.co.in</div>
+                      <div className="text-foreground font-semibold">contact@rksglobal.co.in</div>
                     </div>
                   </a>
 
@@ -128,7 +128,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Registered Office</div>
-                      <div className="text-white/65 text-sm leading-relaxed">
+                      <div className="text-foreground/65 text-sm leading-relaxed">
                         Shop No. 124, 5th Floor, Plot No. C1-A,<br />
                         Sector 16B, Greater Noida West<br />
                         (Noida Extension), UP – 201009, India
@@ -138,15 +138,15 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-border relative z-10">
-                  <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-1">CIN</div>
-                  <div className="mono-label text-xs text-white/40">U62013UP2025PTC233974</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-1">CIN</div>
+                  <div className="mono-label text-xs text-foreground/40">U62013UP2025PTC233974</div>
                 </div>
               </div>
 
               {/* Global offices */}
               <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-                <h3 className="text-lg font-bold text-white mb-5 relative z-10">Global Presence</h3>
+                <h3 className="text-lg font-bold text-foreground mb-5 relative z-10">Global Presence</h3>
                 <div className="space-y-4 relative z-10">
                   {GLOBAL_OFFICES.map(({ flag, country, tz, hours, primary }) => (
                     <div key={country} className={`flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0 ${primary ? "opacity-100" : "opacity-70"}`}>
@@ -154,9 +154,9 @@ export default function ContactPage() {
                         {flag}
                       </div>
                       <div>
-                        <div className="text-white text-sm font-semibold">{country}</div>
+                        <div className="text-foreground text-sm font-semibold">{country}</div>
                         <div className="mono-label text-[10px] text-primary/60 mb-0.5">{tz}</div>
-                        <div className="text-white/40 text-xs">{hours}</div>
+                        <div className="text-foreground/40 text-xs">{hours}</div>
                       </div>
                     </div>
                   ))}
@@ -178,7 +178,7 @@ export default function ContactPage() {
                     <span className="w-2 h-2 rounded-full bg-primary agent-active" />
                     <span className="mono-label text-xs text-primary uppercase tracking-widest">inquiry.form</span>
                   </div>
-                  <h3 className="text-2xl font-bold text-white mb-7">Send us a message</h3>
+                  <h3 className="text-2xl font-bold text-foreground mb-7">Send us a message</h3>
 
                   <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                     <div className="grid sm:grid-cols-2 gap-5">
@@ -186,7 +186,7 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
                         <input
                           type="text"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your name"
                           data-testid="input-name"
                         />
@@ -195,7 +195,7 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Company Name</label>
                         <input
                           type="text"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your company"
                           data-testid="input-company"
                         />
@@ -207,7 +207,7 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Email Address *</label>
                         <input
                           type="email"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="you@company.com"
                           data-testid="input-email"
                         />
@@ -215,7 +215,7 @@ export default function ContactPage() {
                       <div>
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
                         <select
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                           data-testid="select-country"
                         >
                           <option value="" className="bg-background">Select country…</option>
@@ -232,7 +232,7 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
                       <select
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-service"
                       >
                         <option value="" className="bg-background">Select a service…</option>
@@ -252,7 +252,7 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
                       <select
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-budget"
                       >
                         <option value="" className="bg-background">Select a range…</option>
@@ -267,7 +267,7 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Message *</label>
                       <textarea
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
                         placeholder="Tell us about your project, challenge, or requirement…"
                         data-testid="input-message"
                       />
@@ -297,7 +297,7 @@ export default function ContactPage() {
               <span className="w-2 h-2 rounded-full bg-accent agent-active" />
               <span className="mono-label text-xs text-accent uppercase tracking-widest">faq.common_questions</span>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-10">Frequently Asked Questions</h2>
+            <h2 className="text-3xl font-bold text-foreground mb-10">Frequently Asked Questions</h2>
             <div className="space-y-5">
               {FAQ.map((item, i) => (
                 <motion.div
@@ -309,8 +309,8 @@ export default function ContactPage() {
                   className="bg-card border border-border rounded-xl p-6 hover:border-accent/35 transition-colors duration-300"
                 >
                   <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-2">Q_{String(i + 1).padStart(2, "0")}</div>
-                  <h4 className="font-bold text-white mb-2">{item.q}</h4>
-                  <p className="text-white/55 text-sm leading-relaxed">{item.a}</p>
+                  <h4 className="font-bold text-foreground mb-2">{item.q}</h4>
+                  <p className="text-foreground/55 text-sm leading-relaxed">{item.a}</p>
                 </motion.div>
               ))}
             </div>

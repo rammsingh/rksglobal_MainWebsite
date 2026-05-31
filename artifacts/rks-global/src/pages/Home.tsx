@@ -113,8 +113,8 @@ export default function Home() {
                 className={`p-5 rounded-xl border ${primary ? "border-primary/40 bg-primary/5" : "border-border bg-card"} text-center`}
               >
                 <div className="mono-label text-2xl mb-2">{code}</div>
-                <div className="text-white font-bold text-sm mb-1">{name}</div>
-                <div className="text-white/45 text-xs">{desc}</div>
+                <div className="text-foreground font-bold text-sm mb-1">{name}</div>
+                <div className="text-foreground/45 text-xs">{desc}</div>
               </motion.div>
             ))}
           </div>
@@ -138,13 +138,13 @@ export default function Home() {
                 <span className="w-2 h-2 rounded-full bg-primary agent-active" />
                 <span className="mono-label text-xs text-primary uppercase tracking-widest">our.services</span>
               </div>
-              <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight">
+              <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
                 Everything your business needs to{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">lead with AI.</span>
               </h2>
             </div>
             <Link href="/services">
-              <Button variant="outline" className="border-border text-white hover:border-primary hover:text-primary gap-2 shrink-0">
+              <Button variant="outline" className="border-border text-foreground hover:border-primary hover:text-primary gap-2 shrink-0">
                 View All 9 Services <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -171,8 +171,8 @@ export default function Home() {
                 <div className="w-11 h-11 rounded-xl bg-white/5 border border-border group-hover:border-primary/30 flex items-center justify-center mb-4 relative z-10 transition-colors">
                   <svc.icon className="w-5 h-5 text-primary" />
                 </div>
-                <h4 className="font-bold text-white mb-2 relative z-10">{svc.title}</h4>
-                <p className="text-sm text-white/50 leading-relaxed relative z-10">{svc.desc}</p>
+                <h4 className="font-bold text-foreground mb-2 relative z-10">{svc.title}</h4>
+                <p className="text-sm text-foreground/50 leading-relaxed relative z-10">{svc.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -202,7 +202,7 @@ export default function Home() {
               <span className="w-2 h-2 rounded-full bg-accent agent-active" />
               <span className="mono-label text-xs text-accent uppercase tracking-widest">why.rks_global</span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
               The competitive advantage of choosing an{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">India-based AI firm.</span>
             </h2>
@@ -221,8 +221,8 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-5 group-hover:bg-accent/15 transition-colors">
                   <item.icon className="w-6 h-6 text-accent" />
                 </div>
-                <h4 className="font-bold text-white mb-2">{item.title}</h4>
-                <p className="text-sm text-white/50 leading-relaxed">{item.desc}</p>
+                <h4 className="font-bold text-foreground mb-2">{item.title}</h4>
+                <p className="text-sm text-foreground/50 leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -245,11 +245,11 @@ export default function Home() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">ready.to_start</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               Let's build something{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">intelligent.</span>
             </h2>
-            <p className="text-lg text-white/55 mb-10 max-w-xl mx-auto">
+            <p className="text-lg text-foreground/55 mb-10 max-w-xl mx-auto">
               From a quick AI proof-of-concept to a full data platform — our team is ready to scope, plan, and deliver. Response within one business day.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -259,7 +259,7 @@ export default function Home() {
                 </Button>
               </Link>
               <Link href="/services">
-                <Button variant="outline" className="border-border text-white hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
+                <Button variant="outline" className="border-border text-foreground hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
                   Explore Services
                 </Button>
               </Link>

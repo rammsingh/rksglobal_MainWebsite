@@ -29,7 +29,7 @@ export function Values() {
             <span className="w-2 h-2 rounded-full bg-accent agent-active" />
             <span className="mono-label text-xs text-accent uppercase tracking-widest">core.values</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground">
             Principles that drive every{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">decision.</span>
           </h2>
@@ -49,8 +49,8 @@ export function Values() {
               <div className="w-12 h-12 rounded-xl bg-background border border-border flex items-center justify-center text-primary group-hover:border-primary/40 group-hover:bg-primary/10 transition-all duration-300">
                 <value.icon className="w-5 h-5" />
               </div>
-              <span className="text-white/80 font-semibold text-sm text-center">{value.name}</span>
-              <span className="mono-label text-[10px] text-white/25">{value.code}</span>
+              <span className="text-foreground/80 font-semibold text-sm text-center">{value.name}</span>
+              <span className="mono-label text-[10px] text-foreground/25">{value.code}</span>
             </motion.div>
           ))}
         </div>

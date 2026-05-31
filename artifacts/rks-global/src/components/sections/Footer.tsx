@@ -34,17 +34,17 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-background border-t border-border pt-20 pb-10 overflow-hidden" data-testid="footer">
-      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+    <footer className="relative pt-20 pb-10 overflow-hidden" style={{background:"hsl(215 50% 10%)"}} data-testid="footer">
+      <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" style={{"--grid-color":"rgba(255,255,255,0.08)"} as React.CSSProperties} />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
 
         {/* Global presence strip */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16 p-5 bg-secondary rounded-2xl border border-border">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-16 p-5 bg-white/5 rounded-2xl border border-white/10">
           {GLOBAL_PRESENCE.map(({ flag, country, city, tz }) => (
             <div key={country} className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center shrink-0 mono-label text-sm">
+              <div className="w-8 h-8 rounded-lg bg-white/8 border border-white/15 flex items-center justify-center shrink-0 mono-label text-sm text-white">
                 {flag}
               </div>
               <div>
@@ -72,7 +72,7 @@ export function Footer() {
                 className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
                 data-testid="footer-phone"
               >
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-white/8 border border-white/15 flex items-center justify-center group-hover:border-primary/40 transition-colors shrink-0">
                   <Phone className="w-3.5 h-3.5 text-primary" />
                 </div>
                 <span className="mono-label">+91 9990868394</span>
@@ -83,7 +83,7 @@ export function Footer() {
                 className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
                 data-testid="footer-email"
               >
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-white/8 border border-white/15 flex items-center justify-center group-hover:border-primary/40 transition-colors shrink-0">
                   <Mail className="w-3.5 h-3.5 text-primary" />
                 </div>
                 contact@rksglobal.co.in
@@ -96,14 +96,14 @@ export function Footer() {
                 className="flex items-center gap-3 text-sm text-white/60 hover:text-primary transition-colors group"
                 data-testid="footer-website"
               >
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center group-hover:border-primary/30 transition-colors shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-white/8 border border-white/15 flex items-center justify-center group-hover:border-primary/40 transition-colors shrink-0">
                   <Globe className="w-3.5 h-3.5 text-primary" />
                 </div>
                 <span className="mono-label">www.rksglobal.co.in</span>
               </a>
 
               <div className="flex items-start gap-3 text-sm text-white/50">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-border flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-8 h-8 rounded-lg bg-white/8 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-3.5 h-3.5 text-primary" />
                 </div>
                 <span>
@@ -114,7 +114,7 @@ export function Footer() {
               </div>
             </div>
 
-            <div className="mono-label text-[11px] text-white/30 bg-secondary px-3 py-2 rounded-lg border border-border inline-block">
+            <div className="mono-label text-[11px] text-white/30 bg-white/8 px-3 py-2 rounded-lg border border-white/15 inline-block">
               CIN: U62013UP2025PTC233974
             </div>
           </div>
@@ -157,7 +157,7 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
           <div className="text-white/35 text-sm">
             &copy; {currentYear} RKS Global AI Consulting Pvt. Ltd. All rights reserved.
           </div>

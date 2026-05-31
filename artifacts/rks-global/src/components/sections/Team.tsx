@@ -35,16 +35,6 @@ const FOUNDER_EDUCATION = [
     institute: "Indian Institute of Technology (IIT) Patna",
     year: "2025–2027 (Pursuing)",
   },
-  {
-    degree: "M.Sc. — Information Technology",
-    institute: "Karnataka State Open University",
-    year: "2007",
-  },
-  {
-    degree: "B.Sc. — Mathematics",
-    institute: "Veer Kunwar Singh University",
-    year: "2003",
-  },
 ];
 
 const FOUNDER_CERTIFICATIONS = [
@@ -76,11 +66,11 @@ export function Team() {
             <span className="w-2 h-2 rounded-full bg-primary agent-active" />
             <span className="mono-label text-xs text-primary uppercase tracking-widest">leadership.team</span>
           </div>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-5">
+          <h3 className="text-4xl md:text-5xl font-bold text-foreground mb-5">
             Guided by{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Conviction</span>
           </h3>
-          <p className="text-lg text-white/55">
+          <p className="text-lg text-foreground/55">
             A leadership team committed to delivering exceptional value through technology, rooted in real-world engineering and decades of global delivery experience.
           </p>
         </motion.div>
@@ -124,10 +114,10 @@ export function Team() {
                 <div className="mono-label text-xs text-primary/70 uppercase tracking-widest mb-1.5">
                   CMD — Chairman & Managing Director
                 </div>
-                <h4 className="text-3xl md:text-4xl font-extrabold text-white mb-3">
+                <h4 className="text-3xl md:text-4xl font-extrabold text-foreground mb-3">
                   Ramakant Singh
                 </h4>
-                <p className="text-white/60 leading-relaxed">
+                <p className="text-foreground/60 leading-relaxed">
                   Senior Data & Analytics Architect with <span className="text-primary font-semibold">17+ years</span> of experience designing and modernising enterprise-scale data, BI, and analytics platforms for global organisations. Specialised in cloud-native architecture, reporting modernisation, and large-scale Lakehouse platform design. Recognised for delivering measurable impact — from 99% report performance improvements to enabling self-service analytics for 500+ enterprise users.
                 </p>
               </div>
@@ -137,14 +127,14 @@ export function Team() {
                 {FOUNDER_IMPACT.map(({ value, label }) => (
                   <div key={label} className="text-center">
                     <div className="text-xl font-extrabold text-primary cyan-glow-text">{value}</div>
-                    <div className="mono-label text-[10px] text-white/40 uppercase tracking-widest mt-0.5 leading-tight">{label}</div>
+                    <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mt-0.5 leading-tight">{label}</div>
                   </div>
                 ))}
               </div>
 
               {/* Expertise tags */}
               <div className="mb-8">
-                <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3 flex items-center gap-2">
+                <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3 flex items-center gap-2">
                   <Cpu className="w-3 h-3" /> Core Expertise
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -163,14 +153,14 @@ export function Team() {
               <div className="grid sm:grid-cols-2 gap-6">
                 {/* Education */}
                 <div>
-                  <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3 flex items-center gap-2">
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3 flex items-center gap-2">
                     <GraduationCap className="w-3 h-3" /> Education
                   </div>
                   <div className="space-y-3">
                     {FOUNDER_EDUCATION.map(({ degree, institute, year }) => (
                       <div key={degree} className="border-l-2 border-primary/30 pl-3">
-                        <div className="text-white text-sm font-semibold leading-snug">{degree}</div>
-                        <div className="text-white/45 text-xs">{institute}</div>
+                        <div className="text-foreground text-sm font-semibold leading-snug">{degree}</div>
+                        <div className="text-foreground/45 text-xs">{institute}</div>
                         <div className="mono-label text-[10px] text-primary/50">{year}</div>
                       </div>
                     ))}
@@ -179,31 +169,19 @@ export function Team() {
 
                 {/* Certifications */}
                 <div>
-                  <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3 flex items-center gap-2">
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3 flex items-center gap-2">
                     <Award className="w-3 h-3" /> Certifications
                   </div>
                   <div className="space-y-3">
                     {FOUNDER_CERTIFICATIONS.map(({ name, issuer, year }) => (
                       <div key={name} className="border-l-2 border-accent/30 pl-3">
-                        <div className="text-white text-sm font-semibold leading-snug">{name}</div>
-                        <div className="text-white/45 text-xs">{issuer}</div>
+                        <div className="text-foreground text-sm font-semibold leading-snug">{name}</div>
+                        <div className="text-foreground/45 text-xs">{issuer}</div>
                         <div className="mono-label text-[10px] text-accent/50">{year}</div>
                       </div>
                     ))}
                   </div>
 
-                  {/* LinkedIn */}
-                  <div className="mt-5">
-                    <a
-                      href="https://www.linkedin.com/in/ramakant-singh-0369b819"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 mono-label text-xs text-primary/70 hover:text-primary transition-colors border border-border hover:border-primary/40 px-3 py-2 rounded-lg"
-                    >
-                      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                      linkedin.com/in/ramakant-singh
-                    </a>
-                  </div>
                 </div>
               </div>
             </div>
@@ -240,10 +218,18 @@ export function Team() {
 
             <div className="p-7 relative z-10">
               <div className="mono-label text-xs text-accent/70 uppercase tracking-widest mb-1.5">Director</div>
-              <h4 className="text-2xl font-extrabold text-white mb-3">Kanchan Kumari</h4>
-              <p className="text-white/55 text-sm leading-relaxed">
+              <h4 className="text-2xl font-extrabold text-foreground mb-3">Kanchan Kumari</h4>
+              <p className="text-foreground/55 text-sm leading-relaxed mb-4">
                 Overseeing corporate strategy, governance, and organisational growth — ensuring that the company's core values translate into client success, continuous innovation, and a culture of excellence across every engagement.
               </p>
+              <div className="flex items-start gap-2.5">
+                <div className="w-7 h-7 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 mt-0.5">
+                  <svg className="w-3.5 h-3.5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0v6m-4-3.5l4 2 4-2"/></svg>
+                </div>
+                <div>
+                  <div className="text-foreground text-sm font-semibold leading-tight">B.Tech — Electrical &amp; Electronics Engineering</div>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

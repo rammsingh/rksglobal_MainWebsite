@@ -33,22 +33,22 @@ export function About() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">about.company</span>
             </div>
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h3 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               Built in India.{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 Delivered Globally.
               </span>
             </h3>
-            <p className="text-lg text-white/55 mb-6 leading-relaxed">
+            <p className="text-lg text-foreground/55 mb-6 leading-relaxed">
               RKS Global AI Consulting Pvt. Ltd. is a premier technology partner specialising in AI, Agentic AI, Data Engineering, Analytics, and Software Solutions. Founded in September 2025 with a vision to democratise enterprise-grade technology, we bridge the gap between complex data systems and actionable business outcomes.
             </p>
-            <p className="text-lg text-white/55 mb-10 leading-relaxed">
+            <p className="text-lg text-foreground/55 mb-10 leading-relaxed">
               Operating from our headquarters in Greater Noida West, Uttar Pradesh, our team of engineers, architects, and strategists are committed to delivering excellence, security, and scalability on every engagement.
             </p>
 
             <ul className="space-y-3 mb-10">
               {HIGHLIGHTS.map((item, i) => (
-                <li key={i} className="flex items-center gap-3 text-white/70">
+                <li key={i} className="flex items-center gap-3 text-foreground/70">
                   <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
                   {item}
                 </li>
@@ -57,12 +57,12 @@ export function About() {
 
             <div className="grid grid-cols-2 gap-6 border-t border-border pt-8">
               <div>
-                <div className="text-3xl font-extrabold text-white mb-1 cyan-glow-text">2025</div>
-                <div className="mono-label text-xs text-white/40 uppercase tracking-widest">Incorporated</div>
+                <div className="text-3xl font-extrabold text-foreground mb-1 cyan-glow-text">2025</div>
+                <div className="mono-label text-xs text-foreground/40 uppercase tracking-widest">Incorporated</div>
               </div>
               <div>
-                <div className="text-3xl font-extrabold text-white mb-1 cyan-glow-text">9+</div>
-                <div className="mono-label text-xs text-white/40 uppercase tracking-widest">Service Domains</div>
+                <div className="text-3xl font-extrabold text-foreground mb-1 cyan-glow-text">9+</div>
+                <div className="mono-label text-xs text-foreground/40 uppercase tracking-widest">Service Domains</div>
               </div>
             </div>
           </motion.div>

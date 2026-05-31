@@ -156,13 +156,13 @@ export function Services() {
               capabilities.active — 9 service domains
             </span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-5 leading-tight">
             Full-spectrum expertise —{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
               from AI to delivery.
             </span>
           </h2>
-          <p className="text-lg text-white/55 leading-relaxed">
+          <p className="text-lg text-foreground/55 leading-relaxed">
             From autonomous AI agents and data pipelines to software products, training, and strategic consulting — we cover every dimension of your technology journey.
           </p>
         </motion.div>
@@ -191,7 +191,7 @@ export function Services() {
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className={`w-1.5 h-1.5 rounded-full ${service.activeDot} agent-active`} />
-                  <span className="mono-label text-[10px] text-white/25">ACTIVE</span>
+                  <span className="mono-label text-[10px] text-foreground/25">ACTIVE</span>
                 </div>
               </div>
 
@@ -199,16 +199,16 @@ export function Services() {
                 <service.icon className={`w-6 h-6 ${service.accent}`} />
               </div>
 
-              <h4 className="text-lg font-bold text-white mb-2.5 relative z-10 leading-snug">
+              <h4 className="text-lg font-bold text-foreground mb-2.5 relative z-10 leading-snug">
                 {service.title}
               </h4>
-              <p className="text-white/50 text-sm leading-relaxed mb-5 relative z-10">
+              <p className="text-foreground/50 text-sm leading-relaxed mb-5 relative z-10">
                 {service.description}
               </p>
 
               <ul className="space-y-1.5 relative z-10">
                 {service.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2 text-xs text-white/40">
+                  <li key={h} className="flex items-center gap-2 text-xs text-foreground/40">
                     <ArrowRight className={`w-3 h-3 ${service.accent} shrink-0`} />
                     {h}
                   </li>

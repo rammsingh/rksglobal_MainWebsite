@@ -39,7 +39,7 @@ export function Transformation() {
                     <div className="w-3 h-3 rounded-full bg-primary agent-active" />
                   </div>
                   <div>
-                    <div className="text-white font-bold">Infrastructure Ready</div>
+                    <div className="text-foreground font-bold">Infrastructure Ready</div>
                     <div className="mono-label text-[11px] text-primary/60 mt-0.5">STATUS: SCALABLE · CLOUD_NATIVE=TRUE</div>
                   </div>
                 </div>
@@ -57,13 +57,13 @@ export function Transformation() {
               <span className="w-2 h-2 rounded-full bg-accent agent-active" />
               <span className="mono-label text-xs text-accent uppercase tracking-widest">digital.transformation</span>
             </div>
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            <h3 className="text-4xl md:text-5xl font-bold text-foreground mb-6 leading-tight">
               Future-proofing your{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">
                 technology stack.
               </span>
             </h3>
-            <p className="text-lg text-white/55 mb-10 leading-relaxed">
+            <p className="text-lg text-foreground/55 mb-10 leading-relaxed">
               We don't just build software — we architect the foundation for your future. By modernising legacy systems, deploying intelligent data pipelines, and integrating Agentic AI, we ensure your business remains agile and competitive in a data-first world.
             </p>
 
@@ -71,7 +71,7 @@ export function Transformation() {
               {FEATURES.map((item, i) => (
                 <li key={i} className="flex items-center gap-3">
                   <CheckCircle2 className="w-5 h-5 text-accent shrink-0" />
-                  <span className="text-white/75 text-lg">{item}</span>
+                  <span className="text-foreground/75 text-lg">{item}</span>
                 </li>
               ))}
             </ul>

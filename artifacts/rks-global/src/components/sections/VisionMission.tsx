@@ -28,8 +28,8 @@ export function VisionMission() {
               </div>
               <span className="mono-label text-xs text-primary uppercase tracking-widest">vision.statement</span>
             </div>
-            <h2 className="text-2xl font-bold text-white mb-4 relative z-10">Our Vision</h2>
-            <p className="text-white/60 text-lg leading-relaxed relative z-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 relative z-10">Our Vision</h2>
+            <p className="text-foreground/60 text-lg leading-relaxed relative z-10">
               To be a global leader in Software, Data &amp; AI-driven digital transformation, empowering businesses with intelligence and innovation.
             </p>
           </motion.div>
@@ -50,8 +50,8 @@ export function VisionMission() {
               </div>
               <span className="mono-label text-xs text-accent uppercase tracking-widest">mission.statement</span>
             </div>
-            <h2 className="text-2xl font-bold text-white mb-4 relative z-10">Our Mission</h2>
-            <p className="text-white/60 text-lg leading-relaxed relative z-10">
+            <h2 className="text-2xl font-bold text-foreground mb-4 relative z-10">Our Mission</h2>
+            <p className="text-foreground/60 text-lg leading-relaxed relative z-10">
               Delivering scalable, secure, and intelligent technology solutions that convert data into actionable insights.
             </p>
           </motion.div>

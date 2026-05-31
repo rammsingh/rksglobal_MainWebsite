@@ -1,75 +1,31 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+// @ts-ignore
+import logoIcon from "@assets/image_1780200720411.png";
 
 const NAV_LINKS = [
+  { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Industries", href: "/industries" },
-  { name: "About", href: "/about" },
   { name: "Work", href: "/case-studies" },
   { name: "Contact", href: "/contact" },
 ];
 
-function RKSLogo({ size = 44 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RKS Global AI Consulting logo — brain and globe">
-      {/* Background rounded square */}
-      <rect x="1" y="1" width="54" height="54" rx="10" fill="hsl(183 100% 50% / 0.12)" stroke="hsl(183 100% 50%)" strokeWidth="1.5"/>
-
-      {/* ── BRAIN — left half ── */}
-      {/* Outer brain crown */}
-      <path d="M28 7 C22 6 14 9 10 14 C6 18 5 25 7 30"
-            stroke="hsl(183 100% 50%)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
-      {/* Upper gyrus */}
-      <path d="M28 13 C22 11 14 15 11 21 C9 25 11 28 15 28 C20 28 25 25 28 23"
-            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
-      {/* Fold connector upper */}
-      <path d="M10 25 C9 28 9 31 10 34"
-            stroke="hsl(183 100% 50% / 0.55)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-      {/* Middle gyrus */}
-      <path d="M28 28 C22 26 12 29 9 34 C7 38 9 42 13 42 C18 42 24 39 28 37"
-            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
-      {/* Fold connector lower */}
-      <path d="M9 38 C9 42 11 46 14 48"
-            stroke="hsl(183 100% 50% / 0.55)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-      {/* Lower gyrus */}
-      <path d="M28 41 C22 39 14 42 11 47 C10 50 13 53 18 53 C22 53 26 51 28 49"
-            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
-      {/* Bottom outer arc */}
-      <path d="M7 31 C6 37 7 44 12 49"
-            stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-
-      {/* ── GLOBE — right half ── */}
-      {/* Outer globe arc */}
-      <path d="M28 7 C34 6 42 9 46 14 C50 19 51 25 49 31 C48 35 45 39 41 42 C37 45 33 48 28 49"
-            stroke="hsl(183 100% 50%)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
-      {/* Equator */}
-      <line x1="28" y1="28" x2="51" y2="28" stroke="hsl(183 100% 50% / 0.85)" strokeWidth="1.2"/>
-      {/* Upper latitude */}
-      <path d="M28 18 C35 18 44 19 49 22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-      {/* Lower latitude */}
-      <path d="M28 38 C35 38 44 37 49 34" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="1" strokeLinecap="round" fill="none"/>
-      {/* Inner longitude arc */}
-      <path d="M28 7 C34 17 34 39 28 49" stroke="hsl(183 100% 50% / 0.65)" strokeWidth="1" fill="none"/>
-      {/* Outer longitude arc */}
-      <path d="M28 7 C45 17 45 39 28 49" stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" fill="none"/>
-
-      {/* ── CENTER DIVIDER ── */}
-      <line x1="28" y1="4" x2="28" y2="52" stroke="hsl(183 100% 50%)" strokeWidth="1.3"/>
-    </svg>
-  );
-}
-
 export function RKSBrandLogo({ collapsed = false }: { collapsed?: boolean }) {
+  const size = collapsed ? 36 : 44;
   return (
     <div className="flex items-center gap-2.5">
-      <RKSLogo size={collapsed ? 36 : 42} />
+      <img
+        src={logoIcon}
+        alt="RKS Global AI Consulting icon"
+        className="object-contain"
+        style={{ height: size, width: size }}
+      />
       <div className="flex flex-col leading-none">
-        <span className="font-extrabold text-xl tracking-tight text-white leading-none">RKS</span>
-        <span className="font-bold text-[11px] tracking-[0.18em] text-primary uppercase leading-none mt-0.5">
-          GLOBAL AI
-        </span>
+        <span className="font-extrabold text-xl tracking-tight text-foreground leading-none">RKS</span>
+        <span className="font-bold text-[11px] tracking-[0.18em] text-primary uppercase leading-none mt-0.5">GLOBAL AI</span>
       </div>
     </div>
   );
@@ -122,7 +78,7 @@ export function Navbar() {
               className={`text-sm font-medium transition-colors duration-200 ${
                 location === link.href
                   ? "text-primary"
-                  : "text-white/60 hover:text-white"
+                  : "text-foreground/60 hover:text-foreground"
               }`}
               data-testid={`nav-link-${link.name.toLowerCase()}`}
             >
@@ -143,7 +99,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden z-50 text-white p-1"
+          className="md:hidden z-50 text-foreground p-1"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           data-testid="nav-mobile-toggle"
           aria-label="Toggle menu"
@@ -164,7 +120,7 @@ export function Navbar() {
               key={link.name}
               href={link.href}
               className={`text-2xl font-bold transition-colors relative z-10 ${
-                location === link.href ? "text-primary" : "text-white hover:text-primary"
+                location === link.href ? "text-primary" : "text-foreground hover:text-primary"
               }`}
             >
               {link.name}

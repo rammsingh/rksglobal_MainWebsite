@@ -116,13 +116,13 @@ export default function CaseStudiesPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">case.studies — client outcomes</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Real results for{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 real clients.
               </span>
             </h1>
-            <p className="text-xl text-white/55 leading-relaxed max-w-2xl">
+            <p className="text-xl text-foreground/55 leading-relaxed max-w-2xl">
               Measurable outcomes delivered across AI, data engineering, analytics, and software — for clients in India, USA, UK, and UAE.
             </p>
           </motion.div>
@@ -140,7 +140,7 @@ export default function CaseStudiesPage() {
                 className={`mono-label text-xs px-4 py-2 rounded-lg border transition-all duration-200 ${
                   activeTag === tag
                     ? "bg-primary text-primary-foreground border-primary"
-                    : "border-border text-white/50 hover:border-primary/50 hover:text-primary bg-card"
+                    : "border-border text-foreground/50 hover:border-primary/50 hover:text-primary bg-card"
                 }`}
               >
                 {tag}
@@ -174,8 +174,8 @@ export default function CaseStudiesPage() {
                       </div>
                       <div>
                         <div className={`mono-label text-[10px] text-${cs.accent}/60 uppercase tracking-widest mb-1`}>{cs.id} · {cs.category}</div>
-                        <h3 className="text-xl md:text-2xl font-bold text-white leading-snug">{cs.title}</h3>
-                        <div className="text-white/45 text-sm mt-1">{cs.client}</div>
+                        <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">{cs.title}</h3>
+                        <div className="text-foreground/45 text-sm mt-1">{cs.client}</div>
                       </div>
                     </div>
                     <div className={`mono-label text-xs text-${cs.accent} bg-${cs.accent}/10 border border-${cs.accent}/25 px-4 py-2 rounded-xl shrink-0`}>
@@ -185,16 +185,16 @@ export default function CaseStudiesPage() {
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-2">The Challenge</div>
-                      <p className="text-white/60 text-sm leading-relaxed mb-6">{cs.challenge}</p>
-                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-2">Our Solution</div>
-                      <p className="text-white/60 text-sm leading-relaxed">{cs.solution}</p>
+                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">The Challenge</div>
+                      <p className="text-foreground/60 text-sm leading-relaxed mb-6">{cs.challenge}</p>
+                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Our Solution</div>
+                      <p className="text-foreground/60 text-sm leading-relaxed">{cs.solution}</p>
                     </div>
                     <div>
-                      <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3">Outcomes Delivered</div>
+                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Outcomes Delivered</div>
                       <ul className="space-y-2.5 mb-6">
                         {cs.outcomes.map((o) => (
-                          <li key={o} className={`flex items-start gap-2.5 text-sm text-white/65`}>
+                          <li key={o} className={`flex items-start gap-2.5 text-sm text-foreground/65`}>
                             <div className={`w-4 h-4 rounded-full bg-${cs.accent}/15 border border-${cs.accent}/30 flex items-center justify-center shrink-0 mt-0.5`}>
                               <div className={`w-1.5 h-1.5 rounded-full bg-${cs.accent}`} />
                             </div>
@@ -204,7 +204,7 @@ export default function CaseStudiesPage() {
                       </ul>
                       <div className="flex flex-wrap gap-2">
                         {cs.tags.map((t) => (
-                          <span key={t} className="mono-label text-[10px] text-white/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
+                          <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
                             {t}
                           </span>
                         ))}
@@ -224,10 +224,10 @@ export default function CaseStudiesPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/6 via-transparent to-accent/5 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10 text-center max-w-2xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
               Ready to become our next success story?
             </h2>
-            <p className="text-white/55 mb-8">
+            <p className="text-foreground/55 mb-8">
               Let's scope your project and design a solution that delivers measurable, lasting impact for your business.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -237,7 +237,7 @@ export default function CaseStudiesPage() {
                 </Button>
               </Link>
               <Link href="/services">
-                <Button variant="outline" className="border-border text-white hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
+                <Button variant="outline" className="border-border text-foreground hover:border-primary hover:text-primary px-8 py-5 rounded-xl text-base">
                   Our Services
                 </Button>
               </Link>

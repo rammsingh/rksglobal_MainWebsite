@@ -121,13 +121,13 @@ export default function IndustriesPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">industries.served — 6 verticals</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Deep domain expertise across{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 key industries.
               </span>
             </h1>
-            <p className="text-xl text-white/55 leading-relaxed max-w-2xl">
+            <p className="text-xl text-foreground/55 leading-relaxed max-w-2xl">
               We bring specialised AI, data engineering, and software delivery expertise to the sectors where data creates the most competitive advantage — in India and across the globe.
             </p>
           </motion.div>
@@ -159,14 +159,14 @@ export default function IndustriesPage() {
                       </div>
                       <div>
                         <div className={`mono-label text-[10px] text-${ind.accent}/60 uppercase tracking-widest mb-0.5`}>{ind.tag} · {ind.short}</div>
-                        <h3 className="text-xl font-bold text-white">{ind.name}</h3>
+                        <h3 className="text-xl font-bold text-foreground">{ind.name}</h3>
                       </div>
                     </div>
-                    <p className="text-white/60 leading-relaxed">{ind.desc}</p>
+                    <p className="text-foreground/60 leading-relaxed">{ind.desc}</p>
 
                     {/* Markets */}
                     <div className="flex items-center gap-2 mt-5">
-                      <span className="mono-label text-[10px] text-white/30 uppercase tracking-widest">Markets:</span>
+                      <span className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest">Markets:</span>
                       {ind.markets.map((m) => (
                         <span key={m} className={`mono-label text-[10px] text-${ind.accent}/70 bg-${ind.accent}/8 border border-${ind.accent}/20 px-2 py-0.5 rounded`}>{m}</span>
                       ))}
@@ -174,10 +174,10 @@ export default function IndustriesPage() {
                   </div>
 
                   <div>
-                    <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-3">Use Cases</div>
+                    <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Use Cases</div>
                     <ul className="space-y-2.5">
                       {ind.useCases.map((uc) => (
-                        <li key={uc} className="flex items-start gap-2.5 text-sm text-white/60">
+                        <li key={uc} className="flex items-start gap-2.5 text-sm text-foreground/60">
                           <CheckCircle2 className={`w-4 h-4 text-${ind.accent} shrink-0 mt-0.5`} />
                           {uc}
                         </li>
@@ -197,10 +197,10 @@ export default function IndustriesPage() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/6 via-transparent to-accent/5 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10 text-center max-w-2xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-5">
               Don't see your industry listed?
             </h2>
-            <p className="text-white/55 mb-8">
+            <p className="text-foreground/55 mb-8">
               Our engineering expertise transfers across all data-intensive sectors. Let's talk about your specific use case.
             </p>
             <Link href="/contact">

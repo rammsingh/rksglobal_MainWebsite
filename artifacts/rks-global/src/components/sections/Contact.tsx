@@ -22,13 +22,13 @@ export function Contact() {
             <span className="w-2 h-2 rounded-full bg-primary agent-active" />
             <span className="mono-label text-xs text-primary uppercase tracking-widest">contact.us</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-5 leading-tight">
             Let's build the{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
               future together.
             </span>
           </h2>
-          <p className="text-white/55 text-lg">
+          <p className="text-foreground/55 text-lg">
             Ready to transform your business with intelligent technology? Reach out — our team responds within one business day.
           </p>
         </motion.div>
@@ -40,7 +40,7 @@ export function Contact() {
             <div className="bg-secondary p-10 border-r border-border relative overflow-hidden">
               <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
               <div className="relative z-10">
-                <h3 className="text-xl font-bold text-white mb-8">Get in Touch</h3>
+                <h3 className="text-xl font-bold text-foreground mb-8">Get in Touch</h3>
 
                 <div className="space-y-7">
                   <a
@@ -53,7 +53,7 @@ export function Contact() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">Phone</div>
-                      <div className="text-white font-semibold text-lg">+91 9990868394</div>
+                      <div className="text-foreground font-semibold text-lg">+91 9990868394</div>
                     </div>
                   </a>
 
@@ -67,7 +67,7 @@ export function Contact() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">Email</div>
-                      <div className="text-white font-semibold">contact@rksglobal.co.in</div>
+                      <div className="text-foreground font-semibold">contact@rksglobal.co.in</div>
                     </div>
                   </a>
 
@@ -77,7 +77,7 @@ export function Contact() {
                     </div>
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">Registered Office</div>
-                      <div className="text-white/70 leading-relaxed">
+                      <div className="text-foreground/70 leading-relaxed">
                         Shop No. 124, 5th Floor, Plot No. C1-A,<br />
                         Sector 16B, Greater Noida West<br />
                         (Noida Extension), UP – 201009, India
@@ -88,15 +88,15 @@ export function Contact() {
 
                 {/* CIN */}
                 <div className="mt-10 pt-8 border-t border-border">
-                  <div className="mono-label text-[10px] text-white/30 uppercase tracking-widest mb-1">CIN</div>
-                  <div className="mono-label text-xs text-white/40">U62013UP2025PTC233974</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-1">CIN</div>
+                  <div className="mono-label text-xs text-foreground/40">U62013UP2025PTC233974</div>
                 </div>
               </div>
             </div>
 
             {/* Form panel */}
             <div className="p-10">
-              <h3 className="text-xl font-bold text-white mb-8">Send a Message</h3>
+              <h3 className="text-xl font-bold text-foreground mb-8">Send a Message</h3>
               <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                 <div>
                   <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">
@@ -104,7 +104,7 @@ export function Contact() {
                   </label>
                   <input
                     type="text"
-                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
+                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
                     placeholder="Full name"
                     data-testid="input-name"
                   />
@@ -115,7 +115,7 @@ export function Contact() {
                   </label>
                   <input
                     type="email"
-                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
+                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
                     placeholder="you@company.com"
                     data-testid="input-email"
                   />
@@ -125,7 +125,7 @@ export function Contact() {
                     Service Interest
                   </label>
                   <select
-                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                     data-testid="select-service"
                   >
                     <option value="" className="bg-background">Select a service…</option>
@@ -145,7 +145,7 @@ export function Contact() {
                     Message
                   </label>
                   <textarea
-                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-white placeholder-white/30 focus:outline-none focus:border-primary transition-colors h-28 resize-none font-sans"
+                    className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors h-28 resize-none font-sans"
                     placeholder="Tell us about your project or requirement…"
                     data-testid="input-message"
                   />

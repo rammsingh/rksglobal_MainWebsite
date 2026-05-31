@@ -60,7 +60,7 @@ export function Stats() {
               </div>
 
               <div className="flex items-baseline gap-0.5 mb-1">
-                <span className="text-3xl md:text-4xl font-extrabold text-white cyan-glow-text group-hover:text-primary transition-colors duration-300">
+                <span className="text-3xl md:text-4xl font-extrabold text-foreground cyan-glow-text group-hover:text-primary transition-colors duration-300">
                   {stat.value}
                 </span>
                 {stat.unit && (
@@ -68,7 +68,7 @@ export function Stats() {
                 )}
               </div>
 
-              <div className="text-sm text-white/50 font-medium">{stat.label}</div>
+              <div className="text-sm text-foreground/50 font-medium">{stat.label}</div>
             </motion.div>
           ))}
         </div>
