@@ -59,7 +59,7 @@ About → Services → Industries → Work → Contact
 - Full name: RKS Global AI Consulting Pvt. Ltd.
 - CIN: U62013UP2025PTC233974
 - Incorporated: September 2025
-- HQ: Shop No. 124, 5th Floor, Plot No. C1-A, Sector 16B, Greater Noida West (Noida Extension), UP – 201009, India
+- HQ: Shop No. 124, 5th Floor, Gaur World Smart Street, Greater Noida West, Noida, Uttar Pradesh – 201009, India
 - Phone: +91 9990868394 (footer and contact page only — not in navbar)
 - Email: contact@rksglobal.co.in
 - Website: rksglobal.co.in
