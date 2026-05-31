@@ -13,21 +13,50 @@ const NAV_LINKS = [
 
 function RKSLogo({ size = 44 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RKS Global AI Consulting logo icon">
-      <circle cx="22" cy="22" r="21" stroke="hsl(183 100% 50%)" strokeWidth="1.5" fill="hsl(183 100% 50% / 0.08)" />
-      <ellipse cx="22" cy="22" rx="14" ry="14" stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" fill="none" />
-      <ellipse cx="22" cy="22" rx="14" ry="6" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" fill="none" />
-      <line x1="8" y1="22" x2="36" y2="22" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" />
-      <line x1="22" y1="8" x2="22" y2="36" stroke="hsl(183 100% 50% / 0.4)" strokeWidth="1" />
-      <circle cx="22" cy="14" r="2" fill="hsl(183 100% 50%)" />
-      <circle cx="14" cy="22" r="2" fill="hsl(183 100% 50%)" />
-      <circle cx="30" cy="22" r="2" fill="hsl(183 100% 50%)" />
-      <circle cx="22" cy="30" r="2" fill="hsl(183 100% 50%)" />
-      <circle cx="22" cy="22" r="2.5" fill="hsl(166 100% 50%)" />
-      <line x1="22" y1="14" x2="14" y2="22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
-      <line x1="22" y1="14" x2="30" y2="22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
-      <line x1="14" y1="22" x2="22" y2="30" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
-      <line x1="30" y1="22" x2="22" y2="30" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="0.8" />
+    <svg width={size} height={size} viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="RKS Global AI Consulting logo — brain and globe">
+      {/* Background rounded square */}
+      <rect x="1" y="1" width="54" height="54" rx="10" fill="hsl(183 100% 50% / 0.12)" stroke="hsl(183 100% 50%)" strokeWidth="1.5"/>
+
+      {/* ── BRAIN — left half ── */}
+      {/* Outer brain crown */}
+      <path d="M28 7 C22 6 14 9 10 14 C6 18 5 25 7 30"
+            stroke="hsl(183 100% 50%)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
+      {/* Upper gyrus */}
+      <path d="M28 13 C22 11 14 15 11 21 C9 25 11 28 15 28 C20 28 25 25 28 23"
+            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
+      {/* Fold connector upper */}
+      <path d="M10 25 C9 28 9 31 10 34"
+            stroke="hsl(183 100% 50% / 0.55)" strokeWidth="1" strokeLinecap="round" fill="none"/>
+      {/* Middle gyrus */}
+      <path d="M28 28 C22 26 12 29 9 34 C7 38 9 42 13 42 C18 42 24 39 28 37"
+            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
+      {/* Fold connector lower */}
+      <path d="M9 38 C9 42 11 46 14 48"
+            stroke="hsl(183 100% 50% / 0.55)" strokeWidth="1" strokeLinecap="round" fill="none"/>
+      {/* Lower gyrus */}
+      <path d="M28 41 C22 39 14 42 11 47 C10 50 13 53 18 53 C22 53 26 51 28 49"
+            stroke="hsl(183 100% 50%)" strokeWidth="1.2" strokeLinecap="round" fill="none"/>
+      {/* Bottom outer arc */}
+      <path d="M7 31 C6 37 7 44 12 49"
+            stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" strokeLinecap="round" fill="none"/>
+
+      {/* ── GLOBE — right half ── */}
+      {/* Outer globe arc */}
+      <path d="M28 7 C34 6 42 9 46 14 C50 19 51 25 49 31 C48 35 45 39 41 42 C37 45 33 48 28 49"
+            stroke="hsl(183 100% 50%)" strokeWidth="1.4" strokeLinecap="round" fill="none"/>
+      {/* Equator */}
+      <line x1="28" y1="28" x2="51" y2="28" stroke="hsl(183 100% 50% / 0.85)" strokeWidth="1.2"/>
+      {/* Upper latitude */}
+      <path d="M28 18 C35 18 44 19 49 22" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="1" strokeLinecap="round" fill="none"/>
+      {/* Lower latitude */}
+      <path d="M28 38 C35 38 44 37 49 34" stroke="hsl(183 100% 50% / 0.6)" strokeWidth="1" strokeLinecap="round" fill="none"/>
+      {/* Inner longitude arc */}
+      <path d="M28 7 C34 17 34 39 28 49" stroke="hsl(183 100% 50% / 0.65)" strokeWidth="1" fill="none"/>
+      {/* Outer longitude arc */}
+      <path d="M28 7 C45 17 45 39 28 49" stroke="hsl(183 100% 50% / 0.5)" strokeWidth="1" fill="none"/>
+
+      {/* ── CENTER DIVIDER ── */}
+      <line x1="28" y1="4" x2="28" y2="52" stroke="hsl(183 100% 50%)" strokeWidth="1.3"/>
     </svg>
   );
 }
