@@ -172,7 +172,7 @@ export default function ContactPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:col-span-3"
             >
-              <div className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden">
+              <div id="inquiry" className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-7">

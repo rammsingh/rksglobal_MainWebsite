@@ -86,14 +86,14 @@ export function Navbar() {
             </Link>
           ))}
           <div className="flex items-center gap-3 ml-1">
-            <Link href="/contact">
+            <a href="/contact#inquiry">
               <Button
                 className="rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 cyan-glow"
                 data-testid="nav-cta"
               >
                 Get Started
               </Button>
-            </Link>
+            </a>
           </div>
         </nav>
 
@@ -132,14 +132,14 @@ export function Navbar() {
           >
             +91 9990868394
           </a>
-          <Link href="/contact" className="relative z-10">
+          <a href="/contact#inquiry" className="relative z-10">
             <Button
               size="lg"
               className="rounded-lg bg-primary text-primary-foreground font-bold mt-2 cyan-glow"
             >
               Get Started
             </Button>
-          </Link>
+          </a>
           <span className="mono-label text-xs text-primary/40 z-10">
             rksglobal.co.in
           </span>
