@@ -130,13 +130,6 @@ export function Navbar() {
             </Link>
           ))}
           <div className="flex items-center gap-3 ml-1">
-            <a
-              href="tel:9990868394"
-              className="mono-label text-xs text-primary/70 hover:text-primary transition-colors hidden lg:block"
-              data-testid="nav-phone"
-            >
-              +91 9990868394
-            </a>
             <Link href="/contact">
               <Button
                 className="rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 cyan-glow"
