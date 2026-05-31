@@ -6,7 +6,7 @@ import heroBg from "@/assets/hero-bg.png";
 
 const TRUST_BADGES = [
   { icon: ShieldCheck, label: "India Incorporated" },
-  { icon: Building2, label: "Ghaziabad HQ" },
+  { icon: Building2, label: "Greater Noida West HQ" },
   { icon: MapPin, label: "UP Registered" },
   { icon: Clock, label: "24/7 Support" },
 ];

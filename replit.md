@@ -1,45 +1,77 @@
-# [Project name]
+# RKS Global AI Consulting
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an India-based AI, Data Engineering, and Software consulting firm.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/rks-global run dev` — run the website (via workflow: `artifacts/rks-global: web`)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind CSS
+- Animations: framer-motion
+- Icons: lucide-react
+- UI primitives: shadcn/ui
+- Routing: wouter
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/rks-global/src/pages/Home.tsx` — page assembly (all sections in order)
+- `artifacts/rks-global/src/components/sections/` — one file per section
+- `artifacts/rks-global/src/index.css` — global theme, CSS utilities (`.grid-bg`, `.mono-label`, `.cyan-glow`, `.cyan-glow-text`, `.agent-active`)
+- `artifacts/rks-global/src/assets/` — images (team photos, hero-bg, digital-transformation)
+
+## Sections (in order)
+
+1. Navbar — logo, nav links, phone, CTA
+2. Hero — headline, badge, trust bar
+3. Stats — 9+ service domains, client-first, CIN, 24/7 support
+4. VisionMission — vision & mission cards
+5. Services — 9-card grid (AI, Agentic AI, Data Migration, Data Engineering, Data Analytics, Reporting & BI, Software Services & Products, Training & Development, IT Consulting & Advisory)
+6. Transformation — digital transformation section with image
+7. About — company info, Greater Noida West address, team photos
+8. Values — 6 core values
+9. Team — Ramakant Singh (CMD), Kanchan Kumari (Director)
+10. Contact — info panel + contact form with service selector
+11. Footer — links, social, CIN, copyright
+
+## Theme — "Autonomous Terminal Theme"
+
+- Background: `hsl(225 42% 6%)` deep charcoal
+- Primary: `hsl(183 100% 50%)` electric cyan
+- Accent: `hsl(166 100% 50%)` neon mint
+- Font: JetBrains Mono (mono labels), system sans-serif (body)
+- CSS utilities: `.grid-bg`, `.mono-label`, `.cyan-glow`, `.cyan-glow-text`, `.agent-active`
+
+## Company Info
+
+- Full name: RKS Global AI Consulting Pvt. Ltd.
+- CIN: U62013UP2025PTC233974
+- Incorporated: September 2025
+- HQ: Shop No. 124, 5th Floor, Plot No. C1-A, Sector 16B, Greater Noida West (Noida Extension), UP – 201009, India
+- Phone: +91 9990868394
+- Email: contact@rksglobal.co.in
+- Website: rksglobal.co.in
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Static single-page React app (no backend needed for this site)
+- All sections are scroll-anchor linked (`id="services"`, `id="about"`, etc.)
+- `RKSBrandLogo` component defined in `Navbar.tsx` and re-exported for use in `Footer.tsx`
+- Real team photos served from `@assets/` alias pointing to `src/assets/`
+- No API server required — the api-server artifact can remain stopped
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- No emojis in UI copy
+- Terminal/monospaced aesthetic for data labels and tags
+- Centered hero layout with pulsing status indicators
+- Electric cyan primary, neon mint accent throughout
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- The `api-server` workflow failing (EADDRINUSE) is expected and does not affect the website
+- `border-border` is the correct Tailwind token for the theme border color — do not use `border-white/5` or `border-white/10` directly
