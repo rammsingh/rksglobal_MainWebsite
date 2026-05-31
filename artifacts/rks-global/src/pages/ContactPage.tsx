@@ -214,6 +214,18 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
+                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/30 normal-case">(Optional)</span></label>
+                        <input
+                          type="tel"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          placeholder="+91 98765 43210"
+                          data-testid="input-mobile"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
                         <select
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
