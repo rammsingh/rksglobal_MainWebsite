@@ -9,7 +9,7 @@ import { Team } from "@/components/sections/Team";
 import { Button } from "@/components/ui/button";
 
 // @ts-ignore
-import officeExterior from "@assets/image_1780199893128.png";
+import officeExterior from "@assets/office_building_cropped.png";
 // @ts-ignore
 import officeInterior from "@assets/Ramakant_Desk2_1780197614458.jpeg";
 
@@ -126,7 +126,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.6 }}
                 className="rounded-2xl overflow-hidden border border-border aspect-[4/3] cyan-glow"
               >
-                <img src={officeExterior} alt="RKS Global Office" className="w-full h-full object-cover" />
+                <img src={officeExterior} alt="RKS Global Office" className="w-full h-full object-cover object-center" />
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.97 }}

@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { name: "Contact", href: "/contact" },
 ];
 
-export function RKSBrandLogo({ collapsed = false }: { collapsed?: boolean }) {
+export function RKSBrandLogo({ collapsed = false, inverted = false }: { collapsed?: boolean; inverted?: boolean }) {
   const size = collapsed ? 36 : 44;
   return (
     <div className="flex items-center gap-2.5">
@@ -21,11 +21,11 @@ export function RKSBrandLogo({ collapsed = false }: { collapsed?: boolean }) {
         src={logoIcon}
         alt="RKS Global AI Consulting icon"
         className="object-contain"
-        style={{ height: size, width: size }}
+        style={{ height: size, width: size, filter: inverted ? "brightness(0) invert(1)" : undefined }}
       />
       <div className="flex flex-col leading-none">
-        <span className="font-extrabold text-xl tracking-tight text-foreground leading-none">RKS</span>
-        <span className="font-bold text-[11px] tracking-[0.18em] text-primary uppercase leading-none mt-0.5">GLOBAL AI</span>
+        <span className={`font-extrabold text-xl tracking-tight leading-none ${inverted ? "text-white" : "text-foreground"}`}>RKS</span>
+        <span className={`font-bold text-[11px] tracking-[0.18em] uppercase leading-none mt-0.5 ${inverted ? "text-white/70" : "text-primary"}`}>GLOBAL AI</span>
       </div>
     </div>
   );
@@ -55,8 +55,8 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/90 backdrop-blur-xl border-b border-border py-2"
-          : "bg-transparent py-4"
+          ? "bg-background/95 backdrop-blur-xl border-b border-border shadow-sm py-2"
+          : "bg-white/70 backdrop-blur-sm border-b border-black/5 py-4"
       }`}
       data-testid="navbar"
     >

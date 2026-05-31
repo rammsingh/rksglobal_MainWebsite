@@ -60,7 +60,7 @@ export function Footer() {
           {/* Brand column */}
           <div className="md:col-span-5">
             <Link href="/" className="inline-block mb-6">
-              <RKSBrandLogo />
+              <RKSBrandLogo inverted />
             </Link>
             <p className="text-white/50 max-w-sm mb-6 leading-relaxed text-sm">
               India-headquartered AI, Data & Software consulting firm — delivering enterprise-grade solutions to clients across India, USA, UK, and UAE.

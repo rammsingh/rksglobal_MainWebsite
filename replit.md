@@ -19,32 +19,40 @@ Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an I
 
 ## Where things live
 
-- `artifacts/rks-global/src/pages/Home.tsx` — page assembly (all sections in order)
-- `artifacts/rks-global/src/components/sections/` — one file per section
+- `artifacts/rks-global/src/pages/` — page components (Home, AboutPage, ServicesPage, IndustriesPage, CaseStudiesPage, ContactPage)
+- `artifacts/rks-global/src/components/sections/` — reusable section components
 - `artifacts/rks-global/src/index.css` — global theme, CSS utilities (`.grid-bg`, `.mono-label`, `.cyan-glow`, `.cyan-glow-text`, `.agent-active`)
-- `artifacts/rks-global/src/assets/` — images (team photos, hero-bg, digital-transformation)
+- `artifacts/rks-global/src/assets/` — images (team photos, hero-bg)
+- `attached_assets/` — source images referenced via `@assets` Vite alias
 
-## Sections (in order)
+## Pages (multi-page app via wouter)
 
-1. Navbar — logo, nav links, phone, CTA
-2. Hero — headline, badge, trust bar
-3. Stats — 9+ service domains, client-first, CIN, 24/7 support
-4. VisionMission — vision & mission cards
-5. Services — 9-card grid (AI, Agentic AI, Data Migration, Data Engineering, Data Analytics, Reporting & BI, Software Services & Products, Training & Development, IT Consulting & Advisory)
-6. Transformation — digital transformation section with image
-7. About — company info, Greater Noida West address, team photos
-8. Values — 6 core values
-9. Team — Ramakant Singh (CMD), Kanchan Kumari (Director)
-10. Contact — info panel + contact form with service selector
-11. Footer — links, social, CIN, copyright
+1. `/` — Home: Hero, Stats, Services overview, Industries teaser, Case Studies teaser, CTA
+2. `/about` — About: Company story, office image, differentiators, team photos, Vision/Mission, Values, Team bios
+3. `/services` — Services: 9-domain service grid with full detail
+4. `/industries` — Industries: 6 verticals (BFSI, Healthcare, Retail, Manufacturing, Education, Government)
+5. `/case-studies` — Work: Case studies with filter tabs by service/market
+6. `/contact` — Contact: Direct contact info + inquiry form
 
-## Theme — "Autonomous Terminal Theme"
+## Navbar order
 
-- Background: `hsl(225 42% 6%)` deep charcoal
-- Primary: `hsl(183 100% 50%)` electric cyan
-- Accent: `hsl(166 100% 50%)` neon mint
+About → Services → Industries → Work → Contact
+
+## Theme — Light Professional Blue
+
+- Background: `hsl(0 0% 100%)` white
+- Foreground: `hsl(222 47% 11%)` deep navy
+- Primary: `hsl(211 90% 40%)` professional blue
+- Accent: `hsl(211 90% 50%)` bright blue
 - Font: JetBrains Mono (mono labels), system sans-serif (body)
 - CSS utilities: `.grid-bg`, `.mono-label`, `.cyan-glow`, `.cyan-glow-text`, `.agent-active`
+- Footer uses explicit dark navy background: `hsl(215 50% 10%)`
+
+## Logo
+
+- `RKSBrandLogo` component in `Navbar.tsx` — brain+globe icon (`@assets/image_1780200720411.png`) + "RKS / GLOBAL AI" text
+- Accepts `inverted` prop (boolean) — use `<RKSBrandLogo inverted />` in Footer for white logo on dark background
+- Re-exported from `Navbar.tsx` and imported in `Footer.tsx`
 
 ## Company Info
 
@@ -52,26 +60,31 @@ Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an I
 - CIN: U62013UP2025PTC233974
 - Incorporated: September 2025
 - HQ: Shop No. 124, 5th Floor, Plot No. C1-A, Sector 16B, Greater Noida West (Noida Extension), UP – 201009, India
-- Phone: +91 9990868394
+- Phone: +91 9990868394 (footer and contact page only — not in navbar)
 - Email: contact@rksglobal.co.in
 - Website: rksglobal.co.in
 
 ## Architecture decisions
 
-- Static single-page React app (no backend needed for this site)
-- All sections are scroll-anchor linked (`id="services"`, `id="about"`, etc.)
-- `RKSBrandLogo` component defined in `Navbar.tsx` and re-exported for use in `Footer.tsx`
-- Real team photos served from `@assets/` alias pointing to `src/assets/`
+- Multi-page React app using wouter — each page is a full component in `src/pages/`
+- All sections use scroll-anchor IDs where applicable
+- `RKSBrandLogo` defined and exported from `Navbar.tsx`, imported in `Footer.tsx`
+- Real team photos served from `@assets/` alias pointing to `attached_assets/`
+- Office building image is pre-cropped (`office_building_cropped.png`) to remove browser chrome and listing text
 - No API server required — the api-server artifact can remain stopped
 
 ## User preferences
 
 - No emojis in UI copy
 - Terminal/monospaced aesthetic for data labels and tags
-- Centered hero layout with pulsing status indicators
-- Electric cyan primary, neon mint accent throughout
+- Light professional blue theme (not dark/terminal)
+- Electric blue primary throughout
+- Phone number in footer and contact page only (not navbar)
 
 ## Gotchas
 
 - The `api-server` workflow failing (EADDRINUSE) is expected and does not affect the website
-- `border-border` is the correct Tailwind token for the theme border color — do not use `border-white/5` or `border-white/10` directly
+- `border-border` is the correct Tailwind token for the theme border color
+- Footer needs explicit dark background style (not `bg-background` which is now white)
+- `RKSBrandLogo` needs `inverted` prop in Footer context for visibility on dark background
+- Office building image (`@assets/office_building_cropped.png`) is a pre-cropped version of the original screenshot
