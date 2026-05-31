@@ -1,72 +1,148 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Code2, BrainCircuit, Database, LineChart, ArrowRight } from "lucide-react";
+import {
+  BrainCircuit,
+  Bot,
+  MoveHorizontal,
+  Database,
+  BarChart3,
+  FileBarChart2,
+  Code2,
+  GraduationCap,
+  Lightbulb,
+  ArrowRight,
+} from "lucide-react";
 
 const SERVICES = [
   {
-    icon: Code2,
+    icon: BrainCircuit,
     tag: "SVC_01",
-    title: "Software Development & Services",
-    description: "Enterprise-grade apps, SaaS platforms, automation tools, and cloud-native solutions engineered for scale and reliability.",
-    highlights: ["Custom Web & Mobile Apps", "SaaS Platforms", "Cloud-Native Architecture", "API & Integration Services"],
-    accentColor: "text-primary",
-    borderColor: "hover:border-primary/50",
-    glowColor: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.08)]",
+    title: "Artificial Intelligence",
+    description:
+      "End-to-end AI solutions — from model design to production deployment. We build intelligent systems that learn, adapt, and generate measurable ROI.",
+    highlights: ["ML Model Development", "NLP & Computer Vision", "AI-Powered Automation", "Generative AI Integration"],
+    accent: "text-primary",
+    hoverBorder: "hover:border-primary/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.07)]",
+    activeDot: "bg-primary",
   },
   {
-    icon: BrainCircuit,
+    icon: Bot,
     tag: "SVC_02",
-    title: "Data Science, AI & ML Solutions",
-    description: "From data engineering to intelligent process automation — we build AI systems that learn, adapt, and deliver real business outcomes.",
-    highlights: ["ML Model Development", "Predictive Analytics", "NLP & Computer Vision", "Intelligent Automation"],
-    accentColor: "text-accent",
-    borderColor: "hover:border-accent/50",
-    glowColor: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.08)]",
+    title: "Agentic AI",
+    description:
+      "Autonomous AI agents and multi-agent orchestration systems that execute complex multi-step workflows, make decisions, and operate without constant human oversight.",
+    highlights: ["Multi-Agent Workflows", "Task Automation Agents", "LLM-Powered Pipelines", "Agent Monitoring & Control"],
+    accent: "text-accent",
+    hoverBorder: "hover:border-accent/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.07)]",
+    activeDot: "bg-accent",
+  },
+  {
+    icon: MoveHorizontal,
+    tag: "SVC_03",
+    title: "Data Migration",
+    description:
+      "Seamless migration of data across databases, platforms, and clouds with zero data loss. We handle legacy system transitions, schema transformations, and validation.",
+    highlights: ["Database-to-Cloud Migration", "Legacy System Modernisation", "Schema Transformation", "Data Validation & Reconciliation"],
+    accent: "text-primary",
+    hoverBorder: "hover:border-primary/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.07)]",
+    activeDot: "bg-primary",
   },
   {
     icon: Database,
-    tag: "SVC_03",
-    title: "Data Engineering & Cloud Migration",
-    description: "End-to-end data architecture, ETL pipelines, and cloud migration strategies that modernise your data infrastructure.",
-    highlights: ["ETL Pipeline Design", "Cloud Migration (AWS/Azure/GCP)", "Data Warehousing", "Real-Time Streaming"],
-    accentColor: "text-primary",
-    borderColor: "hover:border-primary/50",
-    glowColor: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.08)]",
+    tag: "SVC_04",
+    title: "Data Engineering",
+    description:
+      "Robust data infrastructure — from ingestion to transformation to storage. We architect pipelines that scale with your business and deliver clean, reliable data.",
+    highlights: ["ETL / ELT Pipeline Design", "Data Warehousing", "Real-Time Streaming", "Cloud Data Architecture"],
+    accent: "text-accent",
+    hoverBorder: "hover:border-accent/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.07)]",
+    activeDot: "bg-accent",
   },
   {
-    icon: LineChart,
-    tag: "SVC_04",
-    title: "Business Intelligence & Analytics",
-    description: "Interactive dashboards, insight platforms, and BI infrastructure that convert raw data into competitive advantage.",
-    highlights: ["Executive Dashboards", "KPI Reporting Systems", "Data Visualisation", "Self-Service Analytics"],
-    accentColor: "text-accent",
-    borderColor: "hover:border-accent/50",
-    glowColor: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.08)]",
+    icon: BarChart3,
+    tag: "SVC_05",
+    title: "Data Analytics",
+    description:
+      "Convert raw data into competitive intelligence. Our analytics solutions surface patterns, trends, and predictive signals that drive smarter business decisions.",
+    highlights: ["Descriptive & Predictive Analytics", "Statistical Modelling", "Customer & Market Analytics", "Real-Time Data Insights"],
+    accent: "text-primary",
+    hoverBorder: "hover:border-primary/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.07)]",
+    activeDot: "bg-primary",
+  },
+  {
+    icon: FileBarChart2,
+    tag: "SVC_06",
+    title: "Reporting & Business Intelligence",
+    description:
+      "Interactive dashboards and self-service BI platforms that give decision-makers instant visibility into KPIs, operational metrics, and business performance.",
+    highlights: ["Executive Dashboards", "Power BI / Tableau Solutions", "KPI & OKR Reporting", "Self-Service Analytics"],
+    accent: "text-accent",
+    hoverBorder: "hover:border-accent/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.07)]",
+    activeDot: "bg-accent",
+  },
+  {
+    icon: Code2,
+    tag: "SVC_07",
+    title: "Software Services & Products",
+    description:
+      "Custom enterprise applications, SaaS platforms, and software products engineered for reliability, scale, and long-term maintainability.",
+    highlights: ["Custom Web & Mobile Apps", "SaaS Platform Development", "API & Microservices", "Cloud-Native Architecture"],
+    accent: "text-primary",
+    hoverBorder: "hover:border-primary/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.07)]",
+    activeDot: "bg-primary",
+  },
+  {
+    icon: GraduationCap,
+    tag: "SVC_08",
+    title: "Training & Development",
+    description:
+      "Hands-on training programmes in AI, ML, Data Engineering, and Cloud technologies — designed to upskill your teams and build internal data capabilities.",
+    highlights: ["AI & ML Workshops", "Data Engineering Bootcamps", "Cloud & BI Certification Prep", "Corporate Team Training"],
+    accent: "text-accent",
+    hoverBorder: "hover:border-accent/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(166_100%_50%/0.07)]",
+    activeDot: "bg-accent",
+  },
+  {
+    icon: Lightbulb,
+    tag: "SVC_09",
+    title: "IT Consulting & Advisory",
+    description:
+      "Strategic technology consulting to align your IT roadmap with business goals — covering digital transformation, data strategy, architecture reviews, and AI readiness.",
+    highlights: ["Digital Transformation Strategy", "Data & AI Roadmapping", "Architecture Assessment", "Technology Due Diligence"],
+    accent: "text-primary",
+    hoverBorder: "hover:border-primary/50",
+    glow: "group-hover:shadow-[0_0_30px_hsl(183_100%_50%/0.07)]",
+    activeDot: "bg-primary",
   },
 ];
 
 const containerVariants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.09 } },
 };
 
 const itemVariants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
 export function Services() {
   return (
     <section id="services" className="py-32 bg-background relative overflow-hidden" data-testid="section-services">
-      {/* Grid background */}
       <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-
-      {/* Corner glows */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[110px] pointer-events-none" />
 
       <div className="container mx-auto px-4 md:px-8 relative z-10">
-        {/* Section header */}
+        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -77,60 +153,63 @@ export function Services() {
           <div className="flex items-center gap-3 mb-5">
             <span className="w-2 h-2 rounded-full bg-primary agent-active" />
             <span className="mono-label text-xs text-primary uppercase tracking-widest">
-              capabilities.active
+              capabilities.active — 9 service domains
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-5 leading-tight">
-            Expertise built for the{" "}
+            Full-spectrum expertise —{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-              enterprise.
+              from AI to delivery.
             </span>
           </h2>
           <p className="text-lg text-white/55 leading-relaxed">
-            End-to-end technology solutions that drive efficiency, scalability, and intelligence across your organisation.
+            From autonomous AI agents and data pipelines to software products, training, and strategic consulting — we cover every dimension of your technology journey.
           </p>
         </motion.div>
 
-        {/* Service cards */}
+        {/* Grid: 3 columns on large screens, 2 on medium, 1 on mobile */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          className="grid md:grid-cols-2 gap-5"
+          viewport={{ once: true, margin: "-60px" }}
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {SERVICES.map((service, index) => (
             <motion.div
               key={index}
               variants={itemVariants}
               data-testid={`service-card-${index}`}
-              className={`bg-card border border-border ${service.borderColor} ${service.glowColor} rounded-2xl p-8 transition-all duration-300 group relative overflow-hidden`}
+              className={`bg-card border border-border ${service.hoverBorder} ${service.glow} rounded-2xl p-7 transition-all duration-300 group relative overflow-hidden`}
             >
-              {/* Inner grid */}
-              <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+              <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
 
-              {/* Top tag bar */}
-              <div className="flex items-center justify-between mb-6 relative z-10">
-                <span className={`mono-label text-xs ${service.accentColor} opacity-60 uppercase tracking-widest`}>
+              {/* Top tag row */}
+              <div className="flex items-center justify-between mb-5 relative z-10">
+                <span className={`mono-label text-[11px] ${service.accent} opacity-55 uppercase tracking-widest`}>
                   {service.tag}
                 </span>
                 <div className="flex items-center gap-1.5">
-                  <span className={`w-1.5 h-1.5 rounded-full ${service.accentColor.replace('text-', 'bg-')} agent-active`} />
-                  <span className="mono-label text-[10px] text-white/30">ACTIVE</span>
+                  <span className={`w-1.5 h-1.5 rounded-full ${service.activeDot} agent-active`} />
+                  <span className="mono-label text-[10px] text-white/25">ACTIVE</span>
                 </div>
               </div>
 
-              <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-5 bg-white/5 border border-border group-hover:border-primary/30 transition-colors relative z-10`}>
-                <service.icon className={`w-7 h-7 ${service.accentColor}`} />
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-white/5 border border-border group-hover:border-primary/25 transition-colors relative z-10`}>
+                <service.icon className={`w-6 h-6 ${service.accent}`} />
               </div>
 
-              <h4 className="text-xl font-bold text-white mb-3 relative z-10">{service.title}</h4>
-              <p className="text-white/55 leading-relaxed mb-6 relative z-10">{service.description}</p>
+              <h4 className="text-lg font-bold text-white mb-2.5 relative z-10 leading-snug">
+                {service.title}
+              </h4>
+              <p className="text-white/50 text-sm leading-relaxed mb-5 relative z-10">
+                {service.description}
+              </p>
 
-              <ul className="space-y-2 relative z-10">
+              <ul className="space-y-1.5 relative z-10">
                 {service.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2 text-sm text-white/50">
-                    <ArrowRight className={`w-3.5 h-3.5 ${service.accentColor} shrink-0`} />
+                  <li key={h} className="flex items-center gap-2 text-xs text-white/40">
+                    <ArrowRight className={`w-3 h-3 ${service.accent} shrink-0`} />
                     {h}
                   </li>
                 ))}

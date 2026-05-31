@@ -10,10 +10,15 @@ const COMPANY_LINKS = [
 ];
 
 const SERVICE_LINKS = [
-  "Software Development",
-  "Data Science & AI",
+  "Artificial Intelligence",
+  "Agentic AI",
+  "Data Migration",
   "Data Engineering",
-  "Business Intelligence",
+  "Data Analytics",
+  "Reporting & BI",
+  "Software Services & Products",
+  "Training & Development",
+  "IT Consulting & Advisory",
 ];
 
 export function Footer() {

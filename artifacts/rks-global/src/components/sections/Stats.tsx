@@ -4,11 +4,11 @@ import { ShieldCheck, Layers, MapPin, Clock } from "lucide-react";
 
 const STATS = [
   {
-    value: "4",
-    unit: "Core",
+    value: "9",
+    unit: "+",
     label: "Service Domains",
     icon: Layers,
-    mono: "SVC_DOMAINS=4",
+    mono: "SVC_DOMAINS=9",
   },
   {
     value: "100%",
@@ -36,10 +36,7 @@ const STATS = [
 export function Stats() {
   return (
     <section className="relative border-y border-border bg-secondary overflow-hidden" data-testid="section-stats">
-      {/* Subtle grid lines */}
       <div className="absolute inset-0 grid-bg opacity-40 pointer-events-none" />
-
-      {/* Cyan scan line */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
@@ -62,12 +59,12 @@ export function Stats() {
                 </span>
               </div>
 
-              <div className="flex items-baseline gap-1 mb-1">
+              <div className="flex items-baseline gap-0.5 mb-1">
                 <span className="text-3xl md:text-4xl font-extrabold text-white cyan-glow-text group-hover:text-primary transition-colors duration-300">
                   {stat.value}
                 </span>
                 {stat.unit && (
-                  <span className="text-lg font-bold text-primary/80">{stat.unit}</span>
+                  <span className="text-xl font-bold text-primary/80">{stat.unit}</span>
                 )}
               </div>
 

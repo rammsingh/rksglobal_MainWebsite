@@ -51,7 +51,7 @@ export function Hero() {
         >
           <span className="w-2 h-2 rounded-full bg-primary agent-active" />
           <span className="mono-label text-xs text-primary tracking-widest uppercase">
-            Custom AI Development &amp; Digital Solutions for Indian Businesses
+            AI · Agentic AI · Data Engineering · Analytics · Software · Training · Consulting
           </span>
         </motion.div>
 
