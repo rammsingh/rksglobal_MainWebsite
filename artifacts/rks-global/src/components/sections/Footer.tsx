@@ -80,9 +80,9 @@ export function Footer() {
                   <MapPin className="w-3.5 h-3.5 text-primary" />
                 </div>
                 <span>
-                  GWSS, Plot No. C-01, Sec 16B,<br />
-                  Shop No. AFIF124, Chhaprola,<br />
-                  Ghaziabad – 201009, UP, India
+                  Shop No. 124, 5th Floor, Plot No. C1-A,<br />
+                  Sector 16B, Greater Noida West<br />
+                  (Noida Extension), UP – 201009, India
                 </span>
               </div>
             </div>

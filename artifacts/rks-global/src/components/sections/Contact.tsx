@@ -46,9 +46,9 @@ export function Contact() {
                   <div>
                     <div className="text-white/50 text-sm mb-1 uppercase tracking-wider font-bold">Headquarters</div>
                     <div className="text-white text-lg leading-relaxed">
-                      GWSS, Plot No. C-01, Sec 16B, Shop No. AFIF124,<br />
-                      Chhaprola, Ghaziabad – 201009,<br />
-                      Uttar Pradesh, India
+                      Shop No. 124, 5th Floor, Plot No. C1-A,<br />
+                      Sector 16B, Greater Noida West<br />
+                      (Noida Extension), UP – 201009, India
                     </div>
                   </div>
                 </div>
