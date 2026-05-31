@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "RKS Global AI Consulting"
+version = "1.0.0"
+id = "artifacts/rks-global"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18401
+
+[services.development]
+run = "pnpm --filter @workspace/rks-global run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rks-global", "run", "build" ]
+publicDir = "artifacts/rks-global/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18401"
+BASE_PATH = "/"

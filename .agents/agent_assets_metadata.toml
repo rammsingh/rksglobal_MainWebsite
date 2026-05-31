@@ -1,0 +1,14 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "Pd9etKf7VigB5vxnxhtv2"
+uri = "file://artifacts/rks-global/src/assets/hero-bg.png"
+type = "image"
+title = "Hero background AI visualization"
+
+[[generated]]
+id = "wQrX9fJFV4wNNRu3AfxVA"
+uri = "file://artifacts/rks-global/src/assets/digital-transformation.png"
+type = "image"
+title = "Digital transformation data pipelines"
