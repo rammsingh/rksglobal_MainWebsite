@@ -17,7 +17,7 @@ export function VisionMission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6 }}
-            className="bg-card p-10 rounded-2xl border border-border hover:border-primary/40 relative group overflow-hidden transition-colors duration-300"
+            className="bg-card p-6 md:p-10 rounded-2xl border border-border hover:border-primary/40 relative group overflow-hidden transition-colors duration-300"
           >
             <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-br from-primary/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -39,7 +39,7 @@ export function VisionMission() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="bg-card p-10 rounded-2xl border border-border hover:border-accent/40 relative group overflow-hidden transition-colors duration-300"
+            className="bg-card p-6 md:p-10 rounded-2xl border border-border hover:border-accent/40 relative group overflow-hidden transition-colors duration-300"
           >
             <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
             <div className="absolute inset-0 bg-gradient-to-br from-accent/6 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />

@@ -91,7 +91,7 @@ export function Team() {
           <div className="grid lg:grid-cols-5 gap-0">
             {/* Photo column */}
             <div className="lg:col-span-2 relative">
-              <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[360px] relative overflow-hidden">
+              <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[240px] sm:min-h-[360px] relative overflow-hidden">
                 <img
                   src={ramakantPhoto}
                   alt="Ramakant Singh — Founder & CMD"
@@ -108,7 +108,7 @@ export function Team() {
             </div>
 
             {/* Profile content */}
-            <div className="lg:col-span-3 p-8 md:p-10 relative z-10">
+            <div className="lg:col-span-3 p-5 sm:p-8 md:p-10 relative z-10">
               {/* Name & title */}
               <div className="mb-7">
                 <div className="mono-label text-xs text-primary/70 uppercase tracking-widest mb-1.5">
@@ -123,7 +123,7 @@ export function Team() {
               </div>
 
               {/* Impact stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 p-5 bg-background/50 rounded-xl border border-border">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 p-4 sm:p-5 bg-background/50 rounded-xl border border-border">
                 {FOUNDER_IMPACT.map(({ value, label }) => (
                   <div key={label} className="text-center">
                     <div className="text-xl font-extrabold text-primary cyan-glow-text">{value}</div>
@@ -202,7 +202,7 @@ export function Team() {
 
           <div className="flex flex-col sm:flex-row">
             <div className="sm:w-48 shrink-0">
-              <div className="aspect-square sm:aspect-auto sm:h-full min-h-[180px] relative overflow-hidden">
+              <div className="aspect-square sm:aspect-auto sm:h-full min-h-[180px] max-h-56 sm:max-h-none relative overflow-hidden">
                 <img
                   src={kanchanPhoto}
                   alt="Kanchan Kumari — Director"

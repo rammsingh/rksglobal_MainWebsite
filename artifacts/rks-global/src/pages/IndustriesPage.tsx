@@ -121,7 +121,7 @@ export default function IndustriesPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">industries.served — 6 verticals</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Deep domain expertise across{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 key industries.

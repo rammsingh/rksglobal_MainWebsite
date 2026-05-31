@@ -116,7 +116,7 @@ export default function CaseStudiesPage() {
               <span className="w-2 h-2 rounded-full bg-primary agent-active" />
               <span className="mono-label text-xs text-primary uppercase tracking-widest">case.studies — client outcomes</span>
             </div>
-            <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
               Real results for{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
                 real clients.
@@ -130,7 +130,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Filter Tags */}
-      <section className="py-8 bg-secondary border-y border-border sticky top-[57px] z-30">
+      <section className="py-8 bg-secondary border-y border-border sticky top-[68px] z-30">
         <div className="container mx-auto px-4 md:px-8">
           <div className="flex flex-wrap gap-2">
             {ALL_TAGS.map((tag) => (

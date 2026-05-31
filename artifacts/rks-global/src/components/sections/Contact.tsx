@@ -37,7 +37,7 @@ export function Contact() {
           <div className="grid md:grid-cols-2">
 
             {/* Contact info panel */}
-            <div className="bg-secondary p-10 border-r border-border relative overflow-hidden">
+            <div className="bg-secondary p-6 md:p-10 border-b md:border-b-0 md:border-r border-border relative overflow-hidden">
               <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
               <div className="relative z-10">
                 <h3 className="text-xl font-bold text-foreground mb-8">Get in Touch</h3>
@@ -96,7 +96,7 @@ export function Contact() {
             </div>
 
             {/* Form panel */}
-            <div className="p-10">
+            <div className="p-6 md:p-10">
               <h3 className="text-xl font-bold text-foreground mb-8">Send a Message</h3>
               <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
                 <div>

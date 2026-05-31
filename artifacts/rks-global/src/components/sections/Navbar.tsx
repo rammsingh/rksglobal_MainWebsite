@@ -110,9 +110,9 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-7">
+        <div className="fixed inset-0 bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-6 overflow-y-auto py-24">
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
-          <div className="relative z-10 mb-4">
+          <div className="relative z-10 mb-2">
             <RKSBrandLogo />
           </div>
           {NAV_LINKS.map((link) => (
@@ -140,7 +140,7 @@ export function Navbar() {
               Get Started
             </Button>
           </Link>
-          <span className="mono-label text-xs text-primary/40 absolute bottom-8 z-10">
+          <span className="mono-label text-xs text-primary/40 z-10">
             rksglobal.co.in
           </span>
         </div>
