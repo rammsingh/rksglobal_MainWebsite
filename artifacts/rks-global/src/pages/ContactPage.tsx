@@ -304,14 +304,14 @@ export default function ContactPage() {
       {/* FAQ */}
       <section className="py-24 bg-secondary relative overflow-hidden border-t border-border">
         <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-3xl">
+        <div className="container mx-auto px-4 md:px-8 relative z-10 max-w-5xl">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-10">
               <span className="w-2 h-2 rounded-full bg-accent agent-active" />
               <span className="mono-label text-xs text-accent uppercase tracking-widest">faq.common_questions</span>
             </div>
             <h2 className="text-3xl font-bold text-foreground mb-10">Frequently Asked Questions</h2>
-            <div className="space-y-5">
+            <div className="grid sm:grid-cols-2 gap-5">
               {FAQ.map((item, i) => (
                 <motion.div
                   key={i}
