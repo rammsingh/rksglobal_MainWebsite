@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 // @ts-ignore
-import logoIcon from "@assets/image_1780200720411.png";
+import logoIcon from "@assets/logo_transparent.png";
 
 const NAV_LINKS = [
   { name: "About", href: "/about" },
