@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -59,6 +59,15 @@ const FAQ = [
 ];
 
 export default function ContactPage() {
+  useEffect(() => {
+    if (window.location.hash === "#inquiry") {
+      setTimeout(() => {
+        const el = document.getElementById("inquiry");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, []);
+
   return (
     <Layout>
       {/* Page Hero */}
