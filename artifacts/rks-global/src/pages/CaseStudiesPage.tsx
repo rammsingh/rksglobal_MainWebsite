@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
-  Bot, Database, BarChart3, BrainCircuit, ArrowRight, Tag
+  Bot, Database, BarChart3, BrainCircuit, ArrowRight, Tag, Dumbbell, CheckCircle2
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -215,6 +215,91 @@ export default function CaseStudiesPage() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Our Products */}
+      <section className="py-20 bg-secondary relative overflow-hidden border-t border-border">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-10">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-2 h-2 rounded-full bg-accent agent-active" />
+              <span className="mono-label text-xs text-accent uppercase tracking-widest">our.products — built in-house</span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground">
+              Products we've{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">built ourselves.</span>
+            </h2>
+            <p className="text-foreground/50 mt-3 max-w-xl">
+              Alongside client work, we build and ship our own software products — applying the same engineering standards we bring to every engagement.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300 max-w-3xl"
+          >
+            <div className="h-1 w-full bg-gradient-to-r from-accent/30 to-primary/20" />
+            <div className="p-8 md:p-10">
+              <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center shrink-0">
+                    <Dumbbell className="w-6 h-6 text-accent" />
+                  </div>
+                  <div>
+                    <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness SaaS</div>
+                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Gym Tracker</h3>
+                    <div className="text-foreground/45 text-sm mt-1">Internal Product — RKS Global AI Consulting</div>
+                  </div>
+                </div>
+                <span className="mono-label text-xs text-accent bg-accent/10 border border-accent/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent agent-active" />
+                  Live
+                </span>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                <div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
+                  <p className="text-foreground/60 text-sm leading-relaxed mb-6">
+                    A full-featured gym and fitness tracking web application that enables users to log workouts, monitor progress over time, manage exercise routines, and visualise their fitness journey through data-driven insights.
+                  </p>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built With</div>
+                  <p className="text-foreground/60 text-sm leading-relaxed">
+                    Designed and developed end-to-end by the RKS Global engineering team — from UI/UX through backend APIs, database design, and cloud deployment.
+                  </p>
+                </div>
+                <div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Key Features</div>
+                  <ul className="space-y-2.5 mb-6">
+                    {[
+                      "Workout logging and session history",
+                      "Exercise library with custom routine builder",
+                      "Progress tracking with visual charts",
+                      "Goal setting and milestone tracking",
+                      "Responsive web app — works on any device",
+                    ].map((f) => (
+                      <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/65">
+                        <CheckCircle2 className="w-4 h-4 text-accent/70 shrink-0 mt-0.5" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-2">
+                    {["Health Tech", "SaaS", "Web App", "India"].map((t) => (
+                      <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 
