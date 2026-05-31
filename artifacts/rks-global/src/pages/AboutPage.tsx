@@ -37,7 +37,7 @@ const DIFFERENTIATORS = [
 ];
 
 const STORY_MILESTONES = [
-  { year: "Sept 2025", event: "RKS Global AI Consulting Pvt. Ltd. incorporated under CIN U62013UP2025PTC233974." },
+  { year: "Sept 2025", event: "RKS Global AI Consulting Pvt. Ltd.\nIncorporated under CIN U62013UP2025PTC233974." },
   { year: "Oct 2025", event: "First client engagements in AI & Data Engineering, serving Indian startups and enterprises." },
   { year: "Nov 2025", event: "Expanded capabilities to include Agentic AI, multi-agent workflow automation." },
   { year: "2026", event: "Extended global reach to USA, UK, and UAE markets." },
@@ -111,7 +111,7 @@ export default function AboutPage() {
                     </div>
                     <div className="pb-5">
                       <div className="mono-label text-xs text-primary uppercase tracking-widest mb-1">{m.year}</div>
-                      <p className="text-foreground/65 text-sm leading-relaxed">{m.event}</p>
+                      <p className="text-foreground/65 text-sm leading-relaxed whitespace-pre-line">{m.event}</p>
                     </div>
                   </div>
                 ))}
