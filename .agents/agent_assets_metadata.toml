@@ -17,3 +17,9 @@ id = "lMW1CSUDLVPlQ5tF0WaTm"
 uri = "file://rksglobal-website.zip"
 type = "unspecified"
 title = "RKS Global Website — Ready for GoDaddy"
+
+[[outputs]]
+id = "3M4FfUjcy10ekNGwTkDGA"
+uri = "file://index-html-download.zip"
+type = "unspecified"
+title = "index.html — RKS Global"
