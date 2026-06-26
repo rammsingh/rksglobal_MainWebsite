@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "Pd9etKf7VigB5vxnxhtv2"
@@ -12,3 +11,9 @@ id = "wQrX9fJFV4wNNRu3AfxVA"
 uri = "file://artifacts/rks-global/src/assets/digital-transformation.png"
 type = "image"
 title = "Digital transformation data pipelines"
+
+[[outputs]]
+id = "lMW1CSUDLVPlQ5tF0WaTm"
+uri = "file://rksglobal-website.zip"
+type = "unspecified"
+title = "RKS Global Website — Ready for GoDaddy"
