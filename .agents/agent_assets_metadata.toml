@@ -29,3 +29,9 @@ id = "CtBWimLHjk7F8QmnxLxHM"
 uri = "file://rksglobal-website-final.zip"
 type = "unspecified"
 title = "RKS Global — Complete Website (Upload to GoDaddy)"
+
+[[outputs]]
+id = "xveXBpwccom6aS1S6wXvy"
+uri = "file://rksglobal-final.zip"
+type = "unspecified"
+title = "RKS Global — Final Website (GoDaddy Ready)"
