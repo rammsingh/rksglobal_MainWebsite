@@ -35,3 +35,17 @@ id = "xveXBpwccom6aS1S6wXvy"
 uri = "file://rksglobal-final.zip"
 type = "unspecified"
 title = "RKS Global — Final Website (GoDaddy Ready)"
+
+[[outputs]]
+id = "H2D22KNSI4MtzDl0DNiON"
+uri = "file://rks-global-godaddy-deployment.zip"
+type = "unspecified"
+title = "RKS Global GoDaddy Deployment Package"
+description = "Production static website ZIP. Upload and extract its contents directly into GoDaddy public_html. Includes the latest website build, images, .htaccess SPA routing, products, address, and WhatsApp contact flow."
+
+[[outputs]]
+id = "8E0ziAJFPxOGlSxdJAuXS"
+uri = "file://artifacts/rks-global/GODADDY_DEPLOYMENT.md"
+type = "text"
+title = "GoDaddy Deployment Instructions"
+description = "Step-by-step instructions for uploading and extracting the website package in GoDaddy cPanel File Manager."

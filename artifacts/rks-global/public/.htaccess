@@ -1,0 +1,7 @@
+Options -MultiViews
+RewriteEngine On
+
+# Serve the React app for direct navigation to client-side routes.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
