@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -114,6 +114,14 @@ const itemVariants = {
 };
 
 export default function Home() {
+  useEffect(() => {
+    if (window.location.hash === "#products") {
+      requestAnimationFrame(() => {
+        document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }, []);
+
   return (
     <Layout>
       <Hero />
@@ -213,7 +221,7 @@ export default function Home() {
       </section>
 
       {/* Products */}
-      <section id="products" className="py-28 bg-background relative overflow-hidden border-t border-border">
+      <section id="products" className="scroll-mt-24 py-28 bg-background relative overflow-hidden border-t border-border">
         <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[260px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10">

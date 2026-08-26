@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { name: "Services", href: "/services" },
   { name: "Industries", href: "/industries" },
   { name: "Work", href: "/case-studies" },
+  { name: "Products", href: "/#products" },
   { name: "Contact", href: "/contact" },
 ];
 
