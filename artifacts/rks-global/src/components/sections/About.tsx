@@ -2,10 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
-// @ts-ignore
-import officeExterior from "@assets/Kanchan_3_1780197614458.jpeg";
-// @ts-ignore
-import officeInterior from "@assets/Ramakant_Desk2_1780197614458.jpeg";
+import executiveOffice from "@/assets/rks-global-executive-office.png";
+import workspace from "@/assets/rks-global-workspace.png";
 
 const HIGHLIGHTS = [
   "India-registered Private Limited company",
@@ -75,7 +73,7 @@ export function About() {
               transition={{ duration: 0.6 }}
               className="rounded-2xl overflow-hidden border border-border aspect-[4/3] cyan-glow"
             >
-              <img src={officeExterior} alt="RKS Global Office Exterior" className="w-full h-full object-cover" />
+              <img src={executiveOffice} alt="RKS Global executive office" className="w-full h-full object-cover" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -84,7 +82,7 @@ export function About() {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="rounded-2xl overflow-hidden border border-border aspect-[21/9]"
             >
-              <img src={officeInterior} alt="RKS Global Office Interior" className="w-full h-full object-cover" />
+              <img src={workspace} alt="RKS Global workspace" className="w-full h-full object-cover" />
             </motion.div>
           </div>
 

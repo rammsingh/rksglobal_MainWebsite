@@ -8,10 +8,8 @@ import { Values } from "@/components/sections/Values";
 import { Team } from "@/components/sections/Team";
 import { Button } from "@/components/ui/button";
 
-// @ts-ignore
-import officeExterior from "@assets/office_building_magicbricks.webp";
-// @ts-ignore
-import officeInterior from "@assets/Ramakant_Desk2_1780197614458.jpeg";
+import executiveOffice from "@/assets/rks-global-executive-office.png";
+import workspace from "@/assets/rks-global-workspace.png";
 
 const DIFFERENTIATORS = [
   {
@@ -126,7 +124,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.6 }}
                 className="rounded-2xl overflow-hidden border border-border aspect-[4/3] cyan-glow"
               >
-                <img src={officeExterior} alt="RKS Global Office" className="w-full h-full object-cover object-center" />
+                <img src={executiveOffice} alt="RKS Global executive office" className="w-full h-full object-cover object-center" />
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, scale: 0.97 }}
@@ -135,7 +133,7 @@ export default function AboutPage() {
                 transition={{ duration: 0.6, delay: 0.1 }}
                 className="rounded-2xl overflow-hidden border border-border aspect-[21/9]"
               >
-                <img src={officeInterior} alt="RKS Global Team" className="w-full h-full object-cover" />
+                <img src={workspace} alt="RKS Global workspace" className="w-full h-full object-cover" />
               </motion.div>
 
               {/* Key stats */}
