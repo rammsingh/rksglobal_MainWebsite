@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
   ArrowRight, BrainCircuit, Bot, Database, BarChart3,
-  Code2, GraduationCap, Globe, CheckCircle2, Zap, Shield, Users, Clock
+  Code2, GraduationCap, Globe, CheckCircle2, Zap, Shield, Users, Clock, Dumbbell, ExternalLink
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Hero } from "@/components/sections/Hero";
@@ -76,6 +76,31 @@ const WHY_RKS = [
     icon: Users,
     title: "Full-Stack Expertise",
     desc: "AI, Data Engineering, Software and Consulting under one roof — no context switching.",
+  },
+];
+
+const PRODUCTS = [
+  {
+    code: "PRODUCT_01",
+    icon: Dumbbell,
+    name: "Fitnex",
+    category: "Health & Fitness Platform",
+    tagline: "One Pass. Every Fitness Experience in your city.",
+    description:
+      "Fitnex brings fitness experiences together in one pass, including gyms, yoga, football, cricket, boxing, swimming, badminton, and CrossFit.",
+    url: "https://gym-tracker-ramakant1352.replit.app/",
+    linkLabel: "Visit Fitnex",
+  },
+  {
+    code: "PRODUCT_02",
+    icon: BrainCircuit,
+    name: "RKS Global AI Backbone",
+    category: "AI & Technology Consulting",
+    tagline: "The digital home of RKS Global AI Consulting Pvt. Ltd.",
+    description:
+      "RKS Global AI Backbone connects businesses with AI, data engineering, analytics, software consulting, and digital transformation solutions.",
+    url: "https://replit.com/@ramakant1352/RKS-Global-AI-Backbone",
+    linkLabel: "View Project",
   },
 ];
 
@@ -183,6 +208,76 @@ export default function Home() {
                 Explore All Services <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section id="products" className="py-28 bg-background relative overflow-hidden border-t border-border">
+        <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[260px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="container mx-auto px-4 md:px-8 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="max-w-2xl mb-12"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <span className="w-2 h-2 rounded-full bg-accent agent-active" />
+              <span className="mono-label text-xs text-accent uppercase tracking-widest">our.products</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+              Products we've{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">built.</span>
+            </h2>
+            <p className="text-lg text-foreground/55 mt-4 leading-relaxed">
+              Explore products created by RKS Global to make everyday experiences more connected, intelligent, and accessible.
+            </p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            {PRODUCTS.map((product, index) => (
+              <motion.article
+                key={product.code}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: index * 0.1 }}
+                className="bg-card border border-border hover:border-primary/40 rounded-2xl p-7 md:p-8 transition-all duration-300 relative overflow-hidden group"
+              >
+                <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between gap-4 mb-7">
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
+                        <product.icon className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">
+                          {product.code} · {product.category}
+                        </div>
+                        <h3 className="text-2xl font-bold text-foreground">{product.name}</h3>
+                      </div>
+                    </div>
+                    <span className="w-2 h-2 rounded-full bg-accent agent-active mt-2 shrink-0" />
+                  </div>
+
+                  <p className="text-primary/80 text-sm font-medium mb-3">{product.tagline}</p>
+                  <p className="text-foreground/55 leading-relaxed mb-7">{product.description}</p>
+                  <a
+                    href={product.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                  >
+                    {product.linkLabel}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>
