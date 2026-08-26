@@ -2,8 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, Award, Cpu, TrendingUp } from "lucide-react";
 
-// @ts-ignore
-import ramakantPhoto from "@assets/Ramakant_Desk3_1780197614458.jpeg";
+import founderPhoto from "@/assets/rks-global-founder.png";
 import rksGlobalAiVision from "@/assets/rks-global-ai-vision.png";
 
 const FOUNDER_EXPERTISE = [
@@ -90,13 +89,13 @@ export function Team() {
           <div className="grid lg:grid-cols-5 gap-0">
             {/* Photo column */}
             <div className="lg:col-span-2 relative">
-              <div className="aspect-[4/5] lg:aspect-auto lg:h-full min-h-[240px] sm:min-h-[360px] relative overflow-hidden">
+              <div className="aspect-[4/3] lg:aspect-[3/2] relative overflow-hidden bg-white">
                 <img
-                  src={ramakantPhoto}
-                  alt="Ramakant Singh — Founder & CMD"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  src={founderPhoto}
+                  alt="Ramakant Singh — Founder and CMD at RKS Global AI"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-background" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-transparent" />
 
                 {/* Tag overlay */}
                 <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-background/85 backdrop-blur-sm border border-primary/30 rounded-lg px-3 py-1.5">
