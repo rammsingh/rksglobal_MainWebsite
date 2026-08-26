@@ -4,8 +4,7 @@ import { GraduationCap, Award, Cpu, TrendingUp } from "lucide-react";
 
 // @ts-ignore
 import ramakantPhoto from "@assets/Ramakant_Desk3_1780197614458.jpeg";
-// @ts-ignore
-import kanchanPhoto from "@assets/Kanchan_1_1780197614457.jpeg";
+import rksGlobalAiVision from "@/assets/rks-global-ai-vision.png";
 
 const FOUNDER_EXPERTISE = [
   "Data Architecture",
@@ -194,21 +193,21 @@ export function Team() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="bg-card border border-border hover:border-accent/40 rounded-2xl overflow-hidden group transition-colors duration-300 relative max-w-xl"
+          className="bg-card border border-border hover:border-accent/40 rounded-2xl overflow-hidden group transition-colors duration-300 relative max-w-4xl"
           data-testid="team-card-director"
         >
           <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
           <div className="h-1 w-full bg-gradient-to-r from-accent via-primary to-transparent" />
 
-          <div className="flex flex-col sm:flex-row">
-            <div className="sm:w-48 shrink-0">
-              <div className="aspect-square sm:aspect-auto sm:h-full min-h-[180px] max-h-56 sm:max-h-none relative overflow-hidden">
+          <div className="flex flex-col sm:flex-row sm:items-start">
+            <div className="w-full sm:w-80 shrink-0">
+              <div className="aspect-[3/2] relative overflow-hidden bg-white">
                 <img
-                  src={kanchanPhoto}
-                  alt="Kanchan Kumari — Director"
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  src={rksGlobalAiVision}
+                  alt="RKS Global AI — Shaping the Future with Artificial Intelligence"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-background/60" />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/45 via-transparent to-transparent" />
                 <div className="absolute top-3 left-3 flex items-center gap-1.5 bg-background/85 backdrop-blur-sm border border-accent/30 rounded-lg px-2.5 py-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent agent-active" />
                   <span className="mono-label text-[10px] text-accent uppercase tracking-widest">LEAD_02</span>
