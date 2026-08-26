@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Clock } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Clock, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
 
 const GLOBAL_OFFICES = [
   {
@@ -59,6 +60,26 @@ const FAQ = [
 ];
 
 export default function ContactPage() {
+  const handleInquirySubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+
+    const formData = new FormData(event.currentTarget);
+    const details = [
+      "Hello RKS Global, I would like to discuss a project.",
+      `Name: ${String(formData.get("name") ?? "").trim()}`,
+      `Company: ${String(formData.get("company") ?? "").trim() || "Not provided"}`,
+      `Email: ${String(formData.get("email") ?? "").trim()}`,
+      `Mobile: ${String(formData.get("mobile") ?? "").trim() || "Not provided"}`,
+      `Country: ${String(formData.get("country") ?? "").trim() || "Not provided"}`,
+      `Service: ${String(formData.get("service") ?? "").trim() || "Not selected"}`,
+      `Budget: ${String(formData.get("budget") ?? "").trim() || "Not provided"}`,
+      `Message: ${String(formData.get("message") ?? "").trim()}`,
+    ].join("\n");
+
+    window.location.href = getWhatsAppUrl(details);
+  };
+
   useEffect(() => {
     if (window.location.hash === "#inquiry") {
       setTimeout(() => {
@@ -118,6 +139,22 @@ export default function ContactPage() {
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Phone</div>
                       <div className="text-foreground font-semibold">+91 9990868394</div>
+                    </div>
+                  </a>
+
+                  <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-start gap-3 group"
+                    data-testid="contact-whatsapp"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <MessageCircle className="w-4 h-4 text-primary" />
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">WhatsApp Chat</div>
+                      <div className="text-foreground font-semibold">Chat with us instantly</div>
                     </div>
                   </a>
 
@@ -190,12 +227,14 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-2xl font-bold text-foreground mb-7">Send us a message</h3>
 
-                  <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+                  <form className="space-y-5" onSubmit={handleInquirySubmit}>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
                         <input
                           type="text"
+                          name="name"
+                          required
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your name"
                           data-testid="input-name"
@@ -205,6 +244,7 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Company Name</label>
                         <input
                           type="text"
+                          name="company"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your company"
                           data-testid="input-company"
@@ -217,6 +257,8 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Email Address *</label>
                         <input
                           type="email"
+                          name="email"
+                          required
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="you@company.com"
                           data-testid="input-email"
@@ -226,6 +268,7 @@ export default function ContactPage() {
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/30 normal-case">(Optional)</span></label>
                         <input
                           type="tel"
+                          name="mobile"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="+91 98765 43210"
                           data-testid="input-mobile"
@@ -237,6 +280,7 @@ export default function ContactPage() {
                       <div>
                         <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
                         <select
+                           name="country"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                           data-testid="select-country"
                         >
@@ -254,6 +298,7 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
                       <select
+                        name="service"
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-service"
                       >
@@ -274,6 +319,7 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
                       <select
+                        name="budget"
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-budget"
                       >
@@ -289,6 +335,8 @@ export default function ContactPage() {
                     <div>
                       <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Message *</label>
                       <textarea
+                        name="message"
+                        required
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
                         placeholder="Tell us about your project, challenge, or requirement…"
                         data-testid="input-message"

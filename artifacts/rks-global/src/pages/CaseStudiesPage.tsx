@@ -266,7 +266,7 @@ export default function CaseStudiesPage() {
                 <div>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
                   <p className="text-foreground/60 text-sm leading-relaxed mb-6">
-                     Fitnex is a platform that brings every fitness experience in your city together in one pass, including gyms, yoga, football, cricket, boxing, swimming, badminton, and CrossFit.
+                     Fitnex is a fitness discovery, booking, and venue-access platform that brings gyms, yoga studios, football and cricket grounds, boxing, swimming, badminton, and CrossFit together in one pass. Members can reserve a session, secure their spot, and show a QR code at the venue when they arrive. Bookings can be cancelled up to two hours before the session for a full refund.
                   </p>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built By</div>
                   <p className="text-foreground/60 text-sm leading-relaxed">
@@ -337,7 +337,7 @@ export default function CaseStudiesPage() {
                <div>
                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
                  <p className="text-foreground/60 text-sm leading-relaxed mb-6">
-                   RKS Global AI Backbone is the digital home of RKS Global AI Consulting Pvt. Ltd., connecting businesses with AI, data engineering, analytics, and software consulting solutions.
+                   RKS Global AI Backbone is the digital foundation of RKS Global AI Consulting Pvt. Ltd. It brings together the company’s AI, Agentic AI, data engineering, analytics, software, training, and consulting capabilities for startups and enterprises across India, the USA, the UK, and the UAE. The platform reflects RKS Global’s focus on secure, scalable digital transformation and turning complex data systems into actionable business outcomes.
                  </p>
                  <a
                    href="https://rksglobal.co.in"

@@ -91,7 +91,7 @@ export function Hero() {
           <Button
             size="lg"
             className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-9 text-base font-bold group cyan-glow"
-            onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
+            onClick={() => { window.location.href = "/contact#inquiry"; }}
             data-testid="button-hero-consultation"
           >
             Get Your Free AI Consultation

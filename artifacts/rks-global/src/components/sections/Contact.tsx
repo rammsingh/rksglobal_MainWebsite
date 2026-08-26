@@ -1,9 +1,26 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
 
 export function Contact() {
+  const handleContactSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+
+    const formData = new FormData(event.currentTarget);
+    const details = [
+      "Hello RKS Global, I would like to discuss a project.",
+      `Name: ${String(formData.get("name") ?? "").trim()}`,
+      `Email: ${String(formData.get("email") ?? "").trim()}`,
+      `Service: ${String(formData.get("service") ?? "").trim() || "Not selected"}`,
+      `Message: ${String(formData.get("message") ?? "").trim()}`,
+    ].join("\n");
+
+    window.location.href = getWhatsAppUrl(details);
+  };
+
   return (
     <section id="contact" className="py-32 bg-background relative overflow-hidden" data-testid="section-contact">
       <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
@@ -58,6 +75,22 @@ export function Contact() {
                   </a>
 
                   <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-start gap-4 group"
+                    data-testid="contact-whatsapp"
+                  >
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+                      <MessageCircle className="w-5 h-5 text-primary" />
+                    </div>
+                    <div>
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">WhatsApp Chat</div>
+                      <div className="text-foreground font-semibold text-lg">Chat with us instantly</div>
+                    </div>
+                  </a>
+
+                  <a
                     href="mailto:contact@rksglobal.co.in"
                     className="flex items-start gap-4 group"
                     data-testid="contact-email"
@@ -98,13 +131,15 @@ export function Contact() {
             {/* Form panel */}
             <div className="p-6 md:p-10">
               <h3 className="text-xl font-bold text-foreground mb-8">Send a Message</h3>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <form className="space-y-5" onSubmit={handleContactSubmit}>
                 <div>
                   <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">
                     Your Name
                   </label>
                   <input
                     type="text"
+                    name="name"
+                    required
                     className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
                     placeholder="Full name"
                     data-testid="input-name"
@@ -116,6 +151,8 @@ export function Contact() {
                   </label>
                   <input
                     type="email"
+                    name="email"
+                    required
                     className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors font-sans"
                     placeholder="you@company.com"
                     data-testid="input-email"
@@ -126,6 +163,7 @@ export function Contact() {
                     Service Interest
                   </label>
                   <select
+                    name="service"
                     className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                     data-testid="select-service"
                   >
@@ -146,6 +184,8 @@ export function Contact() {
                     Message
                   </label>
                   <textarea
+                    name="message"
+                    required
                     className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/30 focus:outline-none focus:border-primary transition-colors h-28 resize-none font-sans"
                     placeholder="Tell us about your project or requirement…"
                     data-testid="input-message"

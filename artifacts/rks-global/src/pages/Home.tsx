@@ -87,7 +87,7 @@ const PRODUCTS = [
     category: "Health & Fitness Platform",
     tagline: "One Pass. Every Fitness Experience in your city.",
     description:
-      "Fitnex brings fitness experiences together in one pass, including gyms, yoga, football, cricket, boxing, swimming, badminton, and CrossFit.",
+      "Fitnex is a fitness discovery, booking, and venue-access platform that brings gyms, yoga studios, football and cricket grounds, boxing, swimming, badminton, and CrossFit together in one pass. Members can reserve a session, secure their spot, and show a QR code at the venue when they arrive. Bookings can be cancelled up to two hours before the session for a full refund.",
     url: "https://gym-tracker-ramakant1352.replit.app/",
     linkLabel: "Visit Fitnex",
   },
@@ -98,7 +98,7 @@ const PRODUCTS = [
     category: "AI & Technology Consulting",
     tagline: "The digital home of RKS Global AI Consulting Pvt. Ltd.",
     description:
-      "RKS Global AI Backbone connects businesses with AI, data engineering, analytics, software consulting, and digital transformation solutions.",
+      "RKS Global AI Backbone is the digital foundation of RKS Global AI Consulting Pvt. Ltd. It brings together the company’s AI, Agentic AI, data engineering, analytics, software, training, and consulting capabilities for startups and enterprises across India, the USA, the UK, and the UAE. The platform reflects RKS Global’s focus on secure, scalable digital transformation and turning complex data systems into actionable business outcomes.",
     url: "https://replit.com/@ramakant1352/RKS-Global-AI-Backbone",
     linkLabel: "View Project",
   },
