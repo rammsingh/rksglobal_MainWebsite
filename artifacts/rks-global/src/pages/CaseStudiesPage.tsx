@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
-  Bot, Database, BarChart3, BrainCircuit, ArrowRight, Tag, Dumbbell, CheckCircle2
+  Bot, Database, BarChart3, BrainCircuit, ArrowRight, Dumbbell, CheckCircle2, ExternalLink
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -241,7 +241,7 @@ export default function CaseStudiesPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300 max-w-3xl"
+             className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300"
           >
             <div className="h-1 w-full bg-gradient-to-r from-accent/30 to-primary/20" />
             <div className="p-8 md:p-10">
@@ -251,9 +251,9 @@ export default function CaseStudiesPage() {
                     <Dumbbell className="w-6 h-6 text-accent" />
                   </div>
                   <div>
-                    <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness SaaS</div>
-                    <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">FitBharat</h3>
-                    <div className="text-foreground/45 text-sm mt-1">One pass. Every fitness venue in your city.</div>
+                     <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness Platform</div>
+                     <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Fitnex</h3>
+                     <div className="text-foreground/45 text-sm mt-1">One Pass. Every Fitness Experience in your city.</div>
                   </div>
                 </div>
                 <span className="mono-label text-xs text-accent bg-accent/10 border border-accent/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
@@ -266,11 +266,18 @@ export default function CaseStudiesPage() {
                 <div>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
                   <p className="text-foreground/60 text-sm leading-relaxed mb-6">
-                    FitBharat is a fitness venue discovery and access platform built for India. With a single pass, users can access gyms, yoga studios, football grounds, swimming pools, and more — all across their city. Sign-up is frictionless via mobile OTP.
+                     Fitnex is a platform that brings every fitness experience in your city together in one pass, including gyms, yoga, football, cricket, boxing, swimming, badminton, and CrossFit.
                   </p>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built By</div>
                   <p className="text-foreground/60 text-sm leading-relaxed">
-                    Designed and developed end-to-end by the RKS Global engineering team — product strategy, UI/UX, backend APIs, authentication, and cloud deployment.
+                     <a
+                       href="https://gym-tracker-ramakant1352.replit.app/"
+                       target="_blank"
+                       rel="noreferrer"
+                       className="inline-flex items-center gap-1.5 text-primary hover:text-accent transition-colors"
+                     >
+                       Visit Fitnex <ExternalLink className="w-3.5 h-3.5" />
+                     </a>
                   </p>
                 </div>
                 <div>
@@ -290,7 +297,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2">
-                    {["Health Tech", "SaaS", "Multi-Sport", "India"].map((t) => (
+                     {["Health Tech", "Fitness", "Multi-Sport", "India"].map((t) => (
                       <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
                         {t}
                       </span>
@@ -300,6 +307,58 @@ export default function CaseStudiesPage() {
               </div>
             </div>
           </motion.div>
+
+           <motion.div
+             initial={{ opacity: 0, y: 20 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             transition={{ delay: 0.15 }}
+             className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300"
+           >
+             <div className="h-1 w-full bg-gradient-to-r from-primary/30 to-accent/20" />
+             <div className="p-8 md:p-10">
+               <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                 <div className="flex items-start gap-4">
+                   <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
+                     <BrainCircuit className="w-6 h-6 text-primary" />
+                   </div>
+                   <div>
+                     <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">PROD_002 · Company Website</div>
+                     <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">RKS Global AI Backbone</h3>
+                     <div className="text-foreground/45 text-sm mt-1">RKS Global AI Consulting Pvt. Ltd.</div>
+                   </div>
+                 </div>
+                 <span className="mono-label text-xs text-primary bg-primary/10 border border-primary/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
+                   <span className="w-1.5 h-1.5 rounded-full bg-primary agent-active" />
+                   Live
+                 </span>
+               </div>
+
+               <div>
+                 <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
+                 <p className="text-foreground/60 text-sm leading-relaxed mb-6">
+                   RKS Global AI Backbone is the digital home of RKS Global AI Consulting Pvt. Ltd., connecting businesses with AI, data engineering, analytics, and software consulting solutions.
+                 </p>
+                 <a
+                   href="https://rksglobal.co.in"
+                   target="_blank"
+                   rel="noreferrer"
+                   className="inline-flex items-center gap-1.5 text-primary hover:text-accent transition-colors text-sm"
+                 >
+                   Visit rksglobal.co.in <ExternalLink className="w-3.5 h-3.5" />
+                 </a>
+                 <span className="mx-2 text-foreground/25">·</span>
+                 <a
+                   href="https://replit.com/@ramakant1352/RKS-Global-AI-Backbone"
+                   target="_blank"
+                   rel="noreferrer"
+                   className="inline-flex items-center gap-1.5 text-primary hover:text-accent transition-colors text-sm"
+                 >
+                   Project page <ExternalLink className="w-3.5 h-3.5" />
+                 </a>
+               </div>
+             </div>
+           </motion.div>
         </div>
       </section>
 
