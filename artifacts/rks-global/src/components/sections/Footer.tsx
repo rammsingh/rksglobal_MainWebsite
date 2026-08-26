@@ -99,8 +99,9 @@ export function Footer() {
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                   <span className="text-sm text-white/40 leading-relaxed">
-                    Shop No. 124, 5th Floor,<br />
+                    Office No. 124, 5th Floor,<br />
                     Gaur World Smart Street,<br />
+                    Near Gaur Murti Chowk,<br />
                     Greater Noida West,<br />
                     Uttar Pradesh – 201009, India
                   </span>

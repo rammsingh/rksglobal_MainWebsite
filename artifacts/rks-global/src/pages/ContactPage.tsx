@@ -9,7 +9,7 @@ const GLOBAL_OFFICES = [
   {
     flag: "IN",
     country: "India (HQ)",
-    address: "Shop No. 124, 5th Floor, Gaur World Smart Street, Greater Noida West, Noida, Uttar Pradesh – 201009",
+    address: "Office No. 124, 5th Floor, Gaur World Smart Street, Near Gaur Murti Chowk, Greater Noida West, Uttar Pradesh – 201009",
     tz: "IST (UTC +5:30)",
     hours: "Mon–Sat, 9:00 AM – 7:00 PM IST",
     primary: true,
@@ -175,9 +175,10 @@ export default function ContactPage() {
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Registered Office</div>
                       <div className="text-foreground/65 text-sm leading-relaxed">
-                        Shop No. 124, 5th Floor,<br />
+                        Office No. 124, 5th Floor,<br />
                         Gaur World Smart Street,<br />
-                        Greater Noida West, Noida<br />
+                        Near Gaur Murti Chowk,<br />
+                        Greater Noida West,<br />
                         Uttar Pradesh – 201009, India
                       </div>
                     </div>

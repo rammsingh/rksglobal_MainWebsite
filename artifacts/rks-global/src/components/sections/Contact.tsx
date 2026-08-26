@@ -111,9 +111,10 @@ export function Contact() {
                     <div>
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">Registered Office</div>
                       <div className="text-foreground/70 leading-relaxed">
-                        Shop No. 124, 5th Floor,<br />
+                        Office No. 124, 5th Floor,<br />
                         Gaur World Smart Street,<br />
-                        Greater Noida West, Noida<br />
+                        Near Gaur Murti Chowk,<br />
+                        Greater Noida West,<br />
                         Uttar Pradesh – 201009, India
                       </div>
                     </div>

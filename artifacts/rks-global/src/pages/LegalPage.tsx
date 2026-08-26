@@ -72,7 +72,7 @@ const PRIVACY_SECTIONS = [
     content: [
       "If you have any questions or concerns about this Privacy Policy, please contact us:",
       "RKS Global AI Consulting Pvt. Ltd.",
-      "Shop No. 124, 5th Floor, Gaur World Smart Street, Greater Noida West, Noida, Uttar Pradesh – 201009, India",
+      "Office No. 124, 5th Floor, Gaur World Smart Street, Near Gaur Murti Chowk, Greater Noida West, Uttar Pradesh – 201009, India",
       "Email: contact@rksglobal.co.in | Phone: +91 9990868394",
     ],
   },
@@ -149,7 +149,7 @@ const TERMS_SECTIONS = [
     content: [
       "For questions about these Terms and Conditions, please contact us:",
       "RKS Global AI Consulting Pvt. Ltd.",
-      "Shop No. 124, 5th Floor, Gaur World Smart Street, Greater Noida West, Noida, Uttar Pradesh – 201009, India",
+      "Office No. 124, 5th Floor, Gaur World Smart Street, Near Gaur Murti Chowk, Greater Noida West, Uttar Pradesh – 201009, India",
       "Email: contact@rksglobal.co.in | Phone: +91 9990868394",
     ],
   },
