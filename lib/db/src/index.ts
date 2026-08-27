@@ -1,16 +1,35 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import pg from "pg";
+import { drizzle, type MySql2Database } from "drizzle-orm/mysql2";
+import mysql from "mysql2/promise";
 import * as schema from "./schema";
 
-const { Pool } = pg;
+let pool: mysql.Pool | undefined;
+let database: MySql2Database<typeof schema> | undefined;
 
-if (!process.env.DATABASE_URL) {
-  throw new Error(
-    "DATABASE_URL must be set. Did you forget to provision a database?",
-  );
+export function getDb(): MySql2Database<typeof schema> {
+  if (database) return database;
+
+  const connectionString = process.env.MYSQL_URL;
+  if (!connectionString) {
+    throw new Error(
+      "MYSQL_URL must be set before inquiry submissions can be stored.",
+    );
+  }
+
+  pool = mysql.createPool({
+    uri: connectionString,
+    connectionLimit: 10,
+    waitForConnections: true,
+    queueLimit: 0,
+  });
+  database = drizzle(pool, { schema, mode: "default" });
+  return database;
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle(pool, { schema });
+export async function closeDb(): Promise<void> {
+  if (!pool) return;
+  await pool.end();
+  pool = undefined;
+  database = undefined;
+}
 
 export * from "./schema";

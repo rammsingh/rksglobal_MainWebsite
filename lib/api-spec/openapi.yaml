@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: inquiries
+    description: Website inquiry operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,37 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /inquiries:
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Store a website inquiry
+      description: Validates and stores a new contact inquiry in MySQL.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InquiryInput"
+      responses:
+        "201":
+          description: Inquiry stored
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InquiryCreated"
+        "400":
+          description: Invalid inquiry fields
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Inquiry storage unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +66,64 @@ components:
           type: string
       required:
         - status
+    InquiryInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        company:
+          type: string
+          maxLength: 160
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        mobile:
+          type: string
+          maxLength: 40
+        country:
+          type: string
+          maxLength: 100
+        service:
+          type: string
+          maxLength: 120
+        budget:
+          type: string
+          maxLength: 120
+        message:
+          type: string
+          minLength: 1
+          maxLength: 5000
+      required:
+        - name
+        - email
+        - message
+    InquiryCreated:
+      type: object
+      properties:
+        success:
+          type: boolean
+          const: true
+        inquiryId:
+          type: integer
+          minimum: 1
+      required:
+        - success
+        - inquiryId
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+      required:
+        - error
 

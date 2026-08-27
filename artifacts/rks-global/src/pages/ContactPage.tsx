@@ -1,9 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, Clock, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
+import { saveInquiry } from "@/lib/inquiries";
 
 const GLOBAL_OFFICES = [
   {
@@ -60,24 +61,60 @@ const FAQ = [
 ];
 
 export default function ContactPage() {
-  const handleInquirySubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const [submitState, setSubmitState] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
+  const [submitError, setSubmitError] = useState("");
+  const [recoveryUrl, setRecoveryUrl] = useState(WHATSAPP_LINK);
+
+  const handleInquirySubmit = async (
+    event: React.FormEvent<HTMLFormElement>,
+  ) => {
     event.preventDefault();
     if (!event.currentTarget.reportValidity()) return;
 
     const formData = new FormData(event.currentTarget);
+    const payload = {
+      name: String(formData.get("name") ?? "").trim(),
+      company: String(formData.get("company") ?? "").trim() || undefined,
+      email: String(formData.get("email") ?? "").trim(),
+      mobile: String(formData.get("mobile") ?? "").trim() || undefined,
+      country: String(formData.get("country") ?? "").trim() || undefined,
+      service: String(formData.get("service") ?? "").trim() || undefined,
+      budget: String(formData.get("budget") ?? "").trim() || undefined,
+      message: String(formData.get("message") ?? "").trim(),
+    };
     const details = [
       "Hello RKS Global, I would like to discuss a project.",
-      `Name: ${String(formData.get("name") ?? "").trim()}`,
-      `Company: ${String(formData.get("company") ?? "").trim() || "Not provided"}`,
-      `Email: ${String(formData.get("email") ?? "").trim()}`,
-      `Mobile: ${String(formData.get("mobile") ?? "").trim() || "Not provided"}`,
-      `Country: ${String(formData.get("country") ?? "").trim() || "Not provided"}`,
-      `Service: ${String(formData.get("service") ?? "").trim() || "Not selected"}`,
-      `Budget: ${String(formData.get("budget") ?? "").trim() || "Not provided"}`,
-      `Message: ${String(formData.get("message") ?? "").trim()}`,
+      `Name: ${payload.name}`,
+      `Company: ${payload.company || "Not provided"}`,
+      `Email: ${payload.email}`,
+      `Mobile: ${payload.mobile || "Not provided"}`,
+      `Country: ${payload.country || "Not provided"}`,
+      `Service: ${payload.service || "Not selected"}`,
+      `Budget: ${payload.budget || "Not provided"}`,
+      `Message: ${payload.message}`,
     ].join("\n");
 
-    window.location.href = getWhatsAppUrl(details);
+    const whatsappUrl = getWhatsAppUrl(details);
+    setRecoveryUrl(whatsappUrl);
+    setSubmitState("submitting");
+    setSubmitError("");
+
+    try {
+      await saveInquiry(payload);
+      setSubmitState("success");
+      window.setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 350);
+    } catch (error) {
+      setSubmitState("error");
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "We could not save your inquiry right now.",
+      );
+    }
   };
 
   useEffect(() => {
@@ -345,12 +382,40 @@ export default function ContactPage() {
                     </div>
 
                     <Button
+                      type="submit"
+                      disabled={submitState === "submitting"}
                       className="w-full py-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-base font-bold cyan-glow flex items-center justify-center gap-2"
                       data-testid="button-submit"
                     >
                       <Send className="w-4 h-4" />
-                      Send Message — We'll Respond in 24 Hours
+                      {submitState === "submitting"
+                        ? "Saving your inquiry…"
+                        : "Send Message — We'll Respond in 24 Hours"}
                     </Button>
+                    {submitState === "success" && (
+                      <p
+                        role="status"
+                        className="text-sm text-primary"
+                        data-testid="inquiry-success"
+                      >
+                        Inquiry saved. Opening WhatsApp…
+                      </p>
+                    )}
+                    {submitState === "error" && (
+                      <p
+                        role="alert"
+                        className="text-sm text-red-400"
+                        data-testid="inquiry-error"
+                      >
+                        {submitError}{" "}
+                        <a
+                          href={recoveryUrl}
+                          className="font-semibold underline underline-offset-4"
+                        >
+                          Continue on WhatsApp
+                        </a>
+                      </p>
+                    )}
                   </form>
                 </div>
               </div>
