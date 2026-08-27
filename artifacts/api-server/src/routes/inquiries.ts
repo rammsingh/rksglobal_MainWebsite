@@ -41,7 +41,12 @@ router.post("/inquiries", async (req, res) => {
       inquiryId: result[0].insertId,
     });
   } catch (error) {
-    req.log.error({ err: error }, "Failed to store inquiry");
+    req.log.error(
+      {
+        errorType: error instanceof Error ? error.name : "UnknownError",
+      },
+      "Failed to store inquiry",
+    );
     res.status(503).json({
       error:
         "We could not save your inquiry right now. Please use WhatsApp or email instead.",

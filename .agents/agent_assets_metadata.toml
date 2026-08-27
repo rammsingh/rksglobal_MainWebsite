@@ -40,8 +40,8 @@ title = "RKS Global — Final Website (GoDaddy Ready)"
 id = "H2D22KNSI4MtzDl0DNiON"
 uri = "file://rks-global-godaddy-deployment.zip"
 type = "unspecified"
-title = "Download rks-global-godaddy-deployment.zip"
-description = "GoDaddy-ready production website package. Upload and extract the contents directly into public_html."
+title = "Updated RKS Global GoDaddy Deployment ZIP"
+description = "Latest website package with India HQ hours set to Mon–SUN, 12:00 AM – 9:00 PM IST. Upload and extract directly into public_html."
 
 [[outputs]]
 id = "8E0ziAJFPxOGlSxdJAuXS"

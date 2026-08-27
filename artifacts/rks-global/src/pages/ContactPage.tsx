@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, Clock, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
@@ -10,15 +10,13 @@ const GLOBAL_OFFICES = [
   {
     flag: "IN",
     country: "India (HQ)",
-    address: "Office No. 124, 5th Floor, Gaur World Smart Street, Near Gaur Murti Chowk, Greater Noida West, Uttar Pradesh – 201009",
     tz: "IST (UTC +5:30)",
-    hours: "Mon–Sat, 9:00 AM – 7:00 PM IST",
+    hours: "Mon–SUN, 12:00 AM – 9:00 PM IST",
     primary: true,
   },
   {
     flag: "US",
     country: "United States",
-    address: "Remote delivery. Serving clients across all US time zones.",
     tz: "EST / PST (UTC -5 / -8)",
     hours: "Available for calls during US business hours",
     primary: false,
@@ -26,7 +24,6 @@ const GLOBAL_OFFICES = [
   {
     flag: "GB",
     country: "United Kingdom",
-    address: "Remote delivery. Serving UK & European clients.",
     tz: "GMT (UTC +0)",
     hours: "Available for calls during UK business hours",
     primary: false,
@@ -34,7 +31,6 @@ const GLOBAL_OFFICES = [
   {
     flag: "AE",
     country: "UAE & GCC",
-    address: "Remote delivery. Serving UAE, Saudi Arabia & GCC clients.",
     tz: "GST (UTC +4)",
     hours: "Available for calls during Gulf business hours",
     primary: false,

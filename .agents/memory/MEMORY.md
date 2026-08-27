@@ -1,0 +1,1 @@
+- [API external dependencies](api-external-dependencies.md) — runtime packages left external by the API build must be direct dependencies of the runnable API artifact.
