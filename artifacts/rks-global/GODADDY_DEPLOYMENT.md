@@ -8,3 +8,18 @@
 6. Visit the domain in a private/incognito browser window.
 
 The included `.htaccess` file keeps React routes such as `/about`, `/contact`, `/legal`, and `/case-studies` working when visitors open them directly or refresh the page.
+
+## MySQL inquiry storage
+
+GoDaddy `public_html` serves only the static frontend and must never receive
+database credentials. Deploy the API server on a Node-capable host, configure
+its `MYSQL_URL` secret, and build this website with:
+
+```bash
+VITE_API_BASE_URL=https://api.example.com \
+  pnpm --filter @workspace/rks-global run build
+```
+
+Replace `https://api.example.com` with the public origin of the deployed API.
+If the same domain reverse-proxies `/api` to the API server, leave
+`VITE_API_BASE_URL` unset.
