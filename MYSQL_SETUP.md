@@ -13,14 +13,18 @@ To apply the schema through Drizzle:
 pnpm --filter @workspace/db run push
 ```
 
-The command requires a server-side `MYSQL_URL` secret:
+The recommended configuration uses separate server-side secrets:
 
 ```text
-mysql://USER:PASSWORD@HOST:3306/DATABASE
+MYSQL_HOST
+MYSQL_USER
+MYSQL_PASSWORD
+MYSQL_DATABASE
 ```
 
-Add any SSL query parameters required by the MySQL provider. Never expose this
-value in browser code or commit it to the repository.
+`MYSQL_PORT` is optional and defaults to `3306`. A complete `MYSQL_URL` remains
+supported as an alternative. Never expose these values in browser code or
+commit them to the repository.
 
 ## API
 
@@ -36,7 +40,7 @@ unauthenticated endpoint for listing stored inquiries.
 ## GoDaddy hosting
 
 The static files in `public_html` cannot connect directly to MySQL. The API
-server must run on a Node-capable service with `MYSQL_URL` configured.
+server must run on a Node-capable service with the MySQL secrets configured.
 
 When the API is hosted on a different origin, build the website with its public
 origin:

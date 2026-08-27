@@ -13,7 +13,8 @@ The included `.htaccess` file keeps React routes such as `/about`, `/contact`, `
 
 GoDaddy `public_html` serves only the static frontend and must never receive
 database credentials. Deploy the API server on a Node-capable host, configure
-its `MYSQL_URL` secret, and build this website with:
+its `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, and `MYSQL_DATABASE` secrets,
+and build this website with:
 
 ```bash
 VITE_API_BASE_URL=https://api.example.com \
