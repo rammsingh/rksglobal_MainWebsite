@@ -40,8 +40,8 @@ title = "RKS Global — Final Website (GoDaddy Ready)"
 id = "H2D22KNSI4MtzDl0DNiON"
 uri = "file://rks-global-godaddy-deployment.zip"
 type = "unspecified"
-title = "RKS Global GoDaddy Deployment Package"
-description = "Production static website ZIP. Upload and extract its contents directly into GoDaddy public_html. Includes the latest website build, images, .htaccess SPA routing, products, address, and WhatsApp contact flow."
+title = "Download rks-global-godaddy-deployment.zip"
+description = "GoDaddy-ready production website package. Upload and extract the contents directly into public_html."
 
 [[outputs]]
 id = "8E0ziAJFPxOGlSxdJAuXS"
