@@ -1,1 +1,2 @@
 - [API external dependencies](api-external-dependencies.md) — runtime packages left external by the API build must be direct dependencies of the runnable API artifact.
+- [Hosting archive permissions](hosting-archive-permissions.md) — ZIP byte-writing defaults can yield 0600 files and cPanel 403 errors; validate public files are 0644.

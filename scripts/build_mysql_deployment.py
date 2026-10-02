@@ -2,8 +2,9 @@
 
 import hashlib
 import json
+import time
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "artifacts/rks-global/dist/public"
@@ -33,10 +34,17 @@ def main():
 
     with ZipFile(OUTPUT, "w", ZIP_DEFLATED) as archive:
         for name, data in files.items():
-            archive.writestr(name, data)
+            entry = ZipInfo(name, time.localtime()[:6])
+            entry.create_system = 3
+            # writestr's default 0600 prevents Apache from reading cPanel uploads.
+            entry.external_attr = 0o100644 << 16
+            entry.compress_type = ZIP_DEFLATED
+            archive.writestr(entry, data)
 
     with ZipFile(OUTPUT) as archive:
         assert archive.testzip() is None, "Archive corruption detected."
+        assert all((entry.external_attr >> 16) & 0o777 == 0o644
+                   for entry in archive.infolist()), "All packaged files must be mode 0644."
         assert archive.read("database/01-create-inquiries.sql") == SCHEMA.read_bytes()
         assert not any(name.startswith("website/database/") for name in archive.namelist())
         assert {"website/index.html", "website/.htaccess", "database/01-create-inquiries.sql",
