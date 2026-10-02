@@ -1,0 +1,32 @@
+{
+  "subject": "RKS Global AI Consultancy",
+  "generated_at": "03 October 2026, 00:47 IST",
+  "readiness": "Conditional; real inquiry storage not certified",
+  "files": [
+    {
+      "file": "RKS-Global-AI-Consultancy-GoDaddy.zip",
+      "bytes": 10158234,
+      "sha256": "dd68d19e0ffa3f625b96e34c897db097ab689a2dffa6d2bd9d3bdeb4bb5a3688"
+    },
+    {
+      "file": "RKS-Global-AI-Consultancy-Documentation.zip",
+      "bytes": 158648,
+      "sha256": "3bf05d8342cb8372c49fd4b3d5f6f1b22e0a3f8dc0fa98c409ae8848bb418a89"
+    },
+    {
+      "file": "deliverables/rks-global-ai-consultancy/RKS-Global-AI-Consultancy-Handover.pdf",
+      "bytes": 43964,
+      "sha256": "b5107bf754a862340384892ba787e4700568a016e0178b36ce7f88801a3fe3b5"
+    },
+    {
+      "file": "deliverables/rks-global-ai-consultancy/RKS-Global-AI-Consultancy-Handover.docx",
+      "bytes": 52137,
+      "sha256": "ccde212b83cc3890a181cbfc0e8ee614309b62be55c769fd0636273d34edb118"
+    },
+    {
+      "file": "deliverables/rks-global-ai-consultancy/RKS-Global-AI-Consultancy-Handover.html",
+      "bytes": 42390,
+      "sha256": "a245083751f103978b0e1133dfcf3583947d3c53ac2db19ca3a91ff0eb622fc3"
+    }
+  ]
+}

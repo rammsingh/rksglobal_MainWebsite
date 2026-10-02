@@ -17,31 +17,42 @@ id = "lMW1CSUDLVPlQ5tF0WaTm"
 uri = "file://rksglobal-website.zip"
 type = "unspecified"
 title = "RKS Global Website — Ready for GoDaddy"
+logical_id = "5ac80083-063b-48a6-85d8-505321fa0a8e"
 
 [[outputs]]
 id = "3M4FfUjcy10ekNGwTkDGA"
 uri = "file://index-html-download.zip"
 type = "unspecified"
 title = "index.html — RKS Global"
+logical_id = "e7f49953-a3bf-46d4-bdc6-f9d4ed1e6baf"
 
 [[outputs]]
 id = "CtBWimLHjk7F8QmnxLxHM"
 uri = "file://rksglobal-website-final.zip"
 type = "unspecified"
 title = "RKS Global — Complete Website (Upload to GoDaddy)"
+logical_id = "cf385dc2-c558-4902-9451-df8b896d38d9"
 
 [[outputs]]
 id = "xveXBpwccom6aS1S6wXvy"
 uri = "file://rksglobal-final.zip"
 type = "unspecified"
 title = "RKS Global — Final Website (GoDaddy Ready)"
+logical_id = "d1319916-d721-4ee4-874c-2007579ab783"
 
 [[outputs]]
 id = "H2D22KNSI4MtzDl0DNiON"
 uri = "file://rks-global-godaddy-deployment.zip"
 type = "unspecified"
-title = "Updated RKS Global GoDaddy Deployment ZIP"
-description = "Latest website package with India HQ hours set to Mon–SUN, 12:00 AM – 9:00 PM IST. Upload and extract directly into public_html."
+title = "Updated GoDaddy Website Package"
+description = "Latest website build with About as the default landing page, mobile layout fixes, all requested project links, and Apache route support. Extract directly into public_html. Inquiry storage requires a separately hosted API."
+logical_id = "926b69e7-a3dc-42c1-90a8-2251a3e497c2"
+content_hash = "sha256:20ded9c082ed7577fe434e978cd38e174342ffa7a6b4fdefdebb7115e2db3777"
+size = 10157937
+mtime_ms = 1790967469953
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/926b69e7-a3dc-42c1-90a8-2251a3e497c2/92ac88c9-dfb3-4a3d-89e6-5e2b88425015"
+storage_version_token = "1790967486077427"
+content_type = "application/octet-stream"
 
 [[outputs]]
 id = "8E0ziAJFPxOGlSxdJAuXS"
@@ -49,3 +60,74 @@ uri = "file://artifacts/rks-global/GODADDY_DEPLOYMENT.md"
 type = "text"
 title = "GoDaddy Deployment Instructions"
 description = "Step-by-step instructions for uploading and extracting the website package in GoDaddy cPanel File Manager."
+logical_id = "c0177a78-f094-4751-b0a4-54806b1c747f"
+
+[[outputs]]
+id = "HR4a3v1SASD6SS41Lx4bs"
+uri = "file://RKS-Global-AI-Consultancy-Documentation.zip"
+type = "unspecified"
+title = "RKS Global AI Consultancy — Complete Documentation"
+description = "12 source documents, 24-page PDF, editable Word, self-contained HTML, 27-case acceptance matrix, saved browser findings and evidence. Includes conditional release decision and unsigned owner sign-off."
+logical_id = "628480ba-0a61-4c2e-9007-216814e8a39f"
+content_hash = "sha256:3bf05d8342cb8372c49fd4b3d5f6f1b22e0a3f8dc0fa98c409ae8848bb418a89"
+size = 158648
+mtime_ms = 1790968654602
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/628480ba-0a61-4c2e-9007-216814e8a39f/62401edb-215f-41ec-adbf-19b2750d87f6"
+storage_version_token = "1790968678278277"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "7UVVBTKJY-SyFPXztPxg6"
+uri = "file://deliverables/rks-global-ai-consultancy/RKS-Global-AI-Consultancy-Handover.pdf"
+type = "pdf"
+title = "Final Handover — PDF"
+description = "UAT results, user guide, architecture, API/database reference, deployment, operations, limitations and owner checklist."
+logical_id = "2116dc11-bde0-440a-b853-10f8b20e8cf4"
+content_hash = "sha256:b5107bf754a862340384892ba787e4700568a016e0178b36ce7f88801a3fe3b5"
+size = 43964
+mtime_ms = 1790968654202
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/2116dc11-bde0-440a-b853-10f8b20e8cf4/3cb11b6c-c0ac-464b-88b1-6df419b1b4c9"
+storage_version_token = "1790968679654160"
+content_type = "application/pdf"
+
+[[outputs]]
+id = "6Hg_JnXj6J1VbmxkJHS9A"
+uri = "file://deliverables/rks-global-ai-consultancy/RKS-Global-AI-Consultancy-Handover.docx"
+type = "word_document"
+title = "Final Handover — Editable Word"
+description = "Editable documentation with subject RKS Global AI Consultancy."
+logical_id = "2a91f9dd-1129-4566-ac23-9890bb4a5c2c"
+content_hash = "sha256:ccde212b83cc3890a181cbfc0e8ee614309b62be55c769fd0636273d34edb118"
+size = 52137
+mtime_ms = 1790968654110
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/2a91f9dd-1129-4566-ac23-9890bb4a5c2c/e247cb5a-bc86-45ae-9332-24ded861e712"
+storage_version_token = "1790968680948031"
+content_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+
+[[outputs]]
+id = "9N6HG-R2MIzCLSNmAJNxT"
+uri = "file://RKS-Global-AI-Consultancy-GoDaddy.zip"
+type = "unspecified"
+title = "RKS Global AI Consultancy — GoDaddy Website"
+description = "Latest verified static frontend with About default landing, requested project links, mobile fixes and Apache routing. Inquiry storage requires a separately working API/MySQL service."
+logical_id = "5bf588ff-2ab8-4d1d-b307-89e924d1ebf9"
+content_hash = "sha256:dd68d19e0ffa3f625b96e34c897db097ab689a2dffa6d2bd9d3bdeb4bb5a3688"
+size = 10158234
+mtime_ms = 1790968654555
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/5bf588ff-2ab8-4d1d-b307-89e924d1ebf9/7890d77c-7a55-41e9-8b07-aa769eff5f97"
+storage_version_token = "1790968682512425"
+content_type = "application/octet-stream"
+
+[[outputs]]
+id = "geBVAmAkofydrZQVzCZaQ"
+uri = "file://RKS-Global-AI-Consultancy-Deployment-With-MySQL.zip"
+type = "unspecified"
+title = "RKS Global AI Consultancy — Deployment with MySQL"
+description = "New ZIP containing website files, canonical MySQL inquiry table-creation SQL, read-only schema verification SQL, deployment instructions, and integrity checksums. Upload only website/ contents into public_html; import SQL separately. Credentials are excluded and SQL has not been executed."
+logical_id = "ac66e41e-d489-4a93-b546-629db92fd671"
+content_hash = "sha256:0c8b5e405b87521df15558244841b8f72b3410053e3f216efffaf869fb9f2652"
+size = 10162327
+mtime_ms = 1790968787451
+storage_uri = "gcs://replit-rams-assets-sisko/rams/assets/repl:58569278-f8ac-4a0c-acb7-5972ea317299/ac66e41e-d489-4a93-b546-629db92fd671/ad8ecd07-b004-4459-acc7-37e8d33f9b03"
+storage_version_token = "1790968799498016"
+content_type = "application/octet-stream"

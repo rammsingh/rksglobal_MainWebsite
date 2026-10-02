@@ -6,11 +6,12 @@ import { Button } from "@/components/ui/button";
 import logoIcon from "@assets/logo_transparent.png";
 
 const NAV_LINKS = [
+  { name: "Home", href: "/home" },
   { name: "About", href: "/about" },
   { name: "Services", href: "/services" },
   { name: "Industries", href: "/industries" },
   { name: "Work", href: "/case-studies" },
-  { name: "Products", href: "/#products" },
+  { name: "Products", href: "/home#products" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -71,7 +72,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-7">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.name}
@@ -87,23 +88,24 @@ export function Navbar() {
             </Link>
           ))}
           <div className="flex items-center gap-3 ml-1">
-            <a href="/contact#inquiry">
+            <Link href="/contact#inquiry">
               <Button
                 className="rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold px-6 cyan-glow"
                 data-testid="nav-cta"
               >
                 Get Started
               </Button>
-            </a>
+            </Link>
           </div>
         </nav>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden z-50 text-foreground p-1"
+          className="lg:hidden z-50 text-foreground p-2.5"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           data-testid="nav-mobile-toggle"
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -111,7 +113,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-center gap-6 overflow-y-auto py-24">
+        <div className="fixed inset-0 h-[100dvh] bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-start gap-4 overflow-y-auto pt-24 pb-8">
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
           <div className="relative z-10 mb-2">
             <RKSBrandLogo />
@@ -120,6 +122,7 @@ export function Navbar() {
             <Link
               key={link.name}
               href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
               className={`text-2xl font-bold transition-colors relative z-10 ${
                 location === link.href ? "text-primary" : "text-foreground hover:text-primary"
               }`}
@@ -133,14 +136,14 @@ export function Navbar() {
           >
             +91 9990868394
           </a>
-          <a href="/contact#inquiry" className="relative z-10">
+          <Link href="/contact#inquiry" className="relative z-10" onClick={() => setMobileMenuOpen(false)}>
             <Button
               size="lg"
               className="rounded-lg bg-primary text-primary-foreground font-bold mt-2 cyan-glow"
             >
               Get Started
             </Button>
-          </a>
+          </Link>
           <span className="mono-label text-xs text-primary/40 z-10">
             rksglobal.co.in
           </span>

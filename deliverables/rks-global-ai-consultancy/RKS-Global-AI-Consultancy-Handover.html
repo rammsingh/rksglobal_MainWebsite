@@ -1,0 +1,753 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>RKS Global AI Consultancy - Handover</title>
+<style>body{font:16px/1.65 system-ui,sans-serif;margin:0;background:#f1f5f9;color:#17233c}
+header,main{max-width:1000px;margin:auto;padding:32px 22px}header{background:#12325a;color:white}
+nav{display:flex;flex-wrap:wrap;gap:8px}nav a{color:#dceaff;padding:5px 10px;border:1px solid #6e8eb2;border-radius:6px}
+section{background:white;padding:28px;margin:20px 0;border-radius:12px;scroll-margin-top:20px}
+h1,h2,h3{line-height:1.3}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #ccd5e0;padding:9px;text-align:left;overflow-wrap:anywhere}th{background:#e5edf7}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff4fa;padding:16px}code{font-size:.9em}
+a{color:#175da4;overflow-wrap:anywhere}@media(max-width:600px){section{padding:18px}table{font-size:12px}}
+@media print{body{background:white}nav{display:none}section{break-before:page;padding:0}}</style></head>
+<body><header><h1>RKS Global AI Consultancy</h1><p>Final Acceptance and Handover | 03 October 2026, 00:47 IST</p>
+<p>Conditional release. Real inquiry storage and owner sign-off remain separate gates.</p><nav><a href="#README">README</a><a href="#01-release-summary">01 release summary</a><a href="#02-acceptance-report">02 acceptance report</a><a href="#03-user-guide">03 user guide</a><a href="#04-architecture">04 architecture</a><a href="#05-api-database">05 api database</a><a href="#06-deployment">06 deployment</a><a href="#07-operations">07 operations</a><a href="#08-review-checklist">08 review checklist</a><a href="#09-inventory">09 inventory</a><a href="#10-release-signoff">10 release signoff</a><a href="#11-maintenance">11 maintenance</a></nav></header>
+<main><section id="README"><h1>RKS Global AI Consultancy</h1>
+<h2>Final acceptance and handover documentation</h2>
+<p>This pack describes the RKS Global website as implemented and verified in the development workspace. It does not certify a production deployment, database availability, legal compliance, or the features of owner-private external projects.</p>
+<p>The documentation subject is <strong>RKS Global AI Consultancy</strong>. The website's legal company name remains <strong>RKS Global AI Consulting Pvt. Ltd.</strong> Renaming the Replit workspace title is a separate editor action.</p>
+<h2>Documents</h2>
+<ol>
+<li>Release summary and readiness decision</li>
+<li>Acceptance test report and repeatable test cases</li>
+<li>Website visitor and business-owner guide</li>
+<li>Architecture and developer handover</li>
+<li>Inquiry API and database reference</li>
+<li>GoDaddy deployment and release checklist</li>
+<li>Operations, troubleshooting, backup, and recovery</li>
+<li>Security, privacy, accessibility, and content review checklist</li>
+<li>Product and page inventory</li>
+<li>Release notes, known limitations, and owner sign-off</li>
+<li>Maintenance and change-control guide</li>
+</ol>
+<p>The generated pack includes a combined PDF, editable Word document, self-contained HTML manual, Markdown source, and a CSV test matrix. Browser evidence and a sanitized browser report are included when available.</p>
+<h2>Acceptance status meanings</h2>
+<ul>
+<li><strong>PASS:</strong> directly observed or a stated automated check passed.</li>
+<li><strong>SIMULATED:</strong> the browser was deliberately given a test response; this does not prove real backend persistence.</li>
+<li><strong>BLOCKED:</strong> an external dependency prevented verification.</li>
+<li><strong>NOT TESTED:</strong> outside this verification's environment or scope.</li>
+<li><strong>FIXED / SOURCE VERIFIED:</strong> an issue was corrected and confirmed through source/build checks; this is not represented as a fresh browser test.</li>
+</ul>
+<h2>Rebuild the documentation</h2>
+<p>Run <code>python scripts/build_handover_docs.py</code> from the repository root after updating these source documents. Document-generation dependencies are declared in <code>pyproject.toml</code>; they are tooling only, not website runtime dependencies.</p></section><section id="01-release-summary"><h1>1. Release summary and readiness</h1>
+<h2>Scope</h2>
+<p>The website presents RKS Global's company information, services, industries, work examples, products, and contact options. This release makes About the default landing page, keeps the original homepage available, adds the requested product links, improves responsive layouts, and documents inquiry recovery.</p>
+<h2>Readiness decision</h2>
+<p><strong>Conditional readiness for the informational website. Database-backed inquiry capture is not approved as working.</strong></p>
+<p>The website can display public content and provide direct contact links independently of MySQL. Full end-to-end lead storage must remain a blocked acceptance criterion until a real inquiry has been inserted and independently read back from the intended database.</p>
+<h2>Delivery boundaries</h2>
+<ul>
+<li>Root visitors are redirected in the browser to <code>/about</code>.</li>
+<li><code>/home</code> preserves the original homepage.</li>
+<li>Products navigation targets <code>/home#products</code>; legacy <code>/#products</code> is preserved.</li>
+<li>Products and Work include AI OS, Enterprise AI, and Backbone links alongside Fitnex.</li>
+<li>GoDaddy package contains the static frontend, public assets, and Apache route rewrite configuration.</li>
+<li>GoDaddy static hosting cannot run the Node inquiry API or connect the browser directly to MySQL.</li>
+<li>No production publishing, DNS change, or database migration is claimed by this handover.</li>
+</ul>
+<h2>Verification layers</h2>
+<ol>
+<li>Whole-workspace TypeScript checks.</li>
+<li>Production frontend and API builds.</li>
+<li>Browser UAT of the visitor-to-contact journey.</li>
+<li>Source review of route behavior, form labels, API contract, and deployment boundaries.</li>
+<li>ZIP integrity and requested-link checks.</li>
+</ol>
+<p>Consult the test report for actual outcomes, defects, and simulated cases. A successful API build or health endpoint alone does not prove a database connection.</p>
+<h2>Approval required</h2>
+<p>The owner must approve corporate content, project access, legal language, case-study metrics, operational contact details, and the final deployment environment. Agent verification is not owner sign-off.</p></section><section id="02-acceptance-report"><h1>2. Acceptance test report</h1>
+<h2>Execution context</h2>
+<p>Environment: development preview, unauthenticated public visitor.</p>
+<p>Browser: Playwright Chromium. Browser session used UTC; this pack uses India Standard Time for generation timestamps.</p>
+<p>The browser runner saved its detailed observations before it was stopped. No final aggregate automated verdict was returned, and the queued extra browser recheck was not completed. The matrix below records the saved observations; final source fixes are separately labeled as screenshot/source/build verification. This is not an automated all-clear certificate.</p>
+<p>Viewports: desktop 1440 x 900; mobile 390 x 844; narrow mobile 320 x 568; tablet 768 x 1024.</p>
+<p>Production GoDaddy hosting, DNS, real phone/email delivery, Safari, Firefox, physical devices, load testing, penetration testing, and assistive-technology certification were not tested.</p>
+<h2>Verdict</h2>
+<p><strong>Conditional acceptance of the informational website. Real database-backed inquiry capture remains BLOCKED.</strong></p>
+<p>The browser pass found no blocking navigation, product-link, filter, or responsive-overflow defect. Real inquiry failure was reproduced safely and the recovery path passed. The success redirect was exercised with a simulated response; no real persistence is claimed.</p>
+<h2>Executed acceptance matrix</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Test and expected result</th>
+<th>Outcome</th>
+<th>Observation / evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UAT-01</td>
+<td>Root opens About</td>
+<td>PASS</td>
+<td><code>/</code> became <code>/about</code>; About heading rendered</td>
+</tr>
+<tr>
+<td>UAT-02</td>
+<td>Direct-load and refresh all primary/ legal routes</td>
+<td>PASS</td>
+<td>Home, About, Services, Industries, Work, Contact, Legal, Privacy, Terms rendered after refresh</td>
+</tr>
+<tr>
+<td>UAT-03</td>
+<td>Unknown route has not-found handling</td>
+<td>PASS</td>
+<td>404 heading rendered on load and refresh; return link later added and source/build checked</td>
+</tr>
+<tr>
+<td>UAT-04</td>
+<td>Home, logo, Back and Forward navigation</td>
+<td>PASS</td>
+<td>Correct route transitions observed in SPA</td>
+</tr>
+<tr>
+<td>UAT-05</td>
+<td>Products from About and again on Home</td>
+<td>PASS</td>
+<td><code>/home#products</code> reached product section under fixed header</td>
+</tr>
+<tr>
+<td>UAT-06</td>
+<td>Legacy <code>/#products</code> remains usable</td>
+<td>PASS</td>
+<td>Canonicalized to <code>/home#products</code> and scrolled to products</td>
+</tr>
+<tr>
+<td>UAT-07</td>
+<td>Sticky header remains at top</td>
+<td>PASS</td>
+<td>Header position checked after scrolling</td>
+</tr>
+<tr>
+<td>UAT-08</td>
+<td>Mobile menu exposes all links and closes on selection</td>
+<td>PASS</td>
+<td>390px menu and Work navigation tested</td>
+</tr>
+<tr>
+<td>UAT-09</td>
+<td>Short-screen menu remains usable</td>
+<td>PASS</td>
+<td>320px menu scrolled to lower entries/CTA; toggle closed it</td>
+</tr>
+<tr>
+<td>UAT-10</td>
+<td>Responsive routes have no horizontal overflow</td>
+<td>PASS</td>
+<td>Width checks at 320, 390, 768; desktop 1440 header fit</td>
+</tr>
+<tr>
+<td>UAT-11</td>
+<td>About leadership and footer remain present</td>
+<td>PASS</td>
+<td>Leadership and bottom/footer inspected</td>
+</tr>
+<tr>
+<td>UAT-12</td>
+<td>Four products and three requested hrefs on Home/Work</td>
+<td>PASS</td>
+<td>Fitnex, Backbone, AI OS, Enterprise AI present; exact hrefs matched</td>
+</tr>
+<tr>
+<td>UAT-13</td>
+<td>Work filters change results and reset</td>
+<td>PASS</td>
+<td>All -&gt; AI -&gt; USA -&gt; All sequence matched</td>
+</tr>
+<tr>
+<td>UAT-14</td>
+<td>Get Started reaches inquiry anchor</td>
+<td>PASS</td>
+<td><code>/contact#inquiry</code> reached</td>
+</tr>
+<tr>
+<td>UAT-15</td>
+<td>Required inputs and malformed email rejected</td>
+<td>PASS</td>
+<td>Browser native validation blocked incomplete/invalid submission</td>
+</tr>
+<tr>
+<td>UAT-16</td>
+<td>Real storage submission returns explicit unavailable state</td>
+<td>PASS (failure handling)</td>
+<td>One synthetic real POST returned 503; no false saved claim; values retained</td>
+</tr>
+<tr>
+<td>UAT-17</td>
+<td>Real inquiry is inserted and independently read back</td>
+<td>BLOCKED</td>
+<td>No successful database insert/read-back established</td>
+</tr>
+<tr>
+<td>UAT-18</td>
+<td>Recovery link carries entered details to correct WhatsApp</td>
+<td>PASS</td>
+<td><code>wa.me/918750793248</code> with encoded inquiry details</td>
+</tr>
+<tr>
+<td>UAT-19</td>
+<td>Simulated API success leads toward WhatsApp</td>
+<td>SIMULATED</td>
+<td>Intercepted success response triggered WhatsApp navigation; transient on-site saved text was not independently captured</td>
+</tr>
+<tr>
+<td>UAT-20</td>
+<td>Phone/email links have correct targets</td>
+<td>PASS</td>
+<td><code>tel:9990868394</code>; <code>mailto:contact@rksglobal.co.in</code></td>
+</tr>
+<tr>
+<td>UAT-21</td>
+<td>Keyboard entry focus and image descriptions</td>
+<td>PASS (basic checks)</td>
+<td>Visible native logo focus; scanned images had nonempty alt text</td>
+</tr>
+<tr>
+<td>UAT-22</td>
+<td>Runtime browser errors on route pass</td>
+<td>PASS</td>
+<td>No page errors; development informational messages only</td>
+</tr>
+<tr>
+<td>UAT-23</td>
+<td>API process health and invalid-body validation</td>
+<td>PASS (HTTP checks)</td>
+<td>Health returned 200; empty inquiry returned 400; no valid record created by these checks</td>
+</tr>
+<tr>
+<td>UAT-24</td>
+<td>Correct Terms route after fix</td>
+<td>PASS (screenshot/source)</td>
+<td>Mobile <code>/terms</code> screenshot shows active Terms and correct document</td>
+</tr>
+<tr>
+<td>UAT-25</td>
+<td>All form labels connected and zoom restriction removed</td>
+<td>PASS (source checks)</td>
+<td>Eight matching control IDs; viewport no longer disables zoom</td>
+</tr>
+<tr>
+<td>UAT-26</td>
+<td>Whole-workspace types, frontend/API production builds</td>
+<td>PASS</td>
+<td>Whole workspace types and both builds passed; latest frontend fix batch typecheck/build also passed</td>
+</tr>
+<tr>
+<td>UAT-27</td>
+<td>GoDaddy upload and production smoke test</td>
+<td>NOT TESTED</td>
+<td>No publishing/upload/DNS action taken</td>
+</tr>
+</tbody>
+</table>
+<h2>Clarifications</h2>
+<ul>
+<li>UAT-16 passing means failure handling is correct. It does not change UAT-17 to a pass.</li>
+<li>UAT-19 used <code>{success:true,inquiryId:999999}</code> supplied by the test browser, not the database. The external WhatsApp landing opened on an attempt and a later intentionally blocked navigation produced ERR_FAILED. No Open App/Continue/Send action or actual email was sent.</li>
+<li>Contact FAQs are static text, not accordion controls.</li>
+<li>Legal-route rendering was checked in the original pass; the Terms-selection defect discovered in source review was corrected and separately confirmed with the saved mobile screenshot.</li>
+<li>Basic focus and alt checks are not a full accessibility audit.</li>
+</ul>
+<h2>Defects corrected during finalization</h2>
+<ol>
+<li>Terms route initially selected the Privacy document. Fixed with URL-derived document selection and route-based buttons.</li>
+<li>Contact labels were not explicitly associated with controls. Added matching IDs and label associations.</li>
+<li>Mobile zoom was restricted. Removed maximum-scale metadata.</li>
+<li>Inquiry anchor could lack header offset and the narrow form had excessive padding. Added scroll margin and responsive padding.</li>
+<li>Not-found copy was developer-facing. Replaced it with visitor-facing recovery text and a return link.</li>
+<li>Field length limits now align with server limits for text fields.</li>
+</ol>
+<p>A transient duplicate JSX role attribute was caught by the typecheck during edits, removed, and the final typecheck/build passed. This was a development edit issue, not an unresolved release defect.</p>
+<h2>Evidence files</h2>
+<ul>
+<li><code>evidence/browser-uat-report.md</code>: sanitized browser tester observations and session screenshot references.</li>
+<li><code>evidence/http-source-checks.json</code>: reproducible route, API validation, label, and zoom checks.</li>
+<li><code>evidence/terms-mobile.jpg</code>: final mobile Terms screenshot.</li>
+<li><code>acceptance-test-matrix.csv</code>: portable acceptance matrix.</li>
+</ul>
+<p>Session-only browser screenshot identifiers in the tester report are references, not guaranteed downloadable image files. Only images physically included in this pack should be treated as archived evidence.</p>
+<h2>Required closure</h2>
+<p>Configure and verify the intended API/MySQL environment, complete one real successful inquiry and read-back, then run the production smoke test after owner-approved upload. Owner acceptance remains unsigned.</p></section><section id="03-user-guide"><h1>3. Website user guide</h1>
+<h2>Browsing the website</h2>
+<p>Entering the site opens About. Select Home to view the original marketing homepage. Services describes the consulting offerings; Industries describes the target sectors; Work shows case-study examples and in-house products.</p>
+<p>Select Products to jump to the product section on Home. Product buttons open external pages in a new tab. Owner-private Replit projects may require an invitation; the link itself does not grant access.</p>
+<h2>Mobile navigation</h2>
+<p>Select the menu button in the header to open navigation. Select a page or Get Started to navigate and close the menu. On shorter screens, scroll the menu to reach the remaining links.</p>
+<h2>Contacting the company</h2>
+<ul>
+<li>Office telephone: <code>+91 9990868394</code>.</li>
+<li>WhatsApp: <code>+91 8750793248</code>.</li>
+<li>Business email: <code>contact@rksglobal.co.in</code>.</li>
+<li>India availability displayed on the site: <code>Mon–SUN, 12:00 AM – 9:00 PM IST</code>.</li>
+</ul>
+<p>These are existing website values, not independently verified service availability.</p>
+<h2>Sending an inquiry</h2>
+<ol>
+<li>Select Get Started or open <code>/contact#inquiry</code>.</li>
+<li>Enter Full Name, Email Address, and Message.</li>
+<li>Optionally enter company, mobile, country, service interest, and budget.</li>
+<li>Submit once and wait for the result.</li>
+<li>If the API saves the inquiry, the website shows a saved status and opens a WhatsApp draft containing the supplied details.</li>
+<li>If storage fails, the website shows an explicit error and a Continue on WhatsApp link. Existing form values remain available.</li>
+<li>Continue on WhatsApp opens a draft, not a sent message. Review the content and choose whether to send it.</li>
+</ol>
+<p>Do not assume that opening WhatsApp saved the inquiry in MySQL. Do not put passwords, financial records, medical information, or other sensitive material in this form.</p>
+<h2>Work filters</h2>
+<p>Select a category or country to narrow the displayed case studies. Select All to reset. These are static website filters; there is no case-study editor or admin dashboard.</p>
+<h2>Legal pages</h2>
+<p>Open <code>/privacy-policy</code> for privacy information and <code>/terms</code> for terms. The legal page buttons switch the route, so the chosen document can be opened directly or refreshed.</p>
+<h2>Business-owner workflow</h2>
+<p>Review incoming messages in the configured email/WhatsApp channels. The website does not provide an authenticated inbox for database records. Access stored inquiries only through an approved server-side administrative workflow after storage is configured and verified.</p></section><section id="04-architecture"><h1>4. Architecture and developer handover</h1>
+<h2>Runtime components</h2>
+<ul>
+<li>Frontend: React, TypeScript, Vite, Tailwind CSS, Wouter, Framer Motion, and shared UI components.</li>
+<li>API: Node.js, Express, Pino logging, runtime request validation, and Drizzle/MySQL.</li>
+<li>Repository: pnpm workspace with separate website, API, shared libraries, and an existing design sandbox.</li>
+<li>Documentation tooling: Python with Markdown, python-docx, and ReportLab.</li>
+</ul>
+<h2>Request flow</h2>
+<p>Browser -&gt; static frontend -&gt; POST <code>/api/inquiries</code> -&gt; Express validation -&gt; MySQL insert -&gt; JSON result -&gt; visible success/error state -&gt; WhatsApp draft.</p>
+<p>When <code>VITE_API_BASE_URL</code> is set at frontend build time, inquiry requests use that public API origin. Otherwise requests use <code>/api/inquiries</code> on the current origin.</p>
+<h2>Frontend source map</h2>
+<ul>
+<li><code>artifacts/rks-global/src/App.tsx</code>: routes and About redirect.</li>
+<li><code>src/components/layout/Layout.tsx</code>: shared layout and route/hash scrolling.</li>
+<li><code>src/components/sections/Navbar.tsx</code>: desktop and mobile navigation.</li>
+<li><code>src/pages/</code>: Home, About, Services, Industries, Work, Contact, Legal, and not-found views.</li>
+<li><code>src/lib/additional-products.ts</code>: shared additional product catalog.</li>
+<li><code>src/lib/contact.ts</code>: WhatsApp draft construction.</li>
+<li><code>src/lib/inquiries.ts</code>: inquiry request and response handling.</li>
+<li><code>public/.htaccess</code>: Apache single-page-app fallback.</li>
+<li><code>index.html</code>: shared document metadata and viewport.</li>
+</ul>
+<p>Paths under <code>src</code> above are relative to <code>artifacts/rks-global</code>.</p>
+<h2>Backend source map</h2>
+<ul>
+<li><code>artifacts/api-server/src/routes/inquiries.ts</code>: public inquiry creation.</li>
+<li><code>artifacts/api-server/src/routes/health.ts</code>: process health endpoint.</li>
+<li><code>artifacts/api-server/src/app.ts</code>: parsers, CORS, logging, and API mount.</li>
+<li><code>lib/db/src/schema/index.ts</code>: MySQL schema and input validation.</li>
+<li><code>lib/db/migrations/0001_create_inquiries.sql</code>: portable table definition.</li>
+</ul>
+<h2>Development commands</h2>
+<pre><code class="language-bash">pnpm run typecheck
+PORT=18401 BASE_PATH=/ pnpm --filter @workspace/rks-global run dev
+pnpm --filter @workspace/api-server run build
+</code></pre>
+<p>Use the existing managed workflows rather than starting duplicate servers. Their configured service environment supplies the correct ports and frontend base path.</p>
+<h2>Build checks</h2>
+<pre><code class="language-bash">PORT=18401 BASE_PATH=/ NODE_ENV=production \
+  pnpm --filter @workspace/rks-global run build
+pnpm --filter @workspace/api-server run build
+</code></pre>
+<p>The frontend output is <code>artifacts/rks-global/dist/public</code>. API output is <code>artifacts/api-server/dist</code>. Non-blocking bundle-size and sourcemap warnings are documented; passing builds do not constitute performance certification.</p>
+<h2>Dependency boundary</h2>
+<p>Runtime packages left external by the API bundle must also be direct dependencies of the API artifact. Shared workspace dependencies alone do not guarantee that the deployed bundle can resolve them.</p></section><section id="05-api-database"><h1>5. Inquiry API and database reference</h1>
+<h2>Endpoints</h2>
+<p><code>GET /api/healthz</code> returns process-level status such as <code>{"status":"ok"}</code>. It does not probe or certify MySQL.</p>
+<p><code>POST /api/inquiries</code> creates an inquiry. Content type is <code>application/json</code>. No public inquiry-list endpoint is exposed.</p>
+<h2>Input contract</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Maximum length</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>name</td>
+<td>Yes</td>
+<td>120</td>
+<td>Full name; trimmed and non-empty</td>
+</tr>
+<tr>
+<td>email</td>
+<td>Yes</td>
+<td>254</td>
+<td>Valid email format</td>
+</tr>
+<tr>
+<td>message</td>
+<td>Yes</td>
+<td>5000</td>
+<td>Inquiry message; trimmed and non-empty</td>
+</tr>
+<tr>
+<td>company</td>
+<td>No</td>
+<td>160</td>
+<td>Organization</td>
+</tr>
+<tr>
+<td>mobile</td>
+<td>No</td>
+<td>40</td>
+<td>Contact number as text</td>
+</tr>
+<tr>
+<td>country</td>
+<td>No</td>
+<td>100</td>
+<td>Country</td>
+</tr>
+<tr>
+<td>service</td>
+<td>No</td>
+<td>120</td>
+<td>Service interest</td>
+</tr>
+<tr>
+<td>budget</td>
+<td>No</td>
+<td>120</td>
+<td>Budget description</td>
+</tr>
+</tbody>
+</table>
+<p>The frontend sends blank optional fields as omitted values. The server converts absent optional storage fields to null. Server-owned source, status, ID, and timestamps are not accepted as client-owned record metadata.</p>
+<h2>Synthetic request example</h2>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;UAT Test&quot;,
+  &quot;email&quot;: &quot;uat@example.com&quot;,
+  &quot;message&quot;: &quot;Synthetic acceptance inquiry; please disregard.&quot;,
+  &quot;company&quot;: &quot;UAT Demo&quot;
+}
+</code></pre>
+<h2>Responses</h2>
+<ul>
+<li><code>201</code>: <code>{"success":true,"inquiryId":123}</code> after a successful insert.</li>
+<li><code>400</code>: validation error with a safe error message and per-field errors.</li>
+<li><code>503</code>: storage unavailable, with instructions to use WhatsApp or email.</li>
+<li>A non-JSON/unexpected response is treated as an error by the frontend, not as a saved inquiry.</li>
+</ul>
+<h2>Database schema</h2>
+<p>The <code>inquiries</code> table contains ID, name, company, email, mobile, country, service, budget, message, source, status, and created/updated timestamps. The SQL migration defines an auto-incrementing ID, indexes on email and creation time, InnoDB, and utf8mb4.</p>
+<h2>Server-only configuration</h2>
+<p>Names only; actual values must remain in secure server configuration:</p>
+<ul>
+<li><code>MYSQL_HOST</code>, <code>MYSQL_USER</code>, <code>MYSQL_PASSWORD</code>, <code>MYSQL_DATABASE</code></li>
+<li><code>MYSQL_PORT</code> is optional; default 3306.</li>
+<li><code>MYSQL_URL</code> is an alternative connection configuration.</li>
+<li><code>SESSION_SECRET</code>, where used by server functionality, must never be shipped in the static archive.</li>
+</ul>
+<p>The frontend API-origin variable is not a database credential. Never use a <code>VITE_</code> variable for database secrets.</p>
+<h2>Storage acceptance gate</h2>
+<p>Storage is not currently certified. To close the gate:</p>
+<ol>
+<li>Configure the intended server's database connection through its secure settings.</li>
+<li>Confirm network access and least-privilege database permissions.</li>
+<li>Apply the reviewed schema to the intended database with owner authorization.</li>
+<li>Inspect database state directly; do not accept only a schema tool's exit code as proof.</li>
+<li>Submit a synthetic inquiry from the actual website/API combination.</li>
+<li>Verify a 201 response and independently read back that same record ID.</li>
+<li>Confirm fields, null handling, timestamps, and single-insert behavior.</li>
+<li>Remove or mark test data according to the owner's retention policy.</li>
+</ol>
+<p>Production record access and schema changes require separate authorization. No database credentials or private records are included in this pack.</p></section><section id="06-deployment"><h1>6. GoDaddy deployment and release checklist</h1>
+<h2>Package contents</h2>
+<p>The deployment ZIP includes <code>index.html</code>, <code>.htaccess</code>, public files, hashed assets, and deployment instructions. It excludes server source, database credentials, dependency directories, and private development settings.</p>
+<h2>Before upload</h2>
+<ul>
+<li>Keep a backup of the current hosting files.</li>
+<li>Confirm the target domain and <code>public_html</code> directory.</li>
+<li>Confirm HTTPS and Apache rewrite support.</li>
+<li>Review release limitations and content approval.</li>
+<li>Decide whether inquiries will use a real API or explicitly rely on the visible recovery path.</li>
+<li>Do not overwrite unrelated files or hosting configuration without review.</li>
+</ul>
+<h2>Build for a separately hosted API</h2>
+<p>The following is a template. Replace the example API origin with the real approved origin:</p>
+<pre><code class="language-bash">PORT=18401 BASE_PATH=/ NODE_ENV=production \
+VITE_API_BASE_URL=https://api.example.com \
+  pnpm --filter @workspace/rks-global run build
+</code></pre>
+<p><code>PORT</code> and <code>BASE_PATH</code> are required by the current Vite configuration, even during a shell build. <code>VITE_API_BASE_URL</code> is baked into the frontend; changing server settings later does not update an already built ZIP.</p>
+<p>If the website's origin reverse-proxies <code>/api</code> to the Node API, omit <code>VITE_API_BASE_URL</code>. The supplied default static ZIP has no separately approved API origin; storage must not be assumed to work on GoDaddy.</p>
+<h2>Upload</h2>
+<ol>
+<li>Open GoDaddy cPanel -&gt; File Manager -&gt; target <code>public_html</code>.</li>
+<li>Back up the current website.</li>
+<li>Upload the refreshed deployment ZIP.</li>
+<li>Extract directly into <code>public_html</code>, not an extra nested folder.</li>
+<li>Verify <code>index.html</code>, <code>.htaccess</code>, and <code>assets/</code> are at the expected level.</li>
+<li>Confirm hidden files were extracted.</li>
+<li>Open the domain in a private browser window.</li>
+</ol>
+<h2>Post-upload smoke test</h2>
+<ul>
+<li>Root changes to <code>/about</code>.</li>
+<li>Directly open and refresh <code>/about</code>, <code>/home</code>, <code>/services</code>, <code>/industries</code>, <code>/case-studies</code>, <code>/contact</code>, <code>/privacy-policy</code>, and <code>/terms</code>.</li>
+<li>Home and Products navigation work on mobile and desktop.</li>
+<li>All requested external project links have the expected destinations.</li>
+<li>Contact details and WhatsApp draft are correct.</li>
+<li>A failed API request shows an explicit error and recovery link.</li>
+<li>If storage is required, run the real insert/read-back gate from the database reference.</li>
+<li>Check image loading and the browser console.</li>
+</ul>
+<h2>Recovery</h2>
+<p>If the deployed site breaks, stop uploading and restore the approved hosting backup. Do not delete database records as part of a frontend rollback. Production publishing and validation are separate from workspace UAT.</p></section><section id="07-operations"><h1>7. Operations and troubleshooting</h1>
+<h2>Routine checks</h2>
+<ul>
+<li>After each release: run the post-upload smoke test.</li>
+<li>Regularly: confirm telephone, email, WhatsApp, office information, and product destinations.</li>
+<li>If API capture is enabled: verify real lead storage and agree an operational monitoring schedule.</li>
+<li>Before substantial edits: preserve an approved backup and review the change scope.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely check</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct <code>/about</code> or <code>/terms</code> returns hosting 404</td>
+<td>Apache rewrite / hidden file</td>
+<td>Confirm <code>.htaccess</code> is at the document root and rewrite support is enabled</td>
+</tr>
+<tr>
+<td>Blank page or missing CSS</td>
+<td>Wrong extraction folder or base path</td>
+<td>Check <code>index.html</code>, asset URLs, and browser console</td>
+</tr>
+<tr>
+<td>Website runs but inquiry is not saved</td>
+<td>API origin / server / database</td>
+<td>Do not call it successful; use visible recovery and investigate server-side configuration</td>
+</tr>
+<tr>
+<td>API health is OK but insert fails</td>
+<td>Database not covered by health check</td>
+<td>Verify the real database connection and schema</td>
+</tr>
+<tr>
+<td>GoDaddy request returns HTML instead of JSON</td>
+<td><code>/api</code> fell through to static hosting</td>
+<td>Configure a real API origin or reverse proxy and rebuild</td>
+</tr>
+<tr>
+<td>Old content appears</td>
+<td>Browser/CDN cache or old upload</td>
+<td>Confirm current asset hashes; hard refresh after the correct upload</td>
+</tr>
+<tr>
+<td>Replit project link cannot open</td>
+<td>Project visibility/invitation</td>
+<td>Ask the project owner to grant access or provide an approved public destination</td>
+</tr>
+</tbody>
+</table>
+<h2>Log handling</h2>
+<p>Use sanitized status/error types. Do not copy database connection strings, credentials, request bodies, or private inquiry content into reports. The inquiry route logs only the error type for insert failures.</p>
+<h2>Backup and recovery</h2>
+<p>Keep versioned source backups, the approved frontend archive, and a hosting backup before release. Database backups are separate and must be handled by the authorized owner/DB administrator. No backup exists merely because this document recommends one.</p>
+<p>If restoring the Replit project, use approved checkpoints. If restoring GoDaddy, use the hosting backup. Verify navigation and assets after restoration.</p>
+<h2>Incident response</h2>
+<ol>
+<li>Record the symptom and affected environment without secrets.</li>
+<li>Stop the risky action.</li>
+<li>Confirm whether this is frontend, API, or database.</li>
+<li>Restore an approved frontend backup if needed.</li>
+<li>Retest the affected flow.</li>
+<li>Keep inquiry recovery available and communicate any storage outage honestly.</li>
+</ol></section><section id="08-review-checklist"><h1>8. Security, privacy, accessibility, and content review</h1>
+<h2>Scope disclaimer</h2>
+<p>This is a practical release checklist and source-level review, not a security penetration test, legal opinion, accessibility certification, or performance audit.</p>
+<h2>Existing safeguards</h2>
+<ul>
+<li>Database secrets remain server-side.</li>
+<li>API input has required-field and length validation.</li>
+<li>Request parser limit is 32 KB.</li>
+<li>There is no public inquiry-list endpoint.</li>
+<li>Storage failures produce a safe visible recovery message.</li>
+<li>External product links use a new tab and noreferrer.</li>
+<li>Form labels are connected to controls; result messages are announced through status/alert roles.</li>
+<li>Mobile zoom is no longer restricted by the viewport setting.</li>
+</ul>
+<h2>Controls to review before production lead capture</h2>
+<ul>
+<li>Restrict API CORS to approved origins if cross-origin access is not intentionally broad.</li>
+<li>Evaluate rate limiting, bot/spam prevention, and abuse monitoring; these are not certified in this release.</li>
+<li>Apply HTTPS end-to-end and least-privilege database permissions.</li>
+<li>Agree who can read inquiries, how access is audited, and how long data is retained.</li>
+<li>Confirm privacy notices explain that WhatsApp drafts contain the entered details and are sent through a third-party service only when the visitor chooses to send.</li>
+<li>Review cookies, fonts, analytics, and actual third-party behavior against the displayed policy.</li>
+<li>Verify secrets never appear in compiled assets, documentation, or logs.</li>
+</ul>
+<h2>Accessibility review</h2>
+<p>Browser UAT covers basic keyboard interaction, label association, zoom metadata, image descriptions, and mobile overflow where reported. A full screen-reader, contrast, reduced-motion, and assistive-technology review remains separate. Do not describe the site as WCAG-certified.</p>
+<h2>Content and legal approval</h2>
+<p>The owner should verify:</p>
+<ul>
+<li>Legal company name, incorporation information, address, phone, email, and office hours.</li>
+<li>Case-study customers, outcomes, performance percentages, and permission to publish.</li>
+<li>Founder/director qualifications and imagery.</li>
+<li>Product descriptions, link visibility, and Live versus Project status.</li>
+<li>Statements such as SOC-ready practices, compliance, privacy, or data residency.</li>
+<li>The legal documents' effective date, which currently predates the stated company incorporation date.</li>
+</ul>
+<p>No unverified client result should be presented as proven by UAT. Website presence is not evidence that a claim is accurate. Existing legal copy is retained for owner/legal review rather than replaced with an invented legal certification.</p></section><section id="09-inventory"><h1>9. Page and product inventory</h1>
+<h2>Public routes</h2>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Browser redirect to About</td>
+</tr>
+<tr>
+<td><code>/about</code></td>
+<td>Company story, leadership, values, and business identity</td>
+</tr>
+<tr>
+<td><code>/home</code></td>
+<td>Original marketing homepage and products</td>
+</tr>
+<tr>
+<td><code>/home#products</code></td>
+<td>Product section</td>
+</tr>
+<tr>
+<td><code>/#products</code></td>
+<td>Legacy product link redirected to Home products</td>
+</tr>
+<tr>
+<td><code>/services</code></td>
+<td>Consulting service offerings</td>
+</tr>
+<tr>
+<td><code>/industries</code></td>
+<td>Industry sectors</td>
+</tr>
+<tr>
+<td><code>/case-studies</code></td>
+<td>Filterable work examples and in-house products</td>
+</tr>
+<tr>
+<td><code>/contact</code></td>
+<td>Company contact options and inquiry form</td>
+</tr>
+<tr>
+<td><code>/contact#inquiry</code></td>
+<td>Inquiry anchor</td>
+</tr>
+<tr>
+<td><code>/legal</code></td>
+<td>Legal document view, privacy by default</td>
+</tr>
+<tr>
+<td><code>/privacy-policy</code></td>
+<td>Privacy document</td>
+</tr>
+<tr>
+<td><code>/terms</code></td>
+<td>Terms document</td>
+</tr>
+<tr>
+<td>Unknown path</td>
+<td>Visitor-friendly not-found view with return link</td>
+</tr>
+</tbody>
+</table>
+<h2>Products</h2>
+<h3>Fitnex</h3>
+<p>Existing fitness discovery, booking, and venue-access product.</p>
+<p>Destination: <code>https://gym-tracker-ramakant1352.replit.app/</code></p>
+<p>Existing website descriptions and supported activities are retained. UAT of this consulting website does not certify Fitnex bookings, payments, refunds, or venue operations.</p>
+<h3>RKS Global AI Backbone</h3>
+<p>Company technology project; listed as Project rather than a verified public live application.</p>
+<p>Destination: <code>https://replit.com/@ramakant1352/RKS-Global-AI-Backbone</code></p>
+<p>Access may depend on the project owner's visibility settings.</p>
+<h3>RKS Global AI OS</h3>
+<p>Owner-linked AI project. Description remains neutral because a public feature inspection was unavailable.</p>
+<p>Destination: <code>https://replit.com/@ramakant1352/RKS-Global-AI-OS</code></p>
+<p>Access may require an invitation. No specific unverified features are promised.</p>
+<h3>RKS Enterprise AI</h3>
+<p>Public enterprise knowledge platform. The linked public information describes document chat with citations, semantic search, and organization-scoped role-based access.</p>
+<p>Destination: <code>https://rksenterpriseai.replit.app/</code></p>
+<p>Database chat, analysis, reports, AI agents, and integrations are described as roadmap/on-demand, not certified delivered features. External-product functionality is outside this website's UAT.</p>
+<h2>Content maintenance</h2>
+<p>AI OS and Enterprise AI entries share a source catalog between Home and Work. Keep product names, destinations, status, and descriptions consistent. Backbone must not be duplicated when adding more entries.</p></section><section id="10-release-signoff"><h1>10. Release notes, limitations, and owner sign-off</h1>
+<h2>Release changes</h2>
+<ul>
+<li>About is the default landing page.</li>
+<li>Home remains directly available.</li>
+<li>Products navigation and legacy product links are preserved.</li>
+<li>Requested AI OS and Enterprise AI entries were added; Backbone retained.</li>
+<li>Navigation, leadership, statistics, product headers, and Work result labels were adjusted for mobile.</li>
+<li><code>/terms</code> now selects the correct legal document; tab selection updates the URL.</li>
+<li>Form labels, field length limits, autocomplete, and status announcements were improved.</li>
+<li>Mobile zoom is enabled.</li>
+<li>Unknown routes show a visitor-facing recovery link.</li>
+</ul>
+<h2>Outstanding limitations</h2>
+<ol>
+<li><strong>Database capture — release gate:</strong> real MySQL insertion/read-back is not certified. API storage failures must not be called successful.</li>
+<li><strong>Static GoDaddy deployment:</strong> requires a separately reachable Node API for saved inquiries.</li>
+<li><strong>Private project destinations:</strong> Replit project access depends on owner permissions.</li>
+<li><strong>Production verification:</strong> publishing, DNS, HTTPS, hosting behavior, and real production lead capture are not established by development UAT.</li>
+<li><strong>Business/legal claims:</strong> owner approval is required; UAT does not verify historic customer outcomes or legal compliance.</li>
+<li><strong>Performance:</strong> production builds pass with bundle-size/sourcemap warnings; no load-test or Core Web Vitals certification is claimed.</li>
+<li><strong>Browser coverage:</strong> browser/device combinations not explicitly listed in the UAT report are not tested.</li>
+</ol>
+<h2>Owner acceptance form — not signed</h2>
+<p>Project subject: RKS Global AI Consultancy</p>
+<p>Website legal entity: RKS Global AI Consulting Pvt. Ltd.</p>
+<ul>
+<li>[ ] I reviewed the final UAT report and outstanding limitations.</li>
+<li>[ ] I approved company information and all published business claims.</li>
+<li>[ ] I approved legal/privacy wording and effective dates.</li>
+<li>[ ] I confirmed external product destinations and access.</li>
+<li>[ ] I approved the target hosting environment and backup.</li>
+<li>[ ] I understand that database-backed inquiry storage remains blocked until real insert/read-back verification.</li>
+<li>[ ] If using fallback contact only, I accept that limitation and have verified the WhatsApp/email channels.</li>
+<li>[ ] I completed the production smoke test after upload.</li>
+</ul>
+<p>Owner name: <strong><em>_</em></strong><strong><em>_</em></strong>______</p>
+<p>Decision (accept / accept with conditions / reject): <strong><em>_</em></strong><strong><em>_</em></strong>______</p>
+<p>Conditions: <strong><em>_</em></strong><strong><em>_</em></strong>______</p>
+<p>Signature and date: <strong><em>_</em></strong><strong><em>_</em></strong>______</p>
+<p>Agent preparation of this form is not a signature, business approval, or production release authorization.</p></section><section id="11-maintenance"><h1>11. Maintenance and change control</h1>
+<h2>Editing content</h2>
+<p>Edit the corresponding source page or shared catalog, not generated minified JavaScript. Keep descriptions supported by actual product information. Do not convert owner-private projects into Live entries without verifying a public app.</p>
+<h2>Safe change process</h2>
+<ol>
+<li>State the change and acceptance criteria.</li>
+<li>Review the affected source and existing decisions.</li>
+<li>Make the smallest coherent change.</li>
+<li>Run the affected type/build check.</li>
+<li>Verify the user-visible outcome; use browser tests when interaction behavior cannot be settled by source, requests, or screenshots.</li>
+<li>Update source documentation when the release behavior changes.</li>
+<li>Regenerate the production archive and documentation pack.</li>
+<li>Back up hosting before upload.</li>
+<li>Run the post-upload smoke test.</li>
+</ol>
+<h2>API or form changes</h2>
+<p>Update client and server contracts together. Verify required/optional fields, whitespace, maximum lengths, safe errors, duplicate-submission protection, and recovery. Confirm real persistence rather than only a success toast.</p>
+<h2>Route changes</h2>
+<p>Keep old public links working where feasible. Confirm direct-open, refresh, hash navigation, Back/Forward, and mobile menu closure. GoDaddy requires Apache single-page-app rewriting.</p>
+<h2>Release artifacts</h2>
+<p>Keep a human-readable release report, the frontend ZIP, the documentation ZIP, and checksums. Checksum validation proves file integrity, not production functionality or trust in business content.</p>
+<h2>Ownership boundaries</h2>
+<p>The website has no content admin console. Code changes require development access. Database read access and production schema changes require appropriate owner authorization. Project editor renaming does not automatically rename domains, legal entities, or product URLs.</p></section></main></body></html>

@@ -1,0 +1,76 @@
+{
+  "environment": "development",
+  "generated_at": "2026-10-03T00:36:52.512269+05:30",
+  "checks": [
+    {
+      "id": "HTTP-/",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/home",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/about",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/services",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/industries",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/case-studies",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/contact",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/legal",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/privacy-policy",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "HTTP-/terms",
+      "status": "PASS",
+      "observation": "HTTP 200; SPA document check. Browser routing is checked separately."
+    },
+    {
+      "id": "API-HEALTH",
+      "status": "PASS",
+      "observation": "HTTP 200; process health only, not database health."
+    },
+    {
+      "id": "API-VALIDATION",
+      "status": "PASS",
+      "observation": "HTTP 400 for empty synthetic input; no valid record submitted."
+    },
+    {
+      "id": "FORM-LABELS",
+      "status": "PASS",
+      "observation": "All eight form labels reference existing control IDs (source verification)."
+    },
+    {
+      "id": "ZOOM-METADATA",
+      "status": "PASS",
+      "observation": "Source does not disable mobile zoom."
+    }
+  ]
+}

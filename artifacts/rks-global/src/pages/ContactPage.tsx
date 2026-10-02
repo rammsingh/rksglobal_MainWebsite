@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -112,15 +112,6 @@ export default function ContactPage() {
       );
     }
   };
-
-  useEffect(() => {
-    if (window.location.hash === "#inquiry") {
-      setTimeout(() => {
-        const el = document.getElementById("inquiry");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 100);
-    }
-  }, []);
 
   return (
     <Layout>
@@ -252,7 +243,7 @@ export default function ContactPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="lg:col-span-3"
             >
-              <div id="inquiry" className="bg-card border border-border rounded-2xl p-8 md:p-10 relative overflow-hidden">
+              <div id="inquiry" className="scroll-mt-24 bg-card border border-border rounded-2xl p-5 sm:p-8 md:p-10 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
                 <div className="relative z-10">
                   <div className="flex items-center gap-3 mb-7">
@@ -264,10 +255,13 @@ export default function ContactPage() {
                   <form className="space-y-5" onSubmit={handleInquirySubmit}>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
+                        <label htmlFor="inquiry-name" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
                         <input
                           type="text"
                           name="name"
+                          id="inquiry-name"
+                          maxLength={120}
+                          autoComplete="name"
                           required
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your name"
@@ -275,10 +269,13 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Company Name</label>
+                        <label htmlFor="inquiry-company" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Company Name</label>
                         <input
                           type="text"
                           name="company"
+                          id="inquiry-company"
+                          maxLength={160}
+                          autoComplete="organization"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your company"
                           data-testid="input-company"
@@ -288,10 +285,13 @@ export default function ContactPage() {
 
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Email Address *</label>
+                        <label htmlFor="inquiry-email" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Email Address *</label>
                         <input
                           type="email"
                           name="email"
+                          id="inquiry-email"
+                          maxLength={254}
+                          autoComplete="email"
                           required
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="you@company.com"
@@ -299,10 +299,13 @@ export default function ContactPage() {
                         />
                       </div>
                       <div>
-                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/30 normal-case">(Optional)</span></label>
+                        <label htmlFor="inquiry-mobile" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/30 normal-case">(Optional)</span></label>
                         <input
                           type="tel"
                           name="mobile"
+                          id="inquiry-mobile"
+                          maxLength={40}
+                          autoComplete="tel"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="+91 98765 43210"
                           data-testid="input-mobile"
@@ -312,9 +315,10 @@ export default function ContactPage() {
 
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
+                        <label htmlFor="inquiry-country" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
                         <select
                            name="country"
+                           id="inquiry-country"
                           className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                           data-testid="select-country"
                         >
@@ -330,9 +334,10 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
+                      <label htmlFor="inquiry-service" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
                       <select
                         name="service"
+                        id="inquiry-service"
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-service"
                       >
@@ -351,9 +356,10 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
+                      <label htmlFor="inquiry-budget" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
                       <select
                         name="budget"
+                        id="inquiry-budget"
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                         data-testid="select-budget"
                       >
@@ -367,9 +373,11 @@ export default function ContactPage() {
                     </div>
 
                     <div>
-                      <label className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Message *</label>
+                      <label htmlFor="inquiry-message" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Message *</label>
                       <textarea
                         name="message"
+                        id="inquiry-message"
+                        maxLength={5000}
                         required
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
                         placeholder="Tell us about your project, challenge, or requirement…"

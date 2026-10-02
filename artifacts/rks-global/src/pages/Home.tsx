@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "wouter";
 import {
@@ -9,6 +9,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
 import { Button } from "@/components/ui/button";
+import { ADDITIONAL_PRODUCTS } from "@/lib/additional-products";
 
 const FEATURED_SERVICES = [
   {
@@ -102,6 +103,7 @@ const PRODUCTS = [
     url: "https://replit.com/@ramakant1352/RKS-Global-AI-Backbone",
     linkLabel: "View Project",
   },
+  ...ADDITIONAL_PRODUCTS,
 ];
 
 const containerVariants = {
@@ -114,14 +116,6 @@ const itemVariants = {
 };
 
 export default function Home() {
-  useEffect(() => {
-    if (window.location.hash === "#products") {
-      requestAnimationFrame(() => {
-        document.getElementById("products")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-    }
-  }, []);
-
   return (
     <Layout>
       <Hero />
@@ -258,11 +252,11 @@ export default function Home() {
                 <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
                 <div className="relative z-10">
                   <div className="flex items-start justify-between gap-4 mb-7">
-                    <div className="flex items-start gap-4">
+                    <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                       <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
                         <product.icon className="w-6 h-6 text-primary" />
                       </div>
-                      <div>
+                      <div className="min-w-0 break-words">
                         <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">
                           {product.code} · {product.category}
                         </div>
@@ -278,7 +272,7 @@ export default function Home() {
                     href={product.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
                   >
                     {product.linkLabel}
                     <ExternalLink className="w-4 h-4" />

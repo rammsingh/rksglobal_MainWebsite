@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
+import { useLocation } from "wouter";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
@@ -158,7 +159,8 @@ const TERMS_SECTIONS = [
 type Tab = "privacy" | "terms";
 
 export default function LegalPage() {
-  const [active, setActive] = useState<Tab>("privacy");
+  const [location, navigate] = useLocation();
+  const active: Tab = location === "/terms" ? "terms" : "privacy";
 
   const sections = active === "privacy" ? PRIVACY_SECTIONS : TERMS_SECTIONS;
   const title = active === "privacy" ? "Privacy Policy" : "Terms & Conditions";
@@ -188,7 +190,8 @@ export default function LegalPage() {
             {(["privacy", "terms"] as Tab[]).map((tab) => (
               <button
                 key={tab}
-                onClick={() => setActive(tab)}
+                onClick={() => navigate(tab === "terms" ? "/terms" : "/privacy-policy")}
+                aria-pressed={active === tab}
                 className={`px-5 py-2 rounded-md text-sm font-medium transition-all ${
                   active === tab
                     ? "bg-primary text-primary-foreground shadow-sm"

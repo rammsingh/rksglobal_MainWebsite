@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { ADDITIONAL_PRODUCTS } from "@/lib/additional-products";
 
 const CASE_STUDIES = [
   {
@@ -165,20 +166,20 @@ export default function CaseStudiesPage() {
                 data-testid={`case-study-${i}`}
               >
                 <div className={`h-1 w-full bg-gradient-to-r ${cs.gradient} to-transparent`} />
-                <div className="p-8 md:p-10">
+                <div className="p-5 sm:p-8 md:p-10">
                   {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-                    <div className="flex items-start gap-4">
+                    <div className="flex min-w-0 items-start gap-3 sm:gap-4">
                       <div className={`w-12 h-12 rounded-xl bg-${cs.accent}/10 border border-${cs.accent}/25 flex items-center justify-center shrink-0`}>
                         <cs.icon className={`w-6 h-6 text-${cs.accent}`} />
                       </div>
-                      <div>
+                      <div className="min-w-0 break-words">
                         <div className={`mono-label text-[10px] text-${cs.accent}/60 uppercase tracking-widest mb-1`}>{cs.id} · {cs.category}</div>
                         <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">{cs.title}</h3>
                         <div className="text-foreground/45 text-sm mt-1">{cs.client}</div>
                       </div>
                     </div>
-                    <div className={`mono-label text-xs text-${cs.accent} bg-${cs.accent}/10 border border-${cs.accent}/25 px-4 py-2 rounded-xl shrink-0`}>
+                    <div className={`max-w-full break-words mono-label text-xs text-${cs.accent} bg-${cs.accent}/10 border border-${cs.accent}/25 px-4 py-2 rounded-xl`}>
                       {cs.result}
                     </div>
                   </div>
@@ -244,7 +245,7 @@ export default function CaseStudiesPage() {
              className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300"
           >
             <div className="h-1 w-full bg-gradient-to-r from-accent/30 to-primary/20" />
-            <div className="p-8 md:p-10">
+            <div className="p-5 sm:p-8 md:p-10">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center shrink-0">
@@ -258,7 +259,7 @@ export default function CaseStudiesPage() {
                 </div>
                 <span className="mono-label text-xs text-accent bg-accent/10 border border-accent/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent agent-active" />
-                  Live
+                    Live
                 </span>
               </div>
 
@@ -316,7 +317,7 @@ export default function CaseStudiesPage() {
              className="bg-card border border-border hover:border-primary/35 rounded-2xl overflow-hidden transition-all duration-300"
            >
              <div className="h-1 w-full bg-gradient-to-r from-primary/30 to-accent/20" />
-             <div className="p-8 md:p-10">
+             <div className="p-5 sm:p-8 md:p-10">
                <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
                  <div className="flex items-start gap-4">
                    <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
@@ -330,7 +331,7 @@ export default function CaseStudiesPage() {
                  </div>
                  <span className="mono-label text-xs text-primary bg-primary/10 border border-primary/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
                    <span className="w-1.5 h-1.5 rounded-full bg-primary agent-active" />
-                   Live
+                   Project
                  </span>
                </div>
 
@@ -359,8 +360,47 @@ export default function CaseStudiesPage() {
                </div>
              </div>
            </motion.div>
-        </div>
-      </section>
+          {ADDITIONAL_PRODUCTS.map((product) => (
+            <motion.article
+              key={product.code}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="min-w-0 bg-card border border-border rounded-2xl overflow-hidden"
+            >
+              <div className="h-1 bg-gradient-to-r from-primary/30 to-accent/20" />
+              <div className="p-5 sm:p-8 md:p-10">
+                <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <product.icon className="w-6 h-6 text-primary" />
+                    </div>
+                    <div className="min-w-0 break-words">
+                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">
+                        {product.code} · {product.category}
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold">{product.name}</h3>
+                    </div>
+                  </div>
+                  <span className="mono-label text-xs text-primary bg-primary/10 border border-primary/25 px-3 py-2 rounded-xl">
+                    {product.status}
+                  </span>
+                </div>
+                <p className="text-sm font-medium text-primary/80 mb-3">{product.tagline}</p>
+                <p className="text-sm text-foreground/60 leading-relaxed mb-5">{product.description}</p>
+                <a
+                  href={product.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
+                >
+                  {product.linkLabel} <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+              </div>
+            </motion.article>
+          ))}
+         </div>
+       </section>
 
       {/* CTA */}
       <section className="py-24 bg-secondary relative overflow-hidden border-t border-border">

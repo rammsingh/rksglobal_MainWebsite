@@ -145,9 +145,9 @@ export default function AboutPage() {
                   { v: "4", l: "Global Markets" },
                   { v: "2025", l: "Incorporated" },
                 ].map(({ v, l }) => (
-                  <div key={l} className="bg-card border border-border rounded-xl p-4 text-center">
+                  <div key={l} className="min-w-0 bg-card border border-border rounded-xl p-2 sm:p-4 text-center">
                     <div className="text-2xl font-extrabold text-foreground cyan-glow-text mb-1">{v}</div>
-                    <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest">{l}</div>
+                    <div className="mono-label break-words text-[10px] text-foreground/40 uppercase tracking-wide sm:tracking-widest">{l}</div>
                   </div>
                 ))}
               </div>

@@ -198,8 +198,8 @@ export function Team() {
           <div className="absolute inset-0 grid-bg opacity-10 pointer-events-none" />
           <div className="h-1 w-full bg-gradient-to-r from-accent via-primary to-transparent" />
 
-          <div className="flex flex-col sm:flex-row sm:items-start">
-            <div className="w-full sm:w-80 shrink-0">
+          <div className="flex flex-col lg:flex-row lg:items-start">
+            <div className="w-full lg:w-80 shrink-0">
               <div className="aspect-[3/2] relative overflow-hidden bg-white">
                 <img
                   src={rksGlobalAiVision}
@@ -214,7 +214,7 @@ export function Team() {
               </div>
             </div>
 
-            <div className="p-7 relative z-10">
+            <div className="min-w-0 p-5 sm:p-7 relative z-10">
               <div className="mono-label text-xs text-accent/70 uppercase tracking-widest mb-1.5">Director</div>
               <h4 className="text-2xl font-extrabold text-foreground mb-3">Kanchan Kumari</h4>
               <p className="text-foreground/55 text-sm leading-relaxed mb-4">

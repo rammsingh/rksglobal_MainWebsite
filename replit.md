@@ -27,7 +27,7 @@ Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an I
 
 ## Pages (multi-page app via wouter)
 
-1. `/` — Home: Hero, Stats, Services overview, Industries teaser, Case Studies teaser, CTA
+1. `/` — Redirects to `/about`, the default landing page. The original homepage is available at `/home`; Products links to `/home#products`.
 2. `/about` — About: Company story, office image, differentiators, team photos, Vision/Mission, Values, Team bios
 3. `/services` — Services: 9-domain service grid with full detail
 4. `/industries` — Industries: 6 verticals (BFSI, Healthcare, Retail, Manufacturing, Education, Government)
@@ -36,7 +36,7 @@ Professional company website for **RKS Global AI Consulting Pvt. Ltd.** — an I
 
 ## Navbar order
 
-About → Services → Industries → Work → Contact
+Home → About → Services → Industries → Work → Products → Contact
 
 ## Theme — Medium-Dark Professional Navy
 
@@ -71,7 +71,7 @@ About → Services → Industries → Work → Contact
 - `RKSBrandLogo` defined and exported from `Navbar.tsx`, imported in `Footer.tsx`
 - Real team photos served from `@assets/` alias pointing to `attached_assets/`
 - Office building image is pre-cropped (`office_building_cropped.png`) to remove browser chrome and listing text
-- No API server required — the api-server artifact can remain stopped
+- Informational pages are static. Inquiry storage requires the API server and a verified MySQL connection; on failure the UI offers WhatsApp recovery.
 
 ## User preferences
 
@@ -83,7 +83,7 @@ About → Services → Industries → Work → Contact
 
 ## Gotchas
 
-- The `api-server` workflow failing (EADDRINUSE) is expected and does not affect the website
+- The API health endpoint confirms process health only, not successful MySQL storage. Never report an inquiry as saved without a successful insert.
 - `border-border` is the correct Tailwind token for the theme border color
 - Footer needs explicit dark background style (not `bg-background` which is now white)
 - `RKSBrandLogo` needs `inverted` prop in Footer context for visibility on dark background
