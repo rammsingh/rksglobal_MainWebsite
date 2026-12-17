@@ -8,7 +8,51 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { ADDITIONAL_PRODUCTS } from "@/lib/additional-products";
 
-const CASE_STUDIES = [
+type CaseStudyAccent = "primary" | "accent";
+
+const CS_ACCENT_STYLES: Record<
+  CaseStudyAccent,
+  {
+    iconBox: string;
+    icon: string;
+    tag: string;
+    resultBadge: string;
+    bulletRing: string;
+    bulletDot: string;
+  }
+> = {
+  primary: {
+    iconBox: "bg-primary/10 border-primary/25",
+    icon: "text-primary",
+    tag: "text-primary/70",
+    resultBadge: "text-primary bg-primary/10 border-primary/25",
+    bulletRing: "bg-primary/15 border-primary/30",
+    bulletDot: "bg-primary",
+  },
+  accent: {
+    iconBox: "bg-accent/10 border-accent/25",
+    icon: "text-accent",
+    tag: "text-accent/70",
+    resultBadge: "text-accent bg-accent/10 border-accent/25",
+    bulletRing: "bg-accent/15 border-accent/30",
+    bulletDot: "bg-accent",
+  },
+};
+
+const CASE_STUDIES: Array<{
+  id: string;
+  category: string;
+  icon: typeof Bot;
+  title: string;
+  client: string;
+  result: string;
+  challenge: string;
+  solution: string;
+  outcomes: string[];
+  tags: string[];
+  accent: CaseStudyAccent;
+  gradient: string;
+}> = [
   {
     id: "CS_001",
     category: "Agentic AI",
@@ -131,17 +175,17 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Filter Tags */}
-      <section className="py-8 bg-secondary border-y border-border sticky top-[68px] z-30">
+      <section className="py-3 sm:py-5 bg-secondary border-y border-border sticky top-[52px] sm:top-[56px] z-30">
         <div className="container mx-auto px-4 md:px-8">
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap sm:flex-wrap gap-2 overflow-x-auto sm:overflow-visible pb-1 sm:pb-0">
             {ALL_TAGS.map((tag) => (
               <button
                 key={tag}
                 onClick={() => setActiveTag(tag)}
-                className={`mono-label text-xs px-4 py-2 rounded-lg border transition-all duration-200 ${
+                className={`mono-label text-xs px-4 py-2 min-h-10 shrink-0 rounded-lg border transition-all duration-200 ${
                   activeTag === tag
                     ? "bg-primary text-primary-foreground border-primary"
-                    : "border-border text-foreground/50 hover:border-primary/50 hover:text-primary bg-card"
+                    : "border-border text-foreground/60 hover:border-primary/50 hover:text-primary bg-card"
                 }`}
               >
                 {tag}
@@ -156,7 +200,9 @@ export default function CaseStudiesPage() {
         <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="space-y-8">
-            {filtered.map((cs, i) => (
+            {filtered.map((cs, i) => {
+              const styles = CS_ACCENT_STYLES[cs.accent];
+              return (
               <motion.div
                 key={cs.id}
                 initial={{ opacity: 0, y: 20 }}
@@ -169,35 +215,35 @@ export default function CaseStudiesPage() {
                 <div className="p-5 sm:p-8 md:p-10">
                   {/* Header */}
                   <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-                    <div className="flex min-w-0 items-start gap-3 sm:gap-4">
-                      <div className={`w-12 h-12 rounded-xl bg-${cs.accent}/10 border border-${cs.accent}/25 flex items-center justify-center shrink-0`}>
-                        <cs.icon className={`w-6 h-6 text-${cs.accent}`} />
+                    <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
+                      <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${styles.iconBox}`}>
+                        <cs.icon className={`w-6 h-6 ${styles.icon}`} />
                       </div>
                       <div className="min-w-0 break-words">
-                        <div className={`mono-label text-[10px] text-${cs.accent}/60 uppercase tracking-widest mb-1`}>{cs.id} · {cs.category}</div>
+                        <div className={`mono-label text-[10px] ${styles.tag} uppercase tracking-widest mb-1`}>{cs.id} · {cs.category}</div>
                         <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">{cs.title}</h3>
-                        <div className="text-foreground/45 text-sm mt-1">{cs.client}</div>
+                        <div className="text-foreground/50 text-sm mt-1">{cs.client}</div>
                       </div>
                     </div>
-                    <div className={`max-w-full break-words mono-label text-xs text-${cs.accent} bg-${cs.accent}/10 border border-${cs.accent}/25 px-4 py-2 rounded-xl`}>
+                    <div className={`max-w-full break-words mono-label text-xs border px-4 py-2 rounded-xl ${styles.resultBadge}`}>
                       {cs.result}
                     </div>
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">The Challenge</div>
+                      <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mb-2">The Challenge</div>
                       <p className="text-foreground/60 text-sm leading-relaxed mb-6">{cs.challenge}</p>
-                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Our Solution</div>
+                      <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mb-2">Our Solution</div>
                       <p className="text-foreground/60 text-sm leading-relaxed">{cs.solution}</p>
                     </div>
                     <div>
-                      <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Outcomes Delivered</div>
+                      <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mb-3">Outcomes Delivered</div>
                       <ul className="space-y-2.5 mb-6">
                         {cs.outcomes.map((o) => (
-                          <li key={o} className={`flex items-start gap-2.5 text-sm text-foreground/65`}>
-                            <div className={`w-4 h-4 rounded-full bg-${cs.accent}/15 border border-${cs.accent}/30 flex items-center justify-center shrink-0 mt-0.5`}>
-                              <div className={`w-1.5 h-1.5 rounded-full bg-${cs.accent}`} />
+                          <li key={o} className="flex items-start gap-2.5 text-sm text-foreground/65">
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 mt-0.5 ${styles.bulletRing}`}>
+                              <div className={`w-1.5 h-1.5 rounded-full ${styles.bulletDot}`} />
                             </div>
                             {o}
                           </li>
@@ -205,7 +251,7 @@ export default function CaseStudiesPage() {
                       </ul>
                       <div className="flex flex-wrap gap-2">
                         {cs.tags.map((t) => (
-                          <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
+                          <span key={t} className="mono-label text-[10px] text-foreground/60 bg-secondary border border-border px-2.5 py-1 rounded-lg">
                             {t}
                           </span>
                         ))}
@@ -214,7 +260,8 @@ export default function CaseStudiesPage() {
                   </div>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -237,6 +284,7 @@ export default function CaseStudiesPage() {
             </p>
           </motion.div>
 
+          <div className="space-y-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -247,11 +295,11 @@ export default function CaseStudiesPage() {
             <div className="h-1 w-full bg-gradient-to-r from-accent/30 to-primary/20" />
             <div className="p-5 sm:p-8 md:p-10">
               <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-                <div className="flex items-start gap-4">
+                <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
                   <div className="w-12 h-12 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center shrink-0">
                     <Dumbbell className="w-6 h-6 text-accent" />
                   </div>
-                  <div>
+                  <div className="min-w-0 break-words">
                      <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness Platform</div>
                      <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Fitnex</h3>
                      <div className="text-foreground/45 text-sm mt-1">One Pass. Every Fitness Experience in your city.</div>
@@ -299,7 +347,7 @@ export default function CaseStudiesPage() {
                   </ul>
                   <div className="flex flex-wrap gap-2">
                      {["Health Tech", "Fitness", "Multi-Sport", "India"].map((t) => (
-                      <span key={t} className="mono-label text-[10px] text-foreground/35 bg-white/5 border border-border px-2.5 py-1 rounded-lg">
+                      <span key={t} className="mono-label text-[10px] text-foreground/60 bg-secondary border border-border px-2.5 py-1 rounded-lg">
                         {t}
                       </span>
                     ))}
@@ -319,11 +367,11 @@ export default function CaseStudiesPage() {
              <div className="h-1 w-full bg-gradient-to-r from-primary/30 to-accent/20" />
              <div className="p-5 sm:p-8 md:p-10">
                <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
-                 <div className="flex items-start gap-4">
+                 <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
                    <div className="w-12 h-12 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
                      <BrainCircuit className="w-6 h-6 text-primary" />
                    </div>
-                   <div>
+                   <div className="min-w-0 break-words">
                      <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-1">PROD_002 · Company Website</div>
                      <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">RKS Global AI Backbone</h3>
                      <div className="text-foreground/45 text-sm mt-1">RKS Global AI Consulting Pvt. Ltd.</div>
@@ -399,6 +447,7 @@ export default function CaseStudiesPage() {
               </div>
             </motion.article>
           ))}
+          </div>
          </div>
        </section>
 

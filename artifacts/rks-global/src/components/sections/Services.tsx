@@ -195,7 +195,7 @@ export function Services() {
                 </div>
               </div>
 
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-white/5 border border-border group-hover:border-primary/25 transition-colors relative z-10`}>
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 bg-secondary border border-border group-hover:border-primary/30 transition-colors relative z-10`}>
                 <service.icon className={`w-6 h-6 ${service.accent}`} />
               </div>
 

@@ -1,7 +1,6 @@
 import React from "react";
 import { useLocation } from "wouter";
-import { Navbar } from "@/components/sections/Navbar";
-import { Footer } from "@/components/sections/Footer";
+import { Layout } from "@/components/layout/Layout";
 
 const PRIVACY_SECTIONS = [
   {
@@ -170,29 +169,27 @@ export default function LegalPage() {
       : "Please read these Terms and Conditions carefully before using the RKS Global AI Consulting website. By accessing this site, you agree to be bound by the terms set out below.";
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <Navbar />
-
-      <main className="flex-1 pt-32 pb-24">
+    <Layout>
+      <div className="pt-28 sm:pt-32 pb-24">
         <div className="container mx-auto px-4 md:px-8 max-w-4xl">
 
           {/* Header */}
           <div className="mb-8">
             <span className="mono-label text-xs text-primary uppercase tracking-widest">Legal</span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-2">Legal Documents</h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mt-3 mb-2">Legal Documents</h1>
             <p className="text-muted-foreground text-sm">
               Effective Date: <span className="mono-label">01 January 2025</span>
             </p>
           </div>
 
           {/* Tab switcher */}
-          <div className="flex gap-1 p-1 rounded-lg bg-card border border-border w-fit mb-10">
+          <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-card border border-border w-full sm:w-fit mb-10">
             {(["privacy", "terms"] as Tab[]).map((tab) => (
               <button
                 key={tab}
                 onClick={() => navigate(tab === "terms" ? "/terms" : "/privacy-policy")}
                 aria-pressed={active === tab}
-                className={`px-5 py-2 rounded-md text-sm font-medium transition-all ${
+                className={`flex-1 sm:flex-initial px-4 sm:px-5 py-2.5 min-h-10 rounded-md text-sm font-medium transition-all ${
                   active === tab
                     ? "bg-primary text-primary-foreground shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -227,9 +224,7 @@ export default function LegalPage() {
             ))}
           </div>
         </div>
-      </main>
-
-      <Footer />
-    </div>
+      </div>
+    </Layout>
   );
 }

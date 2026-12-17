@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Send, MessageCircle, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
@@ -61,15 +61,17 @@ export default function ContactPage() {
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [submitError, setSubmitError] = useState("");
+  const [savedInquiryId, setSavedInquiryId] = useState<number | null>(null);
   const [recoveryUrl, setRecoveryUrl] = useState(WHATSAPP_LINK);
 
   const handleInquirySubmit = async (
     event: React.FormEvent<HTMLFormElement>,
   ) => {
     event.preventDefault();
-    if (!event.currentTarget.reportValidity()) return;
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
 
-    const formData = new FormData(event.currentTarget);
+    const formData = new FormData(form);
     const payload = {
       name: String(formData.get("name") ?? "").trim(),
       company: String(formData.get("company") ?? "").trim() || undefined,
@@ -96,13 +98,13 @@ export default function ContactPage() {
     setRecoveryUrl(whatsappUrl);
     setSubmitState("submitting");
     setSubmitError("");
+    setSavedInquiryId(null);
 
     try {
-      await saveInquiry(payload);
+      const created = await saveInquiry(payload);
+      setSavedInquiryId(created.inquiryId);
       setSubmitState("success");
-      window.setTimeout(() => {
-        window.location.href = whatsappUrl;
-      }, 350);
+      form.reset();
     } catch (error) {
       setSubmitState("error");
       setSubmitError(
@@ -152,7 +154,7 @@ export default function ContactPage() {
               className="lg:col-span-2 space-y-5"
             >
               {/* Contact details */}
-              <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
+              <div className="bg-card border border-border rounded-2xl p-5 sm:p-7 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
                 <h3 className="text-lg font-bold text-foreground mb-6 relative z-10">Direct Contact</h3>
                 <div className="space-y-5 relative z-10">
@@ -160,7 +162,7 @@ export default function ContactPage() {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                       <Phone className="w-4 h-4 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Phone</div>
                       <div className="text-foreground font-semibold">+91 9990868394</div>
                     </div>
@@ -176,7 +178,7 @@ export default function ContactPage() {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                       <MessageCircle className="w-4 h-4 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">WhatsApp Chat</div>
                       <div className="text-foreground font-semibold">Chat with us instantly</div>
                     </div>
@@ -186,9 +188,9 @@ export default function ContactPage() {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
                       <Mail className="w-4 h-4 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Email</div>
-                      <div className="text-foreground font-semibold">contact@rksglobal.co.in</div>
+                      <div className="text-foreground font-semibold break-all sm:break-normal">contact@rksglobal.co.in</div>
                     </div>
                   </a>
 
@@ -196,7 +198,7 @@ export default function ContactPage() {
                     <div className="w-10 h-10 rounded-xl bg-primary/10 border border-primary/25 flex items-center justify-center shrink-0">
                       <MapPin className="w-4 h-4 text-primary" />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">Registered Office</div>
                       <div className="text-foreground/65 text-sm leading-relaxed">
                         Office No. 124, 5th Floor,<br />
@@ -210,25 +212,25 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-6 pt-5 border-t border-border relative z-10">
-                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-1">CIN</div>
-                  <div className="mono-label text-xs text-foreground/40">U62013UP2025PTC233974</div>
+                  <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mb-1">CIN</div>
+                  <div className="mono-label text-xs text-foreground/60 break-all">U62013UP2025PTC233974</div>
                 </div>
               </div>
 
               {/* Global offices */}
-              <div className="bg-card border border-border rounded-2xl p-7 relative overflow-hidden">
+              <div className="bg-card border border-border rounded-2xl p-5 sm:p-7 relative overflow-hidden">
                 <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
                 <h3 className="text-lg font-bold text-foreground mb-5 relative z-10">Global Presence</h3>
                 <div className="space-y-4 relative z-10">
                   {GLOBAL_OFFICES.map(({ flag, country, tz, hours, primary }) => (
-                    <div key={country} className={`flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0 ${primary ? "opacity-100" : "opacity-70"}`}>
-                      <div className={`w-9 h-9 rounded-lg ${primary ? "bg-primary/15 border-primary/30" : "bg-white/5 border-border"} border flex items-center justify-center shrink-0 mono-label text-sm`}>
+                    <div key={country} className={`flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0 ${primary ? "opacity-100" : "opacity-80"}`}>
+                      <div className={`w-9 h-9 rounded-lg ${primary ? "bg-primary/15 border-primary/30 text-primary" : "bg-secondary border-border text-foreground/70"} border flex items-center justify-center shrink-0 mono-label text-sm`}>
                         {flag}
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-foreground text-sm font-semibold">{country}</div>
-                        <div className="mono-label text-[10px] text-primary/60 mb-0.5">{tz}</div>
-                        <div className="text-foreground/40 text-xs">{hours}</div>
+                        <div className="mono-label text-[10px] text-primary/70 mb-0.5">{tz}</div>
+                        <div className="text-foreground/55 text-xs">{hours}</div>
                       </div>
                     </div>
                   ))}
@@ -263,7 +265,7 @@ export default function ContactPage() {
                           maxLength={120}
                           autoComplete="name"
                           required
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your name"
                           data-testid="input-name"
                         />
@@ -276,7 +278,7 @@ export default function ContactPage() {
                           id="inquiry-company"
                           maxLength={160}
                           autoComplete="organization"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="Your company"
                           data-testid="input-company"
                         />
@@ -293,20 +295,20 @@ export default function ContactPage() {
                           maxLength={254}
                           autoComplete="email"
                           required
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="you@company.com"
                           data-testid="input-email"
                         />
                       </div>
                       <div>
-                        <label htmlFor="inquiry-mobile" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/30 normal-case">(Optional)</span></label>
+                        <label htmlFor="inquiry-mobile" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Mobile Number <span className="text-foreground/40 normal-case">(Optional)</span></label>
                         <input
                           type="tel"
                           name="mobile"
                           id="inquiry-mobile"
                           maxLength={40}
                           autoComplete="tel"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors font-sans"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors font-sans"
                           placeholder="+91 98765 43210"
                           data-testid="input-mobile"
                         />
@@ -316,60 +318,69 @@ export default function ContactPage() {
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="inquiry-country" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Country</label>
-                        <select
-                           name="country"
-                           id="inquiry-country"
-                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
-                          data-testid="select-country"
-                        >
-                          <option value="" className="bg-background">Select country…</option>
-                          <option className="bg-background">India</option>
-                          <option className="bg-background">United States</option>
-                          <option className="bg-background">United Kingdom</option>
-                          <option className="bg-background">UAE</option>
-                          <option className="bg-background">Saudi Arabia</option>
-                          <option className="bg-background">Other</option>
-                        </select>
+                        <div className="relative">
+                          <select
+                            name="country"
+                            id="inquiry-country"
+                            className="w-full bg-secondary border border-border rounded-xl px-4 py-3 pr-10 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                            data-testid="select-country"
+                          >
+                            <option value="" className="bg-background">Select country…</option>
+                            <option className="bg-background">India</option>
+                            <option className="bg-background">United States</option>
+                            <option className="bg-background">United Kingdom</option>
+                            <option className="bg-background">UAE</option>
+                            <option className="bg-background">Saudi Arabia</option>
+                            <option className="bg-background">Other</option>
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-foreground/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                        </div>
+                      </div>
+
+                      <div>
+                        <label htmlFor="inquiry-service" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
+                        <div className="relative">
+                          <select
+                            name="service"
+                            id="inquiry-service"
+                            className="w-full bg-secondary border border-border rounded-xl px-4 py-3 pr-10 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                            data-testid="select-service"
+                          >
+                            <option value="" className="bg-background">Select a service…</option>
+                            <option className="bg-background">Artificial Intelligence</option>
+                            <option className="bg-background">Agentic AI</option>
+                            <option className="bg-background">Data Migration</option>
+                            <option className="bg-background">Data Engineering</option>
+                            <option className="bg-background">Data Analytics</option>
+                            <option className="bg-background">Reporting &amp; BI</option>
+                            <option className="bg-background">Software Services &amp; Products</option>
+                            <option className="bg-background">Training &amp; Development</option>
+                            <option className="bg-background">IT Consulting &amp; Advisory</option>
+                            <option className="bg-background">Not sure — need guidance</option>
+                          </select>
+                          <ChevronDown className="w-4 h-4 text-foreground/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                        </div>
                       </div>
                     </div>
 
                     <div>
-                      <label htmlFor="inquiry-service" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Service Interest</label>
-                      <select
-                        name="service"
-                        id="inquiry-service"
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
-                        data-testid="select-service"
-                      >
-                        <option value="" className="bg-background">Select a service…</option>
-                        <option className="bg-background">Artificial Intelligence</option>
-                        <option className="bg-background">Agentic AI</option>
-                        <option className="bg-background">Data Migration</option>
-                        <option className="bg-background">Data Engineering</option>
-                        <option className="bg-background">Data Analytics</option>
-                        <option className="bg-background">Reporting & BI</option>
-                        <option className="bg-background">Software Services & Products</option>
-                        <option className="bg-background">Training & Development</option>
-                        <option className="bg-background">IT Consulting & Advisory</option>
-                        <option className="bg-background">Not sure — need guidance</option>
-                      </select>
-                    </div>
-
-                    <div>
                       <label htmlFor="inquiry-budget" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Project Budget (Optional)</label>
-                      <select
-                        name="budget"
-                        id="inquiry-budget"
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
-                        data-testid="select-budget"
-                      >
-                        <option value="" className="bg-background">Select a range…</option>
-                        <option className="bg-background">Under $5,000 / ₹4L</option>
-                        <option className="bg-background">$5,000–$25,000 / ₹4L–₹20L</option>
-                        <option className="bg-background">$25,000–$100,000 / ₹20L–₹80L</option>
-                        <option className="bg-background">$100,000+ / ₹80L+</option>
-                        <option className="bg-background">Ongoing retainer</option>
-                      </select>
+                      <div className="relative">
+                        <select
+                          name="budget"
+                          id="inquiry-budget"
+                          className="w-full bg-secondary border border-border rounded-xl px-4 py-3 pr-10 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
+                          data-testid="select-budget"
+                        >
+                          <option value="" className="bg-background">Select a range…</option>
+                          <option className="bg-background">Under $5,000 / ₹4L</option>
+                          <option className="bg-background">$5,000–$25,000 / ₹4L–₹20L</option>
+                          <option className="bg-background">$25,000–$100,000 / ₹20L–₹80L</option>
+                          <option className="bg-background">$100,000+ / ₹80L+</option>
+                          <option className="bg-background">Ongoing retainer</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-foreground/50 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" />
+                      </div>
                     </div>
 
                     <div>
@@ -379,7 +390,7 @@ export default function ContactPage() {
                         id="inquiry-message"
                         maxLength={5000}
                         required
-                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder-white/25 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
+                        className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
                         placeholder="Tell us about your project, challenge, or requirement…"
                         data-testid="input-message"
                       />
@@ -388,32 +399,50 @@ export default function ContactPage() {
                     <Button
                       type="submit"
                       disabled={submitState === "submitting"}
-                      className="w-full py-6 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-base font-bold cyan-glow flex items-center justify-center gap-2"
+                      className="w-full h-auto min-h-14 py-4 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm sm:text-base font-bold cyan-glow flex items-center justify-center gap-2 text-center whitespace-normal"
                       data-testid="button-submit"
                     >
-                      <Send className="w-4 h-4" />
-                      {submitState === "submitting"
-                        ? "Saving your inquiry…"
-                        : "Send Message — We'll Respond in 24 Hours"}
+                      <Send className="w-4 h-4 shrink-0" />
+                      <span>
+                        {submitState === "submitting"
+                          ? "Saving your inquiry…"
+                          : "Send Message — We'll Respond in 24 Hours"}
+                      </span>
                     </Button>
                     {submitState === "success" && (
-                      <p
+                      <div
                         role="status"
-                        className="text-sm text-primary"
+                        className="rounded-xl border border-primary/30 bg-primary/10 p-4 text-sm text-foreground flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                         data-testid="inquiry-success"
                       >
-                        Inquiry saved. Opening WhatsApp…
-                      </p>
+                        <div className="flex items-start gap-2.5">
+                          <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                          <span>
+                            Thank you! Your inquiry{savedInquiryId ? ` (#${savedInquiryId})` : ""} has been saved. Our team will respond within 24 hours.
+                          </span>
+                        </div>
+                        <a
+                          href={recoveryUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-accent underline underline-offset-4 shrink-0"
+                        >
+                          Continue on WhatsApp
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      </div>
                     )}
                     {submitState === "error" && (
                       <p
                         role="alert"
-                        className="text-sm text-red-400"
+                        className="rounded-xl border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive"
                         data-testid="inquiry-error"
                       >
                         {submitError}{" "}
                         <a
                           href={recoveryUrl}
+                          target="_blank"
+                          rel="noreferrer"
                           className="font-semibold underline underline-offset-4"
                         >
                           Continue on WhatsApp

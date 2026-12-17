@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* Featured Services */}
-      <section className="py-32 bg-background relative overflow-hidden">
+      <section id="services" className="scroll-mt-20 py-24 md:py-32 bg-background relative overflow-hidden">
         <div className="absolute inset-0 grid-bg opacity-25 pointer-events-none" />
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[130px] pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10">
@@ -195,7 +195,7 @@ export default function Home() {
                   <span className="mono-label text-[11px] text-primary/50 uppercase tracking-widest">{svc.tag}</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-primary agent-active" />
                 </div>
-                <div className="w-11 h-11 rounded-xl bg-white/5 border border-border group-hover:border-primary/30 flex items-center justify-center mb-4 relative z-10 transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 group-hover:border-primary/40 flex items-center justify-center mb-4 relative z-10 transition-colors">
                   <svc.icon className="w-5 h-5 text-primary" />
                 </div>
                 <h4 className="font-bold text-foreground mb-2 relative z-10">{svc.title}</h4>

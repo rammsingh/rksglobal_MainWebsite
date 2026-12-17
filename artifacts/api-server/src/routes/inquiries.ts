@@ -30,15 +30,18 @@ router.post("/inquiries", async (req, res) => {
   try {
     const record = insertInquirySchema.parse(values);
     const database = getDb();
-    const result = await database.insert(inquiriesTable).values({
-      ...record,
-      source: "website",
-      status: "new",
-    });
+    const [inserted] = await database
+      .insert(inquiriesTable)
+      .values({
+        ...record,
+        source: "website",
+        status: "new",
+      })
+      .returning({ id: inquiriesTable.id });
 
     res.status(201).json({
       success: true,
-      inquiryId: result[0].insertId,
+      inquiryId: inserted.id,
     });
   } catch (error) {
     req.log.error(

@@ -8,7 +8,47 @@ import {
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 
-const INDUSTRIES = [
+type IndustryAccent = "primary" | "accent";
+
+const ACCENT_STYLES: Record<
+  IndustryAccent,
+  {
+    cardHover: string;
+    iconBox: string;
+    icon: string;
+    tag: string;
+    badge: string;
+    check: string;
+  }
+> = {
+  primary: {
+    cardHover: "hover:border-primary/40",
+    iconBox: "bg-primary/10 border-primary/25",
+    icon: "text-primary",
+    tag: "text-primary/70",
+    badge: "text-primary/80 bg-primary/10 border-primary/20",
+    check: "text-primary",
+  },
+  accent: {
+    cardHover: "hover:border-accent/40",
+    iconBox: "bg-accent/10 border-accent/25",
+    icon: "text-accent",
+    tag: "text-accent/70",
+    badge: "text-accent/80 bg-accent/10 border-accent/20",
+    check: "text-accent",
+  },
+};
+
+const INDUSTRIES: Array<{
+  icon: typeof Landmark;
+  tag: string;
+  name: string;
+  short: string;
+  desc: string;
+  useCases: string[];
+  markets: string[];
+  accent: IndustryAccent;
+}> = [
   {
     icon: Landmark,
     tag: "IND_01",
@@ -139,14 +179,16 @@ export default function IndustriesPage() {
         <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
         <div className="container mx-auto px-4 md:px-8 relative z-10">
           <div className="space-y-8">
-            {INDUSTRIES.map((ind, i) => (
+            {INDUSTRIES.map((ind, i) => {
+              const styles = ACCENT_STYLES[ind.accent];
+              return (
               <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5 }}
-                className={`bg-card border border-border hover:border-${ind.accent}/40 rounded-2xl p-8 md:p-10 group transition-all duration-300 relative overflow-hidden`}
+                className={`bg-card border border-border ${styles.cardHover} rounded-2xl p-5 sm:p-8 md:p-10 group transition-all duration-300 relative overflow-hidden`}
                 data-testid={`industry-card-${i}`}
               >
                 <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
@@ -154,31 +196,31 @@ export default function IndustriesPage() {
                 <div className="grid lg:grid-cols-2 gap-8 items-start relative z-10">
                   <div>
                     <div className="flex items-center gap-3 mb-6">
-                      <div className={`w-12 h-12 rounded-xl bg-${ind.accent}/10 border border-${ind.accent}/25 flex items-center justify-center`}>
-                        <ind.icon className={`w-6 h-6 text-${ind.accent}`} />
+                      <div className={`w-12 h-12 rounded-xl border flex items-center justify-center shrink-0 ${styles.iconBox}`}>
+                        <ind.icon className={`w-6 h-6 ${styles.icon}`} />
                       </div>
-                      <div>
-                        <div className={`mono-label text-[10px] text-${ind.accent}/60 uppercase tracking-widest mb-0.5`}>{ind.tag} · {ind.short}</div>
+                      <div className="min-w-0">
+                        <div className={`mono-label text-[10px] ${styles.tag} uppercase tracking-widest mb-0.5`}>{ind.tag} · {ind.short}</div>
                         <h3 className="text-xl font-bold text-foreground">{ind.name}</h3>
                       </div>
                     </div>
                     <p className="text-foreground/60 leading-relaxed">{ind.desc}</p>
 
                     {/* Markets */}
-                    <div className="flex items-center gap-2 mt-5">
-                      <span className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest">Markets:</span>
+                    <div className="flex flex-wrap items-center gap-2 mt-5">
+                      <span className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest">Markets:</span>
                       {ind.markets.map((m) => (
-                        <span key={m} className={`mono-label text-[10px] text-${ind.accent}/70 bg-${ind.accent}/8 border border-${ind.accent}/20 px-2 py-0.5 rounded`}>{m}</span>
+                        <span key={m} className={`mono-label text-[10px] border px-2 py-0.5 rounded ${styles.badge}`}>{m}</span>
                       ))}
                     </div>
                   </div>
 
                   <div>
-                    <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Use Cases</div>
+                    <div className="mono-label text-[10px] text-foreground/40 uppercase tracking-widest mb-3">Use Cases</div>
                     <ul className="space-y-2.5">
                       {ind.useCases.map((uc) => (
                         <li key={uc} className="flex items-start gap-2.5 text-sm text-foreground/60">
-                          <CheckCircle2 className={`w-4 h-4 text-${ind.accent} shrink-0 mt-0.5`} />
+                          <CheckCircle2 className={`w-4 h-4 ${styles.check} shrink-0 mt-0.5`} />
                           {uc}
                         </li>
                       ))}
@@ -186,7 +228,8 @@ export default function IndustriesPage() {
                   </div>
                 </div>
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>

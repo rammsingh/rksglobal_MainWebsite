@@ -50,8 +50,29 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    if (mobileMenuOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [mobileMenuOpen]);
+
+  const isActiveLink = (href: string) => {
+    if (href === "/home#products") {
+      return location === "/home" && typeof window !== "undefined" && window.location.hash === "#products";
+    }
+    if (href === "/home") {
+      return location === "/home" && (typeof window === "undefined" || window.location.hash !== "#products");
+    }
+    return location === href;
+  };
 
   return (
     <header
@@ -78,7 +99,7 @@ export function Navbar() {
               key={link.name}
               href={link.href}
               className={`text-sm font-medium transition-colors duration-200 ${
-                location === link.href
+                isActiveLink(link.href)
                   ? "text-primary"
                   : "text-foreground/60 hover:text-foreground"
               }`}
@@ -113,7 +134,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 h-[100dvh] bg-background/97 backdrop-blur-2xl z-40 flex flex-col items-center justify-start gap-4 overflow-y-auto pt-24 pb-8">
+        <div className="fixed inset-0 h-[100dvh] bg-background z-40 flex flex-col items-center justify-start gap-4 overflow-y-auto pt-24 pb-8">
           <div className="absolute inset-0 grid-bg opacity-30 pointer-events-none" />
           <div className="relative z-10 mb-2">
             <RKSBrandLogo />
@@ -123,8 +144,8 @@ export function Navbar() {
               key={link.name}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className={`text-2xl font-bold transition-colors relative z-10 ${
-                location === link.href ? "text-primary" : "text-foreground hover:text-primary"
+              className={`min-h-11 flex items-center text-2xl font-bold transition-colors relative z-10 ${
+                isActiveLink(link.href) ? "text-primary" : "text-foreground hover:text-primary"
               }`}
             >
               {link.name}

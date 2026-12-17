@@ -32,10 +32,10 @@ function ScrollToTop() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30">
+    <div className="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/30 overflow-x-clip">
       <ScrollToTop />
       <Navbar />
-      <main>{children}</main>
+      <main className="flex-1">{children}</main>
       <Footer />
     </div>
   );

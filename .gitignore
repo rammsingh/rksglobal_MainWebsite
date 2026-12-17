@@ -48,6 +48,11 @@ Thumbs.db
 .cache/
 .local/
 
+# Environment secrets
+.env
+.env.*
+!.env.example
+
 # Python document-generation tooling
 .pythonlibs/
 __pycache__/

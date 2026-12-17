@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Building2, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import heroBg from "@/assets/hero-bg.png";
 
@@ -41,16 +42,16 @@ export function Hero() {
       {/* Top scan line */}
       <div className="absolute top-20 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent z-10" />
 
-      <div className="container relative z-20 mx-auto px-4 md:px-8 text-center py-20">
+      <div className="container relative z-20 mx-auto px-4 md:px-8 text-center pt-24 pb-16 sm:py-20">
         {/* Status badge */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-primary/8 border border-primary/25 mb-10"
+          className="inline-flex max-w-full items-center gap-2.5 px-3.5 sm:px-4 py-2 rounded-lg bg-primary/8 border border-primary/25 mb-8 sm:mb-10"
         >
-          <span className="w-2 h-2 rounded-full bg-primary agent-active" />
-          <span className="mono-label text-xs text-primary tracking-widest uppercase">
+          <span className="w-2 h-2 rounded-full bg-primary agent-active shrink-0" />
+          <span className="mono-label text-[11px] sm:text-xs text-primary tracking-wider sm:tracking-widest uppercase">
             AI · Agentic AI · Data Engineering · Analytics · Software · Training · Consulting
           </span>
         </motion.div>
@@ -88,19 +89,20 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.38 }}
           className="flex flex-col sm:flex-row gap-4 justify-center mb-14"
         >
-          <Button
-            size="lg"
-            className="rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-9 text-base font-bold group cyan-glow"
-            onClick={() => { window.location.href = "/contact#inquiry"; }}
-            data-testid="button-hero-consultation"
-          >
-            Get Your Free AI Consultation
-            <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </Button>
+          <Link href="/contact#inquiry">
+            <Button
+              size="lg"
+              className="w-full sm:w-auto rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 h-14 px-6 sm:px-9 text-base font-bold group cyan-glow"
+              data-testid="button-hero-consultation"
+            >
+              Get Your Free AI Consultation
+              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Link>
           <Button
             variant="outline"
             size="lg"
-            className="rounded-lg border-border hover:border-primary/40 hover:bg-primary/5 text-foreground h-14 px-9 text-base font-semibold"
+            className="rounded-lg border-border hover:border-primary/40 hover:bg-primary/5 text-foreground h-14 px-6 sm:px-9 text-base font-semibold"
             onClick={() => document.querySelector("#services")?.scrollIntoView({ behavior: "smooth" })}
             data-testid="button-hero-services"
           >

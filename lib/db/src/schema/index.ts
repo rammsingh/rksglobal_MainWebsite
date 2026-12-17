@@ -1,20 +1,18 @@
 import { createInsertSchema } from "drizzle-zod";
 import {
-  bigint,
+  bigserial,
   index,
-  mysqlTable,
+  pgTable,
   text,
   timestamp,
   varchar,
-} from "drizzle-orm/mysql-core";
+} from "drizzle-orm/pg-core";
 import { z } from "zod/v4";
 
-export const inquiriesTable = mysqlTable(
+export const inquiriesTable = pgTable(
   "inquiries",
   {
-    id: bigint("id", { mode: "number", unsigned: true })
-      .autoincrement()
-      .primaryKey(),
+    id: bigserial("id", { mode: "number" }).primaryKey(),
     name: varchar("name", { length: 120 }).notNull(),
     company: varchar("company", { length: 160 }),
     email: varchar("email", { length: 254 }).notNull(),
@@ -25,8 +23,13 @@ export const inquiriesTable = mysqlTable(
     message: text("message").notNull(),
     source: varchar("source", { length: 32 }).notNull().default("website"),
     status: varchar("status", { length: 32 }).notNull().default("new"),
-    createdAt: timestamp("created_at").notNull().defaultNow(),
-    updatedAt: timestamp("updated_at").notNull().defaultNow().onUpdateNow(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true })
+      .notNull()
+      .defaultNow()
+      .$onUpdate(() => new Date()),
   },
   (table) => [
     index("inquiries_email_idx").on(table.email),

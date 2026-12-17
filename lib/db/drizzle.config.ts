@@ -1,33 +1,31 @@
 import { defineConfig } from "drizzle-kit";
-import path from "path";
 
-const host = process.env.MYSQL_HOST;
-const user = process.env.MYSQL_USER;
-const password = process.env.MYSQL_PASSWORD;
-const database = process.env.MYSQL_DATABASE;
-const url = process.env.MYSQL_URL;
+const url = process.env.DATABASE_URL ?? process.env.POSTGRES_URL;
+const host = process.env.PGHOST;
+const user = process.env.PGUSER;
+const password = process.env.PGPASSWORD;
+const database = process.env.PGDATABASE;
 
-const dbCredentials =
-  host && user && password && database
+const dbCredentials = url
+  ? { url }
+  : host && user && password !== undefined && database
     ? {
         host,
-        port: Number(process.env.MYSQL_PORT ?? "3306"),
+        port: Number(process.env.PGPORT ?? "5432"),
         user,
         password,
         database,
       }
-    : url
-      ? { url }
-      : undefined;
+    : undefined;
 
 if (!dbCredentials) {
   throw new Error(
-    "Set MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD, and MYSQL_DATABASE before applying the database schema",
+    "Set DATABASE_URL (or PGHOST, PGUSER, PGPASSWORD, and PGDATABASE) before applying the database schema",
   );
 }
 
 export default defineConfig({
-  schema: path.join(__dirname, "./src/schema/index.ts"),
-  dialect: "mysql",
+  schema: "./src/schema/index.ts",
+  dialect: "postgresql",
   dbCredentials,
 });

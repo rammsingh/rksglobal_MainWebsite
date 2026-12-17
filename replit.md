@@ -71,7 +71,7 @@ Home → About → Services → Industries → Work → Products → Contact
 - `RKSBrandLogo` defined and exported from `Navbar.tsx`, imported in `Footer.tsx`
 - Real team photos served from `@assets/` alias pointing to `attached_assets/`
 - Office building image is pre-cropped (`office_building_cropped.png`) to remove browser chrome and listing text
-- Informational pages are static. Inquiry storage requires the API server and a verified MySQL connection; on failure the UI offers WhatsApp recovery.
+- Informational pages are static. Inquiry storage requires the API server and a verified PostgreSQL connection; on failure the UI offers WhatsApp recovery.
 
 ## User preferences
 
@@ -83,7 +83,7 @@ Home → About → Services → Industries → Work → Products → Contact
 
 ## Gotchas
 
-- The API health endpoint confirms process health only, not successful MySQL storage. Never report an inquiry as saved without a successful insert.
+- `/api/healthz` confirms process health only; `/api/readyz` checks PostgreSQL connectivity (`SELECT 1`). Never report an inquiry as saved without a successful insert.
 - `border-border` is the correct Tailwind token for the theme border color
 - Footer needs explicit dark background style (not `bg-background` which is now white)
 - `RKSBrandLogo` needs `inverted` prop in Footer context for visibility on dark background

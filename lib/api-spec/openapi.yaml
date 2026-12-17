@@ -31,7 +31,7 @@ paths:
       operationId: createInquiry
       tags: [inquiries]
       summary: Store a website inquiry
-      description: Validates and stores a new contact inquiry in MySQL.
+      description: Validates and stores a new contact inquiry in PostgreSQL.
       requestBody:
         required: true
         content:
