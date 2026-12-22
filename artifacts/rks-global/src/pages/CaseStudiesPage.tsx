@@ -300,14 +300,14 @@ export default function CaseStudiesPage() {
                     <Dumbbell className="w-6 h-6 text-accent" />
                   </div>
                   <div className="min-w-0 break-words">
-                     <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · Health &amp; Fitness Platform</div>
-                     <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Fitnex</h3>
-                     <div className="text-foreground/45 text-sm mt-1">One Pass. Every Fitness Experience in your city.</div>
+                     <div className="mono-label text-[10px] text-accent/60 uppercase tracking-widest mb-1">PROD_001 · B2C &amp; B2B Fitness Aggregator Platform</div>
+                     <h3 className="text-xl md:text-2xl font-bold text-foreground leading-snug">Fitnex (RKS GYM)</h3>
+                     <div className="text-foreground/45 text-sm mt-1">One Credit Pass. 20,000+ Gyms, Yoga Studios &amp; Clubs Across India.</div>
                   </div>
                 </div>
                 <span className="mono-label text-xs text-accent bg-accent/10 border border-accent/25 px-4 py-2 rounded-xl shrink-0 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent agent-active" />
-                    Live
+                    V4 Platform
                 </span>
               </div>
 
@@ -315,29 +315,29 @@ export default function CaseStudiesPage() {
                 <div>
                   <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">About the Product</div>
                   <p className="text-foreground/60 text-sm leading-relaxed mb-6">
-                     Fitnex is a fitness discovery, booking, and venue-access platform that brings gyms, yoga studios, football and cricket grounds, boxing, swimming, badminton, and CrossFit together in one pass. Members can reserve a session, secure their spot, and show a QR code at the venue when they arrive. Bookings can be cancelled up to two hours before the session for a full refund.
+                     Fitnex is a full-stack B2C &amp; B2B credit-based fitness aggregator built by RKS Global AI Consulting Pvt. Ltd. Members purchase Bharat Credits (₹10 = 1 Credit) to discover nearby gyms, yoga studios, and clubs, book slots atomically, and check in with a 30-second rotating TOTP QR pass — backed by a Partner Hub, Admin Control Tower, GST settlement engine, and AI Growth Command Centre.
                   </p>
-                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Built By</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-2">Repository</div>
                   <p className="text-foreground/60 text-sm leading-relaxed">
                      <a
-                       href="https://gym-tracker-ramakant1352.replit.app/"
+                       href="https://github.com/rammsingh/fitnex"
                        target="_blank"
                        rel="noreferrer"
                        className="inline-flex items-center gap-1.5 text-primary hover:text-accent transition-colors"
                      >
-                       Visit Fitnex <ExternalLink className="w-3.5 h-3.5" />
+                       View on GitHub <ExternalLink className="w-3.5 h-3.5" />
                      </a>
                   </p>
                 </div>
                 <div>
-                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Supported Activities</div>
+                  <div className="mono-label text-[10px] text-foreground/30 uppercase tracking-widest mb-3">Core B2C &amp; B2B Modules</div>
                   <ul className="space-y-2.5 mb-6">
                     {[
-                      "Gym & strength training",
-                      "Yoga & wellness studios",
-                      "Football & cricket grounds",
-                      "Boxing & CrossFit centres",
-                      "Swimming pools & badminton courts",
+                      "Interactive Leaflet discovery map across 20,000+ facilities",
+                      "Bharat Credit wallet & atomic slot booking/refunds",
+                      "30s rotating TOTP QR check-in & single-active-device security",
+                      "B2B Partner Hub, live QR terminal & GST settlement engine",
+                      "Admin Control Tower & AI Growth Command Centre",
                     ].map((f) => (
                       <li key={f} className="flex items-start gap-2.5 text-sm text-foreground/65">
                         <CheckCircle2 className="w-4 h-4 text-accent/70 shrink-0 mt-0.5" />
@@ -346,7 +346,7 @@ export default function CaseStudiesPage() {
                     ))}
                   </ul>
                   <div className="flex flex-wrap gap-2">
-                     {["Health Tech", "Fitness", "Multi-Sport", "India"].map((t) => (
+                     {["Fitness Tech", "B2C & B2B", "PostgreSQL", "India"].map((t) => (
                       <span key={t} className="mono-label text-[10px] text-foreground/60 bg-secondary border border-border px-2.5 py-1 rounded-lg">
                         {t}
                       </span>

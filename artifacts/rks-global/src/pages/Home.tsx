@@ -85,12 +85,12 @@ const PRODUCTS = [
     code: "PRODUCT_01",
     icon: Dumbbell,
     name: "Fitnex",
-    category: "Health & Fitness Platform",
-    tagline: "One Pass. Every Fitness Experience in your city.",
+    category: "B2C & B2B Fitness Aggregator Platform",
+    tagline: "One Credit Pass. 20,000+ Gyms, Yoga Studios & Clubs Across India.",
     description:
-      "Fitnex is a fitness discovery, booking, and venue-access platform that brings gyms, yoga studios, football and cricket grounds, boxing, swimming, badminton, and CrossFit together in one pass. Members can reserve a session, secure their spot, and show a QR code at the venue when they arrive. Bookings can be cancelled up to two hours before the session for a full refund.",
-    url: "https://gym-tracker-ramakant1352.replit.app/",
-    linkLabel: "Visit Fitnex",
+      "Fitnex is a full-stack credit-based fitness aggregator built by RKS Global AI Consulting Pvt. Ltd. Members use Bharat Credits (₹10 = 1 Credit) on an interactive Leaflet discovery map, book slots atomically, and check in with a 30-second rotating TOTP QR pass — backed by a B2B Partner Hub, Admin Control Tower, GST settlement engine, and AI Growth Command Centre.",
+    url: "https://github.com/rammsingh/fitnex",
+    linkLabel: "View on GitHub",
   },
   {
     code: "PRODUCT_02",

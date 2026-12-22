@@ -1,18 +1,18 @@
-import { Bot, BrainCircuit, ShieldCheck } from "lucide-react";
+import { Bot, BrainCircuit, Film, ShieldCheck } from "lucide-react";
 
 // Keep these entries consistent between the homepage and Work page.
 export const ADDITIONAL_PRODUCTS = [
   {
     code: "PRODUCT_03",
     icon: Bot,
-    name: "RKS Global AI OS",
-    category: "AI Project",
-    tagline: "Explore the RKS Global AI OS project.",
+    name: "RKS AI Automation OS (v1.0)",
+    category: "Autonomous Company OS",
+    tagline: "One Company. One Platform. One AI Workforce.",
     description:
-      "RKS Global AI OS is part of the RKS Global project portfolio. Explore the project on Replit using the link below; access may require an invitation from the project owner.",
-    url: "https://replit.com/@ramakant1352/RKS-Global-AI-OS",
-    linkLabel: "View Project",
-    status: "Project",
+      "Production-grade Autonomous Company Operating System powered by 100 specialized AI agents across 10 business departments, 10 human supervisory seats (H01–H10), and a LangGraph AI CEO (MGT-001) — built with FastAPI, Next.js 16 Command Center, PostgreSQL + pgvector, Redis, n8n workflows, and Human-in-the-Loop budget governance.",
+    url: "https://github.com/rammsingh/RKS_GLOBAL_AI_AUTONOMOUS_COMPANY",
+    linkLabel: "View on GitHub",
+    status: "v1.0",
   },
   {
     code: "PRODUCT_04",
@@ -37,5 +37,17 @@ export const ADDITIONAL_PRODUCTS = [
     url: "/digital-vault",
     linkLabel: "Explore RKS Digital Vault",
     status: "v0.3.0",
+  },
+  {
+    code: "PRODUCT_06",
+    icon: Film,
+    name: "RKS AI Media Studio 2.0",
+    category: "Local-First AI Storytelling & Reels Studio",
+    tagline: "Long-Form AI Stories, Trend-Driven Vertical Reels & Video Business Management.",
+    description:
+      "Local-first Windows studio built with FastAPI, React + TypeScript, FFmpeg, and SQLite (WAL mode). Combines a Long Story Studio (30–60 min Hindi-first stories & 16:9 documentaries with optional English dubs), a Trend-Based 9:16 Reels Studio with 5-candidate ranked shortlists and SHA-256 verification, and unified cost-ledger & publishing workflows.",
+    url: "https://github.com/rammsingh/RKS_AI_Media_Studio-",
+    linkLabel: "View on GitHub",
+    status: "v2.0",
   },
 ];

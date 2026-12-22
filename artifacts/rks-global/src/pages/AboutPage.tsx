@@ -39,7 +39,7 @@ const STORY_MILESTONES = [
   { year: "Oct 2025", event: "First client engagements in AI & Data Engineering, serving Indian startups and enterprises." },
   { year: "Nov 2025", event: "Expanded capabilities to include Agentic AI, multi-agent workflow automation." },
   { year: "2026", event: "Extended global reach to USA, UK, and UAE markets." },
-  { year: "2026 · FITNEX", event: "Built Fitnex — a one-pass fitness discovery, booking, and venue-access platform connecting members with gyms, yoga studios, sports, and wellness experiences." },
+  { year: "2026 · FITNEX", event: "Built Fitnex (RKS GYM) — a full-stack B2C & B2B credit-based fitness aggregator connecting members with 20,000+ gyms, yoga studios, and sports clubs via Bharat Credits and 30s rotating TOTP QR passes." },
   { year: "2026 · AI BACKBONE", event: "Introduced RKS Global AI Backbone, bringing together AI, Agentic AI, data engineering, analytics, software, training, and consulting capabilities." },
 ];
 

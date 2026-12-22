@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-// @ts-ignore
-import logoIcon from "@assets/logo_transparent.png";
 
 const NAV_LINKS = [
   { name: "Home", href: "/home" },
@@ -16,18 +14,91 @@ const NAV_LINKS = [
 ];
 
 export function RKSBrandLogo({ collapsed = false, inverted = false }: { collapsed?: boolean; inverted?: boolean }) {
-  const size = collapsed ? 36 : 44;
+  const size = collapsed ? 36 : 42;
+  const frameColor = inverted ? "#FFFFFF" : "#0F2744";
+  const accentColor = inverted ? "#60A5FA" : "#0A66C2";
+
   return (
-    <div className="flex items-center gap-2.5">
-      <img
-        src={logoIcon}
-        alt="RKS Global AI Consulting icon"
-        className="object-contain"
-        style={{ height: size, width: size, filter: inverted ? "brightness(0) invert(1)" : undefined }}
-      />
+    <div className="flex items-center gap-2.5 select-none">
+      <svg
+        width={size}
+        height={size}
+        viewBox="0 0 48 48"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-label="RKS Global AI Consulting icon"
+        className="shrink-0 transition-all duration-300"
+      >
+        {/* Left Hemisphere: AI Circuit Brain */}
+        <path
+          d="M22.5 7.5C18.8 7.5 16.2 9.4 15.2 11.4C12.3 11.8 10 14.3 10 17.3C8 18.7 7 21.1 7 23.8C7 26.7 8.4 29.2 10.6 30.6C10.5 33.8 12.8 36.7 16 37.3C17.2 39.2 19.6 40.5 22.5 40.5V7.5Z"
+          stroke={frameColor}
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {/* Neural Circuit Traces */}
+        <path
+          d="M22.5 15.5H17.5L15.2 13.8"
+          stroke={accentColor}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M22.5 24H13.5"
+          stroke={accentColor}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M22.5 32.5H17.5L15.2 34.2"
+          stroke={accentColor}
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="14.2" cy="13.2" r="1.8" fill={accentColor} />
+        <circle cx="12.2" cy="24" r="1.8" fill={accentColor} />
+        <circle cx="14.2" cy="34.8" r="1.8" fill={accentColor} />
+
+        {/* Right Hemisphere: Meridian Globe */}
+        <path
+          d="M25.5 7.5C34.6 7.5 41 14.9 41 24C41 33.1 34.6 40.5 25.5 40.5V7.5Z"
+          stroke={frameColor}
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M25.5 7.5C31.2 11.4 33.5 17.3 33.5 24C33.5 30.7 31.2 36.6 25.5 40.5"
+          stroke={accentColor}
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M25.5 16H38.6"
+          stroke={frameColor}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <path
+          d="M25.5 24H40.8"
+          stroke={accentColor}
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+        <path
+          d="M25.5 32H38.6"
+          stroke={frameColor}
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
       <div className="flex flex-col leading-none">
         <span className={`font-extrabold text-xl tracking-tight leading-none ${inverted ? "text-white" : "text-foreground"}`}>RKS</span>
-        <span className={`font-bold text-[11px] tracking-[0.18em] uppercase leading-none mt-0.5 ${inverted ? "text-white/70" : "text-primary"}`}>GLOBAL AI</span>
+        <span className={`font-bold text-[11px] tracking-[0.18em] uppercase leading-none mt-0.5 ${inverted ? "text-blue-300" : "text-primary"}`}>GLOBAL AI</span>
       </div>
     </div>
   );
