@@ -22,19 +22,19 @@ const SAFETY_PILLARS = [
   {
     code: "SAFETY_01",
     title: "Zero Automatic Deletion",
-    desc: "कोई permanent delete अपने आप नहीं होता।",
+    desc: "No permanent deletion ever happens automatically.",
     icon: ShieldCheck,
   },
   {
     code: "SAFETY_02",
     title: "Decoupled Safety Actions",
-    desc: "Keep Selected और Approve Cleanup अलग-अलग हैं।",
+    desc: "Keep Selected and Approve Cleanup are strictly separate actions.",
     icon: Lock,
   },
   {
     code: "SAFETY_03",
     title: "Boundary Guardrails",
-    desc: "सब कुछ Keep करने पर zero cleanup candidates; कुछ भी select न होने पर approval block।",
+    desc: "Marking everything as Keep yields zero cleanup candidates; approval is blocked when nothing is selected.",
     icon: CheckCircle2,
   },
 ];
@@ -45,42 +45,42 @@ const FEATURES = [
     icon: Layers,
     title: "Smart Duplicate Review & Bulk Approval",
     description:
-      "Exact (xxHash + SHA-256) और visually similar (pHash + dHash) photos को एक window में compare करें। Select All, Invert, Keep Best Candidate, keyboard shortcuts (Space, ←/→, F) और side-by-side zoom के साथ।",
+      "Compare exact (xxHash + SHA-256) and visually similar (pHash + dHash) photos in a single window — with Select All, Invert, Keep Best Candidate, keyboard shortcuts (Space, Left/Right, F), and side-by-side zoom.",
   },
   {
     tag: "FEAT_02",
     icon: Film,
     title: "FFmpeg Video Duplicates + Optional OpenCLIP",
     description:
-      "Duration और keyframes से duplicate videos पहचानें; heavily cropped या edited photos के लिए opt-in OpenCLIP similarity toggle करें।",
+      "Detect duplicate videos using duration and keyframes, and toggle opt-in OpenCLIP similarity for heavily cropped or edited photos.",
   },
   {
     tag: "FEAT_03",
     icon: ShieldCheck,
     title: "Quarantine & Manifest Recovery Engine",
     description:
-      "हर batch के साथ manifest.json और SHA-256 verification। Database corrupt हो जाए तब भी manifest से restore संभव, और original file मौजूद होने पर no-overwrite सुरक्षा।",
+      "Every batch ships with manifest.json and SHA-256 verification. Restore from the manifest even if the database is corrupted, with no-overwrite protection when the original file exists.",
   },
   {
     tag: "FEAT_04",
     icon: Cloud,
     title: "Google Drive & Microsoft OneDrive Optimizer",
     description:
-      "Metadata-only scan से duplicates, पुराने files और कम इस्तेमाल होने वाले बड़े data को पहचानें।",
+      "Identify duplicates, stale files, and rarely accessed large data using metadata-only scanning.",
   },
   {
     tag: "FEAT_05",
     icon: HardDrive,
     title: "Cool Drive Offload",
     description:
-      "User confirmation के बाद data को Local External Drive, Azure Cool Tier, या Microsoft OneLake में offload करें और verification के बाद ही source को Trash/Recycle Bin में भेजें।",
+      "After explicit user confirmation, offload data to a Local External Drive, Azure Cool Tier, or Microsoft OneLake — moving the source to Trash/Recycle Bin only after verification.",
   },
   {
     tag: "FEAT_06",
     icon: Smartphone,
     title: "Mobile-Ready PWA",
     description:
-      "PC के local engine से जुड़े रहते हुए Android/iPhone browser से review और approvals करें।",
+      "Review and approve cleanup batches from your Android or iPhone browser while staying connected to your PC's local engine.",
   },
 ];
 
@@ -176,19 +176,19 @@ const ARCHITECTURE_STRIP = [
     code: "ARCH_01",
     icon: Database,
     title: "Local-First by Default",
-    desc: "SQLite (WAL mode) और WebP thumbnail cache आपके सिस्टम में रहते हैं।",
+    desc: "SQLite (WAL mode) and the WebP thumbnail cache stay locally on your system.",
   },
   {
     code: "ARCH_02",
     icon: ShieldCheck,
     title: "Checksum-Verified Moves",
-    desc: "Cross-drive और cloud offload में verification के बाद ही next step चलता है।",
+    desc: "For cross-drive and cloud offloads, the next step executes only after verification succeeds.",
   },
   {
     code: "ARCH_03",
     icon: Sparkles,
     title: "Built by RKS Global AI Consulting",
-    desc: "Enterprise data engineering, ERP/BI workflows, और AI automation की व्यावहारिक समझ पर आधारित।",
+    desc: "Grounded in hands-on experience across enterprise data engineering, ERP/BI workflows, and AI automation.",
   },
 ];
 
@@ -214,15 +214,15 @@ export default function DigitalVaultPage() {
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.15] mb-6">
-              अपनी 3–5 TB Photos, Videos और Cloud Storage को साफ़ करें—
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-foreground leading-[1.12] mb-6">
+              Clean Up Your 3–5 TB Photos, Videos &amp; Cloud Storage —{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                बिना एक भी File खोए।
+                Without Losing a Single File.
               </span>
             </h1>
 
             <p className="text-base sm:text-xl text-foreground/65 leading-relaxed max-w-3xl mx-auto mb-10">
-              <strong className="text-foreground">RKS Digital Vault v0.3.0</strong> एक Local-First, Human-Controlled Digital Asset Management और Cloud Storage Optimizer है। AI सिर्फ़ recommendation देता है—हर delete, quarantine या offload का अंतिम फ़ैसला आपका होता है।
+              <strong className="text-foreground">RKS Digital Vault v0.3.0</strong> is a Local-First, Human-Controlled Digital Asset Management and Cloud Storage Optimizer. AI only recommends — you make the final decision on every delete, quarantine, or offload.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-6">
@@ -268,7 +268,7 @@ export default function DigitalVaultPage() {
               Problem &amp; Value Proposition
             </h2>
             <p className="text-foreground/65 text-base sm:text-lg leading-relaxed">
-              आज ज़्यादातर duplicate cleaners या तो अंधाधुंध files हटा देते हैं या महंगे monthly subscriptions में फँसाते हैं। <strong className="text-foreground">RKS Digital Vault v0.3.0</strong> इसे बदलता है:
+              Most duplicate cleaners either delete files blindly or trap you in expensive monthly subscriptions. <strong className="text-foreground">RKS Digital Vault v0.3.0</strong> changes that:
             </p>
           </div>
 
@@ -309,7 +309,7 @@ export default function DigitalVaultPage() {
               Feature Highlights (v0.3.0)
             </h2>
             <p className="text-foreground/60 text-base sm:text-lg">
-              Local photos, videos, external drives, और cloud storage को सुरक्षित तरीके से inspect, quarantine, और offload करने के लिए built।
+              Built to inspect, quarantine, and offload local photos, videos, external drives, and cloud storage safely.
             </p>
           </div>
 
@@ -352,7 +352,7 @@ export default function DigitalVaultPage() {
               Pricing Tiers (Lifetime-First Model)
             </h2>
             <p className="text-foreground/60">
-              कोई mandatory monthly subscription lock-in नहीं—एक बार pay करें या Free tier से शुरू करें।
+              No mandatory monthly subscription lock-in — pay once or start with the Free tier.
             </p>
           </div>
 
@@ -457,7 +457,7 @@ export default function DigitalVaultPage() {
           <div className="bg-card border border-primary/30 rounded-2xl p-5 sm:p-6 flex items-start gap-3.5 max-w-4xl mx-auto">
             <ShieldCheck className="w-6 h-6 text-primary shrink-0 mt-0.5" />
             <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">
-              <strong className="text-foreground">Safety Promise:</strong> Free tier या license expiry की स्थिति में भी Quarantine Restore कभी lock नहीं होगा—आपके data की recovery हमेशा खुली रहेगी।
+              <strong className="text-foreground">Safety Promise:</strong> Even on the Free tier or if a license expires, Quarantine Restore is never locked — recovery of your data always remains open.
             </p>
           </div>
         </div>
@@ -504,10 +504,10 @@ export default function DigitalVaultPage() {
             <span className="mono-label text-xs text-primary uppercase tracking-widest">rksglobal.co.in</span>
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-5 leading-tight">
-            अपना Storage Upgrade टालें—पहले कचरा और duplicates हटाएँ।
+            Delay Your Storage Upgrade — Clear Clutter &amp; Duplicates First.
           </h2>
           <p className="text-base sm:text-lg text-foreground/65 mb-9">
-            <strong className="text-foreground">RKS Digital Vault v0.3.0</strong> के साथ personal archives और business repositories दोनों को सुरक्षित रखें।
+            Keep both personal archives and business repositories protected with <strong className="text-foreground">RKS Digital Vault v0.3.0</strong>.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="/contact?product=RKS+Digital+Vault+v0.3.0#inquiry">

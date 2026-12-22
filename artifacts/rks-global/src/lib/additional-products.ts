@@ -31,9 +31,9 @@ export const ADDITIONAL_PRODUCTS = [
     icon: ShieldCheck,
     name: "RKS Digital Vault v0.3.0",
     category: "Local-First DAM & Cloud Optimizer",
-    tagline: "अपनी 3–5 TB Photos, Videos और Cloud Storage को साफ़ करें—बिना एक भी File खोए।",
+    tagline: "Clean up 3–5 TB of photos, videos, and cloud storage — without losing a single file.",
     description:
-      "Local-First, Human-Controlled Digital Asset Management और Cloud Storage Optimizer। Reversible Quarantine, SHA-256 manifest recovery, Google Drive & OneDrive optimizer, और Cool Drive Offload के साथ।",
+      "A local-first, human-controlled Digital Asset Management and Cloud Storage Optimizer featuring reversible quarantine, SHA-256 manifest recovery, Google Drive and OneDrive optimization, and Cool Drive offload.",
     url: "/digital-vault",
     linkLabel: "Explore RKS Digital Vault",
     status: "v0.3.0",
