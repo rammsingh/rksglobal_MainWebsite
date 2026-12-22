@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
+import { getWhatsAppUrl, WHATSAPP_DISPLAY, WHATSAPP_LINK } from "@/lib/contact";
 import { saveInquiry } from "@/lib/inquiries";
 
 const GLOBAL_OFFICES = [
@@ -56,6 +56,29 @@ const FAQ = [
   },
 ];
 
+function formatInquiryWhatsAppMessage(fields: {
+  name: string;
+  company?: string;
+  email: string;
+  mobile?: string;
+  country?: string;
+  service?: string;
+  budget?: string;
+  message: string;
+}) {
+  return [
+    "Hello RKS Global, I would like to discuss a project.",
+    `Name: ${fields.name || "Not provided"}`,
+    `Company: ${fields.company || "Not provided"}`,
+    `Email: ${fields.email || "Not provided"}`,
+    `Mobile: ${fields.mobile || "Not provided"}`,
+    `Country: ${fields.country || "Not provided"}`,
+    `Service: ${fields.service || "Not selected"}`,
+    `Budget: ${fields.budget || "Not provided"}`,
+    `Message: ${fields.message || "Not provided"}`,
+  ].join("\n");
+}
+
 export default function ContactPage() {
   const prefill = useMemo(() => {
     if (typeof window === "undefined") {
@@ -71,12 +94,48 @@ export default function ContactPage() {
     return { service, message };
   }, []);
 
+  const formRef = useRef<HTMLFormElement>(null);
   const [submitState, setSubmitState] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
   const [submitError, setSubmitError] = useState("");
   const [savedInquiryId, setSavedInquiryId] = useState<number | null>(null);
   const [recoveryUrl, setRecoveryUrl] = useState(WHATSAPP_LINK);
+
+  const buildWhatsAppFromForm = (form: HTMLFormElement | null) => {
+    if (!form) return WHATSAPP_LINK;
+    const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const company = String(formData.get("company") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const mobile = String(formData.get("mobile") ?? "").trim();
+    const country = String(formData.get("country") ?? "").trim();
+    const service = String(formData.get("service") ?? "").trim();
+    const budget = String(formData.get("budget") ?? "").trim();
+    const message = String(formData.get("message") ?? "").trim();
+
+    if (!name && !email && !message) {
+      return WHATSAPP_LINK;
+    }
+
+    return getWhatsAppUrl(
+      formatInquiryWhatsAppMessage({
+        name,
+        company,
+        email,
+        mobile,
+        country,
+        service,
+        budget,
+        message,
+      }),
+    );
+  };
+
+  const handleOpenWhatsAppWithForm = () => {
+    const url = buildWhatsAppFromForm(formRef.current);
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
 
   const handleInquirySubmit = async (
     event: React.FormEvent<HTMLFormElement>,
@@ -96,19 +155,7 @@ export default function ContactPage() {
       budget: String(formData.get("budget") ?? "").trim() || undefined,
       message: String(formData.get("message") ?? "").trim(),
     };
-    const details = [
-      "Hello RKS Global, I would like to discuss a project.",
-      `Name: ${payload.name}`,
-      `Company: ${payload.company || "Not provided"}`,
-      `Email: ${payload.email}`,
-      `Mobile: ${payload.mobile || "Not provided"}`,
-      `Country: ${payload.country || "Not provided"}`,
-      `Service: ${payload.service || "Not selected"}`,
-      `Budget: ${payload.budget || "Not provided"}`,
-      `Message: ${payload.message}`,
-    ].join("\n");
-
-    const whatsappUrl = getWhatsAppUrl(details);
+    const whatsappUrl = getWhatsAppUrl(formatInquiryWhatsAppMessage(payload));
     setRecoveryUrl(whatsappUrl);
     setSubmitState("submitting");
     setSubmitError("");
@@ -194,7 +241,8 @@ export default function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">WhatsApp Chat</div>
-                      <div className="text-foreground font-semibold">Chat with us instantly</div>
+                      <div className="text-foreground font-semibold">{WHATSAPP_DISPLAY}</div>
+                      <div className="text-xs text-foreground/55">Message directly from your WhatsApp</div>
                     </div>
                   </a>
 
@@ -268,7 +316,7 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-2xl font-bold text-foreground mb-7">Send us a message</h3>
 
-                  <form className="space-y-5" onSubmit={handleInquirySubmit}>
+                  <form ref={formRef} className="space-y-5" onSubmit={handleInquirySubmit}>
                     <div className="grid sm:grid-cols-2 gap-5">
                       <div>
                         <label htmlFor="inquiry-name" className="mono-label text-[11px] text-primary/70 uppercase tracking-widest block mb-2">Full Name *</label>
@@ -424,6 +472,16 @@ export default function ContactPage() {
                           ? "Saving your inquiry…"
                           : "Send Message — We'll Respond in 24 Hours"}
                       </span>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleOpenWhatsAppWithForm}
+                      className="w-full h-auto min-h-12 py-3 px-5 rounded-xl border-border bg-secondary/60 hover:border-primary/40 hover:bg-primary/5 text-foreground text-sm font-semibold flex items-center justify-center gap-2 text-center whitespace-normal"
+                      data-testid="button-whatsapp-form"
+                    >
+                      <MessageCircle className="w-4 h-4 text-primary shrink-0" />
+                      <span>Message Directly on WhatsApp ({WHATSAPP_DISPLAY})</span>
                     </Button>
                     {submitState === "success" && (
                       <div

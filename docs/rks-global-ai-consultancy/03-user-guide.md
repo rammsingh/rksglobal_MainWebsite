@@ -13,7 +13,7 @@ Select the menu button in the header to open navigation. Select a page or Get St
 ## Contacting the company
 
 - Office telephone: `+91 9990868394`.
-- WhatsApp: `+91 8750793248`.
+- WhatsApp: `+91 70114 67994`.
 - Business email: `contact@rksglobal.co.in`.
 - India availability displayed on the site: `Mon–SUN, 12:00 AM – 9:00 PM IST`.
 
