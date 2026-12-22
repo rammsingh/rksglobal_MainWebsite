@@ -2,7 +2,7 @@ import React from "react";
 import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
 import { RKSBrandLogo } from "@/components/sections/Navbar";
-import { WHATSAPP_DISPLAY, WHATSAPP_LINK } from "@/lib/contact";
+import { WHATSAPP_LINK } from "@/lib/contact";
 
 const NAV_LINKS = [
   { label: "About", href: "/about" },
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <a href={WHATSAPP_LINK} target="_blank" rel="noreferrer" className="hover:text-white transition-colors flex items-start gap-3 group" data-testid="footer-whatsapp">
                   <MessageCircle className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                  <span className="mono-label text-sm text-white/50 group-hover:text-white transition-colors">WhatsApp: {WHATSAPP_DISPLAY}</span>
+                  <span className="text-sm text-white/50 group-hover:text-white transition-colors">Chat on WhatsApp</span>
                 </a>
               </li>
               <li>

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { getWhatsAppUrl, WHATSAPP_DISPLAY, WHATSAPP_LINK } from "@/lib/contact";
+import { getWhatsAppUrl, WHATSAPP_LINK } from "@/lib/contact";
 import { saveInquiry } from "@/lib/inquiries";
 
 const GLOBAL_OFFICES = [
@@ -241,8 +241,7 @@ export default function ContactPage() {
                     </div>
                     <div className="min-w-0">
                       <div className="mono-label text-[10px] text-primary/60 uppercase tracking-widest mb-0.5">WhatsApp Chat</div>
-                      <div className="text-foreground font-semibold">{WHATSAPP_DISPLAY}</div>
-                      <div className="text-xs text-foreground/55">Message directly from your WhatsApp</div>
+                      <div className="text-foreground font-semibold">Chat with us on WhatsApp</div>
                     </div>
                   </a>
 
@@ -481,7 +480,7 @@ export default function ContactPage() {
                       data-testid="button-whatsapp-form"
                     >
                       <MessageCircle className="w-4 h-4 text-primary shrink-0" />
-                      <span>Message Directly on WhatsApp ({WHATSAPP_DISPLAY})</span>
+                      <span>Message Directly on WhatsApp</span>
                     </Button>
                     {submitState === "success" && (
                       <div
