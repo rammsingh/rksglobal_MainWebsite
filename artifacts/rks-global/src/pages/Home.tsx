@@ -268,15 +268,25 @@ export default function Home() {
 
                   <p className="text-primary/80 text-sm font-medium mb-3">{product.tagline}</p>
                   <p className="text-foreground/55 leading-relaxed mb-7">{product.description}</p>
-                  <a
-                    href={product.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
-                  >
-                    {product.linkLabel}
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  {product.url.startsWith("/") ? (
+                    <Link
+                      href={product.url}
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                    >
+                      {product.linkLabel}
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  ) : (
+                    <a
+                      href={product.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+                    >
+                      {product.linkLabel}
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
                 </div>
               </motion.article>
             ))}

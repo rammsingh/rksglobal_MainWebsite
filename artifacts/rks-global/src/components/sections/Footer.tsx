@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Work", href: "/case-studies" },
+  { label: "RKS Digital Vault", href: "/digital-vault" },
   { label: "Contact", href: "/contact" },
 ];
 

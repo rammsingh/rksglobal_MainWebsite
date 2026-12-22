@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Send, MessageCircle, ChevronDown, CheckCircle2, ExternalLink } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
@@ -57,6 +57,20 @@ const FAQ = [
 ];
 
 export default function ContactPage() {
+  const prefill = useMemo(() => {
+    if (typeof window === "undefined") {
+      return { service: "", message: "" };
+    }
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product")?.trim() ?? "";
+    const plan = params.get("plan")?.trim() ?? "";
+    const service = params.get("service")?.trim() ?? (product ? "Software Services & Products" : "");
+    const message = product
+      ? `Interested in ${product}${plan ? ` (${plan})` : ""}. Please share setup/download and licensing details.`
+      : "";
+    return { service, message };
+  }, []);
+
   const [submitState, setSubmitState] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -343,6 +357,7 @@ export default function ContactPage() {
                           <select
                             name="service"
                             id="inquiry-service"
+                            defaultValue={prefill.service}
                             className="w-full bg-secondary border border-border rounded-xl px-4 py-3 pr-10 text-foreground focus:outline-none focus:border-primary transition-colors font-sans appearance-none"
                             data-testid="select-service"
                           >
@@ -389,6 +404,7 @@ export default function ContactPage() {
                         name="message"
                         id="inquiry-message"
                         maxLength={5000}
+                        defaultValue={prefill.message}
                         required
                         className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary transition-colors h-32 resize-none font-sans"
                         placeholder="Tell us about your project, challenge, or requirement…"

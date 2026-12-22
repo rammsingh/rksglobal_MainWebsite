@@ -436,14 +436,23 @@ export default function CaseStudiesPage() {
                 </div>
                 <p className="text-sm font-medium text-primary/80 mb-3">{product.tagline}</p>
                 <p className="text-sm text-foreground/60 leading-relaxed mb-5">{product.description}</p>
-                <a
-                  href={product.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
-                >
-                  {product.linkLabel} <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
+                {product.url.startsWith("/") ? (
+                  <Link
+                    href={product.url}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
+                  >
+                    {product.linkLabel} <ArrowRight className="w-4 h-4 shrink-0" />
+                  </Link>
+                ) : (
+                  <a
+                    href={product.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-accent"
+                  >
+                    {product.linkLabel} <ExternalLink className="w-4 h-4 shrink-0" />
+                  </a>
+                )}
               </div>
             </motion.article>
           ))}

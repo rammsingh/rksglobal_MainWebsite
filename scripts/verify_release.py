@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs/rks-global-ai-consultancy/evidence"
 ROUTES = ["/", "/home", "/about", "/services", "/industries", "/case-studies",
-          "/contact", "/legal", "/privacy-policy", "/terms"]
+          "/digital-vault", "/contact", "/legal", "/privacy-policy", "/terms"]
 
 
 def request(url, payload=None):
